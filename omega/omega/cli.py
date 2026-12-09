@@ -5,6 +5,7 @@
   omega faltantes --instrumento ARSH|MIA|SASISOPA
   omega conflictos                             lista conflictos pendientes
   omega resolver <ID> --opcion N --persona P   HITL 1: resuelve un conflicto
+  omega mia generar [--salida carpeta]         MIA-P (H6)
   omega resumen [--salida resumen.md]          resumen legible + coherencia
   omega app                                    abre la app local (H8)
 
@@ -137,6 +138,20 @@ def cmd_sasisopa_generar(args) -> int:
     return 0
 
 
+def cmd_mia_generar(args) -> int:
+    from omega.mia import DatosFaltantes, generar_mia
+
+    try:
+        r = generar_mia(cargar(_ruta(args)), args.salida)
+    except DatosFaltantes as e:
+        print(e, file=sys.stderr)
+        return 1
+    print(f"MIA {r['docx']}, matriz {r['leopold']}, resumen {r['resumen']}, reporte {r['reporte']}")
+    print(f"Secciones HITL: {len(r['hitl'])} · datos faltantes en el expediente: {len(r['faltantes'])} · "
+          f"resumen {r['resumen_cuartillas']} cuartilla(s)")
+    return 0 if r["resumen_ok"] else 1
+
+
 def cmd_validar(args) -> int:
     from omega.validador import NO_EXPORTAR, compuerta
 
@@ -215,6 +230,11 @@ def construir_parser() -> argparse.ArgumentParser:
     g.set_defaults(func=cmd_sasisopa_generar)
     s = sub.add_parser("app", help="abre la app local (H8)")
     s.set_defaults(func=cmd_app)
+    s = sub.add_parser("mia", help="MIA-P sector hidrocarburos (H6)")
+    ss = s.add_subparsers(dest="subcomando", required=True)
+    g = ss.add_parser("generar", help="genera .docx, matriz de Leopold .xlsx, resumen, SHP/KML y reporte HITL")
+    g.add_argument("--salida", default="mia_salida")
+    g.set_defaults(func=cmd_mia_generar)
     from omega.consecuencias.comandos import registrar as _h3
     _h3(sub)  # H3 consecuencias
     return p

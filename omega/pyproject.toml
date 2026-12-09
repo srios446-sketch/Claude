@@ -33,3 +33,4 @@ testpaths = ["tests"]
 
 [tool.setuptools.package-data]
 "omega.sasisopa" = ["*.json"]
+"omega.mia" = ["*.json"]

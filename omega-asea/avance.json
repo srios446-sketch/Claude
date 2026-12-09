@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T12:00",
+  "actualizado": "2026-12-09T14:00",
   "meta": "2026-12-22",
   "hitos": [
     {
@@ -46,9 +46,9 @@
       "id": "H6",
       "nombre": "Pilar B: MIA (ensamblador + HITL)",
       "peso": 10,
-      "avance": 0,
+      "avance": 60,
       "meta": "2026-12-19",
-      "estado": "pendiente"
+      "estado": "en_curso"
     },
     {
       "id": "H7",
@@ -62,9 +62,9 @@
       "id": "H8",
       "nombre": "App local: abrir, subir archivos, descargar",
       "peso": 10,
-      "avance": 0,
+      "avance": 60,
       "meta": "2026-12-20",
-      "estado": "pendiente"
+      "estado": "en_curso"
     },
     {
       "id": "H9",
@@ -82,6 +82,6 @@
     "Revisión técnica final",
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
-  "nota": "Avance verificado por pytest (118/118) solo con datos sintéticos. H3/H5/H7 al 60 %: falta probar con el piloto real y la revisión humana.",
+  "nota": "H6 ensamblador MIA y H8 app local construidos con pruebas sintéticas (128 passed). Falta piloto real.",
   "plan": "v2"
 }

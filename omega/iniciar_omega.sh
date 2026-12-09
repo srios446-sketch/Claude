@@ -1,2 +1,5 @@
 #!/usr/bin/env bash
-cd "$(dirname "$0")" && python3 -m omega.cli app
+cd "$(dirname "$0")" || exit 1
+PY=python3
+[ -x ../.venv/bin/python ] && PY=../.venv/bin/python
+"$PY" -m omega.cli app
