@@ -72,6 +72,14 @@ def utm_a_geo(este: float, norte: float, zona: int, hemisferio: str = "N",
     return lat, lon
 
 
+def geo_a_wgs84(lat: float, lon: float, datum: str = "WGS84") -> tuple[float, float]:
+    """(lat, lon) en `datum` -> (lat, lon) WGS84. ITRF2008 se trata como WGS84 (ver nota del módulo)."""
+    if _datum(datum) in ("WGS84", "ITRF2008"):
+        return lat, lon
+    lo, la = _tr(crs_geo(datum).to_wkt(), "EPSG:4326").transform(lon, lat)
+    return la, lo
+
+
 def geo_a_lambert_mx(lat: float, lon: float) -> tuple[float, float]:
     """Cónica Conforme de Lambert de México ITRF2008 (EPSG:6372), la que pide la guía MIA."""
     t = _tr("EPSG:4326", "EPSG:6372")

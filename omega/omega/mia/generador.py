@@ -206,7 +206,7 @@ def _bloque(doc, nombre, exp, d, extra):
             doc.add_paragraph("[FALTA EN EXPEDIENTE: ubicacion.poligono_utm]")
         geo = vertices_geo(exp)
         if geo:
-            doc.add_paragraph("Coordenadas geográficas (WGS84 salvo que el expediente indique otro datum) y Lambert "
+            doc.add_paragraph("Coordenadas geográficas (WGS84; las del expediente se convierten desde su datum) y Lambert "
                               "(Cónica Conforme de Lambert de México, EPSG:6372, que pide la guía).")
             _tabla(doc, ["Vértice", "Latitud", "Longitud", "Lambert X (m)", "Lambert Y (m)"],
                    [(i + 1, f"{la:.6f}", f"{lo:.6f}", f"{x:.2f}", f"{y:.2f}")

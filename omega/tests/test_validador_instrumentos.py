@@ -179,3 +179,75 @@ def test_mia_generador_sin_etiquetas_f(tmp_path):
     r = generar_mia(TM._exp(), tmp_path)
     from omega.sasisopa.generador import _texto_docx
     assert "[F" not in _texto_docx(r["docx"]).replace("[FALTA", "")
+
+
+def test_m04_coordenadas_y_datum(tmp_path):
+    import re
+    from omega.mia.exportar import vertices_geo
+    r = generar_mia(TM._exp(), tmp_path)
+    m04 = lambda: estados(TM._exp(), tmp_path, "MIA", "M")[0]["M04"]  # noqa: E731
+    assert m04() == "PASA"
+    kml = r["kml"].read_text(encoding="utf-8")
+    r["kml"].write_text(re.sub(r"(-?\d+\.\d+),(\d+\.\d+),0", lambda m: f"{float(m[1]) + 0.001:.8f},{m[2]},0", kml), encoding="utf-8")
+    assert m04() == "FALLA"  # KML corrido ~100 m
+    r["kml"].write_text(kml, encoding="utf-8")
+    d = Document(str(r["docx"]))
+    t = next(t for t in d.tables if t.rows[0].cells[-1].text == "Lambert Y (m)")
+    t.rows[1].cells[3].text = "1.00"
+    d.save(str(r["docx"]))
+    assert m04() == "FALLA"  # Lambert del .docx distinto al expediente
+    # el datum de poligono_geo se respeta: NAD27 mueve el punto decenas de metros respecto de WGS84
+    geo = [{"id": f"V{i}", "lat": la, "lon": lo} for i, (la, lo) in enumerate(vertices_geo(TM._exp())[:-1], 1)]
+    e = TM._exp().model_copy(deep=True)
+    e.ubicacion.poligono_geo = {"datum": "WGS84", "vertices": geo + geo[:1]}
+    a = vertices_geo(e)[0]
+    e.ubicacion.poligono_geo = {"datum": "NAD27", "vertices": geo + geo[:1]}
+    assert abs(vertices_geo(e)[0][0] - a[0]) > 1e-4
+
+
+def test_m06_version_publica_con_texto(tmp_path):
+    exp, tr = TM._exp(), hacer_tr()
+    est = lambda: estados(exp, tmp_path, "MIA", "M")[0]["M06"]  # noqa: E731
+    assert est() == "FALLA"
+    (tmp_path / "MIA_version_publica.docx").write_bytes(b"")
+    assert est() == "FALLA"  # 0 bytes
+    d = Document()
+    d.save(str(tmp_path / "MIA_version_publica.docx"))
+    assert est() == "FALLA"  # sin texto
+    d.add_paragraph("Texto de la versión pública")
+    d.save(str(tmp_path / "MIA_version_publica.docx"))
+    assert est() == "PASA"
+
+
+def test_m08_mia_regional(tmp_path):
+    TM_ = TM._exp()
+    for tr, esp in ((hacer_tr(), "PASA"), (hacer_tr(modalidad="regional"), "FALLA"),
+                    (hacer_tr(homoclave="ASEA-00-024"), "FALLA")):
+        rep = compuerta(TM_, tmp_path, "MIA", tr, date(2027, 2, 2))
+        m08 = next(x for x in rep.resultados if x.id == "M08")
+        assert m08.estado == esp
+    assert m08.severidad == "P0" and "MIA regional: estructura de la Guía 015 no implementada en O.M.E.G.A.; no exportar" in m08.evidencia
+    assert rep.resultado == "NO_EXPORTAR"
+
+
+def test_a04_radios_centrados_en_el_expediente(tmp_path):
+    import re
+    exp, r = _arsh_listo(tmp_path)
+    a04 = lambda: estados(exp, tmp_path / "a", "ARSH", "A")[0]["A04"]  # noqa: E731
+    assert a04() == "PASA"
+    kml = r["kml"].read_text(encoding="utf-8")
+    r["kml"].write_text(re.sub(r"(-?\d+\.\d+),(\d+\.\d+),0", lambda m: f"{float(m[1]) + 0.01:.8f},{m[2]},0", kml), encoding="utf-8")
+    assert a04() == "FALLA"
+
+
+def test_m06_version_publica_pdf(tmp_path):
+    """Un PDF de versión pública sin texto (p. ej. escaneado) falla; con texto pasa."""
+    from reportlab.pdfgen import canvas
+    exp = TM._exp()
+    est = lambda: estados(exp, tmp_path, "MIA", "M")[0]["M06"]  # noqa: E731
+    for texto, esperado in ((None, "FALLA"), ("Versión pública testada", "PASA")):
+        c = canvas.Canvas(str(tmp_path / "MIA_version_publica.pdf"))
+        if texto:
+            c.drawString(72, 720, texto)
+        c.showPage(); c.save()
+        assert est() == esperado

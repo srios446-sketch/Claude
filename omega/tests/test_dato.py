@@ -68,3 +68,10 @@ def test_escalas_propias(exp, tmp_path):
     mala.write_text(json.dumps({"estado": "x"}))
     assert cli(exp, "arsh", "generar", "--salida", tmp_path / "a", "--escalas", mala) == 1
     assert cli(exp, "ppa", "generar", "--salida", tmp_path / "p", "--escalas", tmp_path / "no_existe.json") == 1
+
+
+def test_organigrama_se_captura(exp):
+    v = '[{"puesto": "Gerente", "nombre": "Ana Ficticia", "reporta_a": "Director"}]'
+    assert cli(exp, "dato", "poner", "organigrama", v, "--persona", "Ana") == 0
+    assert cargar(exp).organigrama[0].reporta_a == "Director"
+    assert cli(exp, "dato", "poner", "organigrama", '[{"puesto": "Sin nombre"}]', "--persona", "Ana") == 1

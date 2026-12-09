@@ -85,7 +85,7 @@ def _verificar(exp: Expediente, fecha: date) -> None:
         raise DatosFaltantes(f)
 
 
-def _contexto(exp: Expediente, regimen: str, organigrama, fecha: date) -> dict:
+def _contexto(exp: Expediente, regimen: str, fecha: date) -> dict:
     p, u = exp.proyecto, exp.ubicacion
     ubic = ", ".join(x for x in (p.domicilio or u.direccion, u.localidad, u.municipio, u.estado) if x)
     sust = [{"nombre": s.nombre or s.cas, "cas": s.cas, "estado": s.estado_fisico.value.replace("_", " "),
@@ -96,9 +96,10 @@ def _contexto(exp: Expediente, regimen: str, organigrama, fecha: date) -> dict:
     riesgos = [{"tag": e["tag"], "sustancia": e["sustancia"], "inventario": inv.get(e["sustancia"].lower(), "no declarado")}
                for e in equipos]
     org = [{"puesto": f"{p.representante_legal.cargo or 'Representante legal'} (alta dirección)",
-            "nombre": p.representante_legal.nombre},
-           {"puesto": "Responsable técnico del SASISOPA", "nombre": p.responsable_tecnico.nombre}]
-    org += [{"puesto": o["puesto"], "nombre": o["nombre"]} for o in (organigrama or [])]
+            "nombre": p.representante_legal.nombre, "reporta_a": "—"},
+           {"puesto": "Responsable técnico del SASISOPA", "nombre": p.responsable_tecnico.nombre,
+            "reporta_a": p.representante_legal.cargo or "Representante legal"}]
+    org += [{"puesto": o.puesto, "nombre": o.nombre, "reporta_a": o.reporta_a or "—"} for o in exp.organigrama]
     return {
         "reg": {"promovente": p.promovente, "rfc": p.rfc, "domicilio": p.domicilio, "instalacion": p.nombre,
                 "tipo": p.tipo_instalacion.value.replace("_", " "), "etapa": p.etapa or "operación",
@@ -142,10 +143,10 @@ def _poner_logo(ruta: Path, logo: Path) -> None:
 
 
 def generar_paquete(expediente: Expediente, carpeta_salida, regimen: str, *, logo=None,
-                    organigrama: list[dict] | None = None, fecha: date | None = None) -> dict:
+                    fecha: date | None = None) -> dict:
     """Genera .docx, matriz .xlsx y .zip. Devuelve {'documentos': [...], 'matriz': Path, 'zip': Path}.
 
-    organigrama: puestos adicionales [{'puesto':..., 'nombre':...}] (no existen en el expediente).
+    El organigrama sale de expediente.organigrama (se captura con `omega dato poner organigrama '[{...}]'`).
     """
     if regimen not in REGIMENES:
         raise ValueError(f"régimen inválido: {regimen!r} (comercial|industrial)")
@@ -154,7 +155,7 @@ def generar_paquete(expediente: Expediente, carpeta_salida, regimen: str, *, log
     cat = cargar_catalogo()
     _validar_regimen(expediente, regimen, cat)
     anexos = cargar_anexos()
-    ctx = _contexto(expediente, regimen, organigrama, fecha)
+    ctx = _contexto(expediente, regimen, fecha)
     clave = "comercial" if regimen == "comercial" else "industrial"
     resp = expediente.proyecto.responsable_tecnico.nombre
     ctx["pi"] = [{"ref": f"{f['ref']}, ap. {a['apartado']}.{x['n']}", "actividad": x["texto"], "responsable": resp,

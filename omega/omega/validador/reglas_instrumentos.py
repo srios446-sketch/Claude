@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import math
 import re
+import statistics
 import unicodedata
 from pathlib import Path
 
 from .base import Contexto, Resultado, Severidad as S, falla, no_aplica, pasa, regla, bloqueada
-from .documentos import es_destinado, secciones
+from .documentos import es_destinado, paginas_estimadas, secciones
 from .marcadores import RELLENO
 
 ARSH = {"ARSH", "ERA"}
@@ -30,9 +32,40 @@ def _sin_acentos(s: str) -> str:
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
 
 
-def _cartografia(ctx: Contexto) -> str | None:
-    """None si hay SHP (con .prj EPSG:6372) y KML; si no, el problema."""
+# Tolerancia SHP/KML vs expediente: 1 m en Lambert. El SHP guarda doble precisión y el KML 8 decimales (~1 mm), así que
+# 1 m absorbe el redondeo de exportación y a la vez delata un datum equivocado (NAD27 mueve ~100 m) o grados en lugar de metros.
+TOL_M = 1.0
+# Radios del ARSH: el centro del anillo (promedio de sus vértices, que están sobre una esfera geodésica proyectada) se aparta
+# del centro real unos decímetros a 5 km; 5 m cubre eso sin dejar pasar un círculo corrido.
+TOL_CENTRO_M = 5.0
+
+
+def _anillos(ctx: Contexto):
+    """(anillos del SHP en Lambert, anillos del KML en Lambert) de los archivos destinados; None si no hay."""
+    import shapefile
+    from omega.ingesta.coordenadas import geo_a_lambert_mx
+    shp = [r for s in _archivos(ctx, "*.shp") for r in shapefile.Reader(str(s)).shapes()]
+    kml = []
+    for k in _archivos(ctx, "*.kml"):
+        for c in re.findall(r"<coordinates>(.*?)</coordinates>", k.read_text(encoding="utf-8"), re.S):
+            pts = [tuple(float(x) for x in t.split(",")[:2]) for t in c.split()]
+            kml.append([geo_a_lambert_mx(la, lo) for lo, la in pts])
+    return [[tuple(p) for p in s.points] for s in shp], kml
+
+
+def _lejos(a, b, tol):
+    return [p for p in a if min(math.dist(p, q) for q in b) > tol]
+
+
+def _cartografia(ctx: Contexto, radios: bool = False) -> str | None:
+    """None si hay SHP (con .prj EPSG:6372) y KML que coinciden con el expediente; si no, el problema.
+
+    radios=False: el anillo debe ser el polígono del expediente. radios=True (ARSH): cada anillo se centra en el centro de radios.
+    """
     from pyproj import CRS
+    from omega.arsh.radios import SinResultadosConfirmados, centro
+    from omega.ingesta.coordenadas import geo_a_lambert_mx
+    from omega.mia.exportar import vertices_lambert
     shp, kml = _archivos(ctx, "*.shp"), _archivos(ctx, "*.kml")
     if not shp or not kml:
         return f"falta {'SHP' if not shp else 'KML'}"
@@ -40,6 +73,46 @@ def _cartografia(ctx: Contexto) -> str | None:
         prj = s.with_suffix(".prj")
         if not prj.exists() or CRS.from_wkt(prj.read_text(encoding="utf-8")).to_epsg() != 6372:
             return f"{s.name} sin .prj o no está en EPSG:6372"
+    a_shp, a_kml = _anillos(ctx)
+    if not a_shp or not a_kml:
+        return "SHP o KML sin geometría"
+    for nombre, anillos in (("SHP", a_shp), ("KML", a_kml)):
+        if radios:
+            try:
+                c = geo_a_lambert_mx(*centro(ctx.exp))
+            except SinResultadosConfirmados as e:
+                return str(e)
+            mal = [r for r in anillos if math.dist(c, tuple(map(statistics.fmean, zip(*r[:-1])))) > TOL_CENTRO_M]
+            if mal:
+                return f"{nombre}: {len(mal)} anillo(s) de radios no están centrados en el expediente (> {TOL_CENTRO_M:g} m)"
+        else:
+            ref = vertices_lambert(ctx.exp)
+            if not ref:
+                return "el expediente no tiene polígono para contrastar el " + nombre
+            if any(_lejos(ref, r, TOL_M) or _lejos(r, ref, TOL_M) for r in anillos):
+                return f"{nombre}: las coordenadas no coinciden con el polígono del expediente (> {TOL_M:g} m; ¿datum o unidades?)"
+    return None
+
+
+def _tabla_lambert_mia(ctx: Contexto) -> str | None:
+    """Contrasta la tabla Latitud/Longitud/Lambert del .docx de la MIA con el expediente (mismo orden de vértices)."""
+    from omega.mia.exportar import vertices_geo, vertices_lambert
+    d, ruta = _docx(ctx, "MIA_*.docx")
+    if d is None:
+        return "no hay MIA_*.docx para contrastar coordenadas"
+    ref = list(zip(vertices_geo(ctx.exp), vertices_lambert(ctx.exp)))
+    filas = [f for t in d.tables if t.rows[0].cells[-1].text == "Lambert Y (m)" for f in t.rows[1:]]
+    if not ref:
+        return None
+    if len(filas) != len(ref):
+        return f"{ruta.name}: la tabla de coordenadas tiene {len(filas)} fila(s); el expediente {len(ref)}"
+    for i, (f, ((la, lo), (x, y))) in enumerate(zip(filas, ref), 1):
+        try:
+            v = [float(c.text.replace(",", "")) for c in f.cells[1:5]]
+        except ValueError:
+            return f"{ruta.name}: vértice {i} con coordenadas no numéricas"
+        if math.dist(v[2:], (x, y)) > TOL_M or abs(v[0] - la) > 1e-5 or abs(v[1] - lo) > 1e-5:  # 1e-5° ≈ 1.1 m
+            return f"{ruta.name}: vértice {i} del documento no coincide con el expediente"
     return None
 
 
@@ -85,11 +158,11 @@ def m03(ctx: Contexto) -> Resultado:
     return pasa(f"{n} cuartilla(s)") if ok else falla(f"{r[0].name}: {n} cuartillas (máx 20)")
 
 
-@regla("M04", "MIA: SHP y KML presentes y en EPSG:6372", {"MIA"}, S.P1,
+@regla("M04", "MIA: SHP y KML presentes, en EPSG:6372 y coincidentes con el expediente y el .docx", {"MIA"}, S.P1,
        "Guía MIA-P VIII.1.2; causas_rechazo #8 (SHP/KML en Lambert)")
 def m04(ctx: Contexto) -> Resultado:
-    p = _cartografia(ctx)
-    return falla(p) if p else pasa("SHP en EPSG:6372 y KML presentes")
+    p = _cartografia(ctx) or _tabla_lambert_mia(ctx)
+    return falla(p) if p else pasa("SHP en EPSG:6372 y KML presentes, coincidentes con el expediente y con el .docx")
 
 
 @regla("M05", "MIA: matriz de Leopold presente y llena donde hay interacción", {"MIA"}, S.P1,
@@ -118,11 +191,26 @@ def m05(ctx: Contexto) -> Resultado:
     return pasa(f"{r[0].name}: {inter} interacciones con magnitud e importancia")
 
 
-@regla("M06", "MIA: versión pública testada presente", {"MIA"}, S.P1,
+@regla("M06", "MIA: versión pública testada presente, con más de 0 bytes y con texto", {"MIA"}, S.P1,
        "Guía MIA-P VIII.1.1 (versión pública); causas_rechazo #8")
 def m06(ctx: Contexto) -> Resultado:
+    from .documentos import _leer
     r = [p for p in _archivos(ctx, "*") if "publica" in _sin_acentos(p.stem)]
-    return pasa(r[0].name) if r else falla("no hay archivo de versión pública (nombre con 'publica')")
+    if not r:
+        return falla("no hay archivo de versión pública (nombre con 'publica')")
+    p = r[0]
+    if p.stat().st_size == 0:
+        return falla(f"{p.name} está vacío (0 bytes)")
+    try:
+        if p.suffix.lower() == ".pdf":  # pdfplumber ya es dependencia; un PDF escaneado sin texto falla aquí
+            import pdfplumber
+            with pdfplumber.open(p) as pdf:
+                hay = any((pg.extract_text() or "").strip() for pg in pdf.pages)
+        else:
+            hay = bool(_leer(p.name, p).strip())
+    except Exception as e:
+        return falla(f"{p.name} no se pudo leer: {type(e).__name__}")
+    return pasa(p.name) if hay else falla(f"{p.name} no tiene texto")
 
 
 @regla("M07", "MIA: cada subapartado con contenido (≥40 palabras o tabla de datos)", {"MIA"}, S.P1,
@@ -134,6 +222,16 @@ def m07(ctx: Contexto) -> Resultado:
     malas = [t.split(" ", 1)[0] for t, n, tx, tab in secciones(d) if n == 2 and not tab and len(tx.split()) < 40]
     return falla(f"{ruta.name}: {len(malas)} subapartado(s) vacíos o de menos de 40 palabras: {', '.join(malas[:8])}") \
         if malas else pasa("todos los subapartados con contenido")
+
+
+@regla("M08", "MIA: modalidad regional no soportada (O.M.E.G.A. solo tiene la estructura particular, Guía 014)", {"MIA"}, S.P0,
+       "omega-asea/cero_rechazos/auditorias/2026-12-09_auditoria_MIA_regional.md; Guía 015 MIA-R")
+def m08(ctx: Contexto) -> Resultado:
+    from .catalogo import MIA, normalizar_homoclave
+    t = ctx.tramite
+    if t.modalidad == "regional" or MIA.get(normalizar_homoclave(t.homoclave) or "", ("",))[0] == "regional":
+        return falla("MIA regional: estructura de la Guía 015 no implementada en O.M.E.G.A.; no exportar")
+    return pasa("modalidad particular o sin declarar como regional")
 
 
 # ------------------------------------------------------------------ ARSH / ERA
@@ -176,11 +274,11 @@ def a03(ctx: Contexto) -> Resultado:
     return falla(f"{ruta.name}: radios fuera de Tabla 31 o distintos a los confirmados: {malos[:3]}") if malos else pasa(f"{len(filas)} radio(s) conformes")
 
 
-@regla("A04", "ARSH: KML y SHP de radios presentes y en EPSG:6372", ARSH, S.P1,
+@regla("A04", "ARSH: KML y SHP de radios presentes, en EPSG:6372 y centrados en el expediente", ARSH, S.P1,
        "pipeline_ARSH R11 (planos de radios, salida KML); Guía ARSH 2020 §5.5")
 def a04(ctx: Contexto) -> Resultado:
-    p = _cartografia(ctx)
-    return falla(p) if p else pasa("SHP en EPSG:6372 y KML presentes")
+    p = _cartografia(ctx, radios=True)
+    return falla(p) if p else pasa("SHP en EPSG:6372 y KML presentes, centrados en el expediente")
 
 
 @regla("A05", "ARSH: firmas de quien elabora, revisa y autoriza en planos", ARSH, S.P2,
@@ -252,6 +350,11 @@ def s01(ctx: Contexto) -> Resultado:
     filas = list(wb["Documento puente"].iter_rows(min_row=2, values_only=True))
     vacias = [f"{f[2]}" for f in filas
               if not (f[4] and f[-1] and re.search(r"p\.\s*\d+", str(f[-1])) and f[5] and (ctx.carpeta / str(f[5])).exists())]
+    fuera = [f"{f[2]} (p. {n} > {tot})" for f in filas if f[-1] and f[5] and (ctx.carpeta / str(f[5])).exists()
+             and (m := re.search(r"p\.\s*(\d+)", str(f[-1]))) and (n := int(m.group(1)))
+             and (tot := paginas_estimadas(ctx.carpeta / str(f[5]))) is not None and n > tot]
+    if fuera:
+        return falla(f"página citada que no existe en el documento citado: {', '.join(fuera[:8])}")
     if vacias or not filas:
         return falla(f"documento puente sin documento existente o sin Tomo/Sección/Página (p. N) en numerales: {', '.join(vacias[:8]) or 'todos'}")
     if reg:
@@ -262,13 +365,51 @@ def s01(ctx: Contexto) -> Resultado:
     return pasa(f"{len(filas)} numeral(es) con documento y ubicación")
 
 
-@regla("S02", "SASISOPA: Programa de Implementación presente", {"SASISOPA"}, S.P1,
+@regla("S02", "SASISOPA: Programa de Implementación presente, firmado y con plazo máximo de 2 años", {"SASISOPA"}, S.P1,
        "DACG ind. art. 17 fr. II (firmado, máx. 2 años); DACG com. art. 8 fr. III y art. 27")
 def s02(ctx: Contexto) -> Resultado:
-    if _regimen(ctx) == "industrial_registro":
+    reg = _regimen(ctx)
+    if reg == "industrial_registro":
         return no_aplica("el Programa de Implementación va con la Autorización (art. 17 fr. II)")
-    r = _archivos(ctx, "PI-00_*.docx")
-    return pasa(r[0].name) if r else falla("no hay PI-00_*.docx (Programa de Implementación) en la carpeta")
+    d, ruta = _docx(ctx, "PI-00_*.docx")
+    if d is None:
+        return falla("no hay PI-00_*.docx (Programa de Implementación) en la carpeta")
+    sin = [f.cells[0].text for t in d.tables if [c.text for c in t.rows[0].cells][:3] == ["Función", "Nombre", "Firma"]
+           for f in t.rows[1:] if not f.cells[2].text.strip()]
+    if not any(t.rows[0].cells[0].text == "Función" for t in d.tables) or sin:
+        return falla(f"{ruta.name}: sin firma ({'; '.join(sin[:3]) or 'no tiene tabla de firmas'})")
+    ini, fin, malas = [], [], 0
+    for t in d.tables:
+        h = [c.text for c in t.rows[0].cells]
+        if "Fecha de inicio" in h and "Fecha de término" in h:
+            for f in t.rows[1:]:
+                a, b = (_fecha(f.cells[h.index(x)].text) for x in ("Fecha de inicio", "Fecha de término"))
+                if a and b:
+                    ini.append(a), fin.append(b)
+                else:
+                    malas += 1
+    if not ini or malas:
+        return falla(f"{ruta.name}: {malas or 'todas las'} actividad(es) sin fecha de inicio y término válidas (dd/mm/aaaa)")
+    # el tope de 2 años es del art. 17 fr. II industrial; el comercial no fija tope (queda con fechas y firma)
+    if reg != "comercial" and max(fin) > _mas_anios(min(ini), 2):
+        return falla(f"{ruta.name}: el plazo ({min(ini):%d/%m/%Y} a {max(fin):%d/%m/%Y}) pasa de 2 años (art. 17 fr. II)")
+    return pasa(f"{ruta.name}: firmado, {min(ini):%d/%m/%Y} a {max(fin):%d/%m/%Y}")
+
+
+def _fecha(s: str):
+    from datetime import datetime
+    for f in ("%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s.strip(), f).date()
+        except ValueError:
+            pass
+
+
+def _mas_anios(d, n):
+    try:
+        return d.replace(year=d.year + n)
+    except ValueError:  # 29 de febrero
+        return d.replace(year=d.year + n, day=28)
 
 
 @regla("S03", "SASISOPA: dictamen del Tercero autorizado presente", {"SASISOPA"}, S.P1,

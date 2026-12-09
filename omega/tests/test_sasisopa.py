@@ -140,7 +140,7 @@ def test_compuerta_sasisopa(paquete, paquete_ind, tmp_path):
         assert r.resultado == "NO_EXPORTAR" and est["T05"] == "FALLA"  # HITL 4 sin redactar
         assert est["S01"] == "FALLA" and est["S04"] == "FALLA"         # puente "p. Pendiente", sin desarrollo técnico
         assert est["S03"] == "FALLA"                                   # sin dictamen del Tercero
-        assert est["S02"] == ("PASA" if reg == "comercial" else "NO_APLICA")
+        assert est["S02"] == ("FALLA" if reg == "comercial" else "NO_APLICA")  # PI sin firma ni fechas
         for f in c.glob("PI-00_*.docx"):
             f.unlink()
         est = {x.id: x.estado for x in compuerta(_exp(), c, "SASISOPA", Tramite(regimen_sasisopa=reg)).resultados}
@@ -181,9 +181,16 @@ def test_compuerta_sasisopa_relleno_puente_y_zip(paquete, tmp_path):
     wb.save(c / "Matriz_cumplimiento_SASISOPA.xlsx")
     assert _estados(c)["S01"] == "FALLA"
     for fila in ws.iter_rows(min_row=2):
-        fila[-1].value = "E01-1 / sección «4. Desarrollo técnico» / p. 3"
+        fila[-1].value = "E01-1 / sección «4. Desarrollo técnico» / p. 1"
     wb.save(c / "Matriz_cumplimiento_SASISOPA.xlsx")
     assert _estados(c)["S01"] == "PASA"
+    for fila in ws.iter_rows(min_row=2):  # S01: la página 99 no existe en un documento de pocas páginas
+        fila[-1].value = "E01-1 / sección «4. Desarrollo técnico» / p. 99"
+    wb.save(c / "Matriz_cumplimiento_SASISOPA.xlsx")
+    assert _estados(c)["S01"] == "FALLA"
+    for fila in ws.iter_rows(min_row=2):
+        fila[-1].value = "E01-1 / sección «4. Desarrollo técnico» / p. 1"
+    wb.save(c / "Matriz_cumplimiento_SASISOPA.xlsx")
     ws["F2"] = "no_existe.docx"
     wb.save(c / "Matriz_cumplimiento_SASISOPA.xlsx")
     assert _estados(c)["S01"] == "FALLA"
@@ -210,3 +217,39 @@ def test_reempaquetar_toma_documentos_completados(tmp_path):
     doc.unlink()
     with pytest.raises(FileNotFoundError):
         reempaquetar(tmp_path)
+
+
+def _llenar_pi(c, inicio, fin, firma="Firmado"):
+    for f in c.glob("PI-00_*.docx"):
+        d = Document(str(f))
+        for t in d.tables:
+            h = [x.text for x in t.rows[0].cells]
+            for r in t.rows[1:]:
+                if "Fecha de inicio" in h:
+                    r.cells[3].text, r.cells[4].text = inicio, fin
+                if h[:3] == ["Función", "Nombre", "Firma"]:
+                    r.cells[2].text = firma
+        d.save(str(f))
+
+
+def test_s02_firma_y_plazo(paquete_ind, tmp_path):
+    from omega.validador import compuerta
+    from omega.validador.tramite import Tramite
+
+    def s02(c):
+        return {x.id: x.estado for x in compuerta(_exp("ducto"), c, "SASISOPA", Tramite(regimen_sasisopa="industrial_autorizacion")).resultados}["S02"]
+    for i, (ini, fin, firma, esp) in enumerate((("01/03/2027", "01/03/2029", "Firmado", "PASA"),
+                                                ("01/03/2027", "02/03/2029", "Firmado", "FALLA"),   # 2 años y 1 día
+                                                ("01/03/2027", "01/03/2028", "", "FALLA"),            # sin firma
+                                                ("Pendiente HITL 4", "Pendiente HITL 4", "Firmado", "FALLA"))):  # sin fechas
+        c = tmp_path / f"s{i}"
+        shutil.copytree(paquete_ind["zip"].parent, c)
+        _llenar_pi(c, ini, fin, firma)
+        assert s02(c) == esp, (ini, fin, firma)
+
+
+def test_organigrama_del_expediente(tmp_path):
+    e = _exp()
+    e.organigrama = [{"puesto": "Gerente de operaciones", "nombre": "Persona Ficticia Gerente", "reporta_a": "Representante legal"}]
+    r = generar_paquete(e, tmp_path, "comercial")
+    assert any("Gerente de operaciones" in _texto_docx(d) and "Persona Ficticia Gerente" in _texto_docx(d) for d in r["documentos"])

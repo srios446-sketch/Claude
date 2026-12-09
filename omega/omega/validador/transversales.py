@@ -18,26 +18,39 @@ def _num(s: str) -> float:
     return float(s.replace(",", ""))
 
 
-@regla("T01", "Coherencia: mismo nombre de proyecto, exacto, en todos los documentos", TODOS, S.P1,
+def _variantes(docs, valor: str, etiqueta: re.Pattern, rotulo: str) -> list[str]:
+    """Documentos donde `valor` aparece con variante (mayúsculas, acentos, espacios) o bajo una etiqueta con otro valor."""
+    vn, prob = normalizar_texto(valor), []
+    for d in docs:
+        if valor not in d.texto and vn in normalizar_texto(d.texto):
+            prob.append(f"{d.relativa}: {rotulo} con variante (mayúsculas, acentos o espacios distintos)")
+        for m in etiqueta.finditer(d.texto):
+            v = m.group(1).split(" | ")[0].strip()
+            if v != valor and not (v.startswith(valor) and not v[len(valor)].isalnum()):
+                prob.append(f"{d.relativa}: '{rotulo}: {v[:60]}' ≠ '{valor}'")
+    return prob
+
+
+@regla("T01", "Coherencia: mismo nombre de proyecto, promovente y RFC, exactos, en todos los documentos", TODOS, S.P1,
        "causas_rechazo #6; Guía MIA-P I.1.1")
 def t01(ctx: Contexto) -> Resultado:
-    nombre = ctx.exp.proyecto.nombre
-    if not nombre:
+    p = ctx.exp.proyecto
+    if not p.nombre:
         return falla("el expediente no tiene nombre del proyecto")
     docs = ctx.documentos
     if not docs:
         return no_aplica("sin documentos en la carpeta")
-    nn = normalizar_texto(nombre)
-    etiqueta = re.compile(r"(?im)^\W*(?:nombre\s+del\s+proyecto|proyecto)\s*[:|–-]\s*(.+?)\s*$")
-    prob: list[str] = []
-    for d in docs:
-        if nombre not in d.texto and nn in normalizar_texto(d.texto):
-            prob.append(f"{d.relativa}: nombre con variante (mayúsculas, acentos o espacios distintos)")
-        for m in etiqueta.finditer(d.texto):
-            v = m.group(1).strip().rstrip(".")
-            if v != nombre and not (v.startswith(nombre) and not v[len(nombre)].isalnum()):
-                prob.append(f"{d.relativa}: 'Proyecto: {v[:60]}' ≠ '{nombre}'")
-    return falla("; ".join(prob)) if prob else pasa(f"nombre idéntico en {len(docs)} documento(s)")
+    prob = _variantes(docs, p.nombre, re.compile(r"(?im)^\W*(?:nombre\s+del\s+proyecto|proyecto)\s*[:|–-]\s*(.+?)\s*$"), "Proyecto")
+    if p.promovente:
+        prob += _variantes(docs, p.promovente, re.compile(
+            r"(?im)^\W*(?:nombre\s+del\s+promovente|promovente|raz[oó]n\s+social)\s*[:|–-]\s*(.+?)\s*$"), "Promovente")
+    if p.rfc:
+        # el RFC de la persona representante o responsable puede ser otro: solo se rechaza uno que no sea del expediente
+        propios = {x for x in (p.rfc, p.representante_legal.rfc, p.responsable_tecnico.rfc) if x}
+        rx = re.compile(r"\bRFC\b[\s:|]{1,5}([A-Za-zÑ&]{3,4}-?\d{6}-?[A-Za-z0-9]{3})\b", re.I)
+        prob += [f"{d.relativa}: RFC {m.group(1)} no es el del expediente ({p.rfc})"
+                 for d in docs for m in rx.finditer(d.texto) if m.group(1) not in propios]
+    return falla("; ".join(prob)) if prob else pasa(f"nombre, promovente y RFC idénticos en {len(docs)} documento(s)")
 
 
 @regla("T02", "Coherencia de coordenadas (expediente y documentos)", TODOS, S.P1,

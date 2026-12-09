@@ -343,6 +343,12 @@ class Permiso(Base):
     capacidad_autorizada: Inventario = None
 
 
+class PuestoOrganigrama(Base):
+    puesto: str
+    nombre: str
+    reporta_a: str | None = None  # puesto del que depende; None = cabeza del organigrama
+
+
 class Fechas(Base):
     elaboracion: date | None = None
     inicio_preparacion: date | None = None
@@ -454,6 +460,7 @@ class Expediente(Base):
     nodos: list[NodoProceso] = Field(default_factory=list)
     receptores: list[Receptor] = Field(default_factory=list)
     permisos: list[Permiso] = Field(default_factory=list)
+    organigrama: list[PuestoOrganigrama] = Field(default_factory=list)  # SASISOPA elemento 6
     fechas: Fechas = Field(default_factory=Fechas)
     procedencia: dict[str, Procedencia] = Field(default_factory=dict)
     conflictos: list[Conflicto] = Field(default_factory=list)

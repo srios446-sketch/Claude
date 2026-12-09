@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 EXTENSIONES = {".docx", ".xlsx", ".md", ".zip"}
+CHARS_PAGINA = 2000
 CARPETAS_INTERNAS = {"_interno", "interno", "borradores", "trabajo", "_trabajo"}
 
 
@@ -67,6 +68,30 @@ def secciones(d) -> list[tuple[str, int, str, bool]]:
             out[-1][2].extend(filas)
             out[-1][3] = out[-1][3] or any(c.text.strip() for f in t.rows[1:] for c in f.cells)
     return [(t, n, "\n".join(x for x in tx if x.strip()), tab) for t, n, tx, tab in out]
+
+
+def paginas_estimadas(ruta: Path) -> int | None:
+    """Páginas de un .docx/.md; None si no se puede estimar.
+
+    atajo: un .docx no guarda páginas; se cuentan los saltos de página explícitos y, entre ellos, el texto a razón de
+    CHARS_PAGINA caracteres por página (Carta, 11 pt, con tablas y espacios). Es un estimado: mejorar al convertir a PDF.
+    """
+    ext = Path(ruta).suffix.lower()
+    if ext == ".md":
+        return max(1, -(-len(Path(ruta).read_text(encoding="utf-8", errors="replace")) // CHARS_PAGINA))
+    if ext != ".docx":
+        return None
+    import docx
+    from docx.oxml.ns import qn
+    total, seg = 0, 0
+    for p in docx.Document(str(ruta)).element.body.iter(qn("w:p")):
+        if p.find(f".//{qn('w:pageBreakBefore')}") is not None:
+            total, seg = total + max(1, -(-seg // CHARS_PAGINA)), 0
+        seg += sum(len(t.text or "") for t in p.iter(qn("w:t")))
+        for br in p.iter(qn("w:br")):
+            if br.get(qn("w:type")) == "page":
+                total, seg = total + max(1, -(-seg // CHARS_PAGINA)), 0
+    return total + max(1, -(-seg // CHARS_PAGINA))
 
 
 def es_destinado(ruta: Path, carpeta: Path) -> bool:

@@ -193,6 +193,8 @@ def test_r15_aviso_pozo_y_tramite_eliminado(tmp_path):
 @pytest.mark.parametrize("rid,doc_mal", [
     ("T01", DOC + "Proyecto: Estación de Otro Nombre\n"),
     ("T01", DOC.replace(NOMBRE, NOMBRE.upper()) + f"{NOMBRE.lower()}\n"),
+    ("T01", DOC + "Promovente: Otra Empresa Ficticia, S.A.\n"),
+    ("T01", DOC + "RFC: ABC010101XY9\n"),
     ("T02", DOC.replace("580000.00", "580100.00")),
     ("T03", DOC.replace("1,450.00 m2", "1,900.00 m2")),
     ("T04", DOC.replace("60,000 kg", "90,000 kg")),
@@ -248,7 +250,7 @@ def test_t09_t10_t11_expediente(tmp_path):
 def test_bloqueadas_son_advertencia_nunca_pasa(tmp_path):
     (tmp_path / "m.md").write_text(DOC, encoding="utf-8")
     bloq = [r for r in REGISTRO if r.bloqueada]
-    assert len(bloq) == 7 and len(REGISTRO) - len(bloq) == 48
+    assert len(bloq) == 7 and len(REGISTRO) - len(bloq) == 49
     for inst in ("MIA", "ARSH", "SASISOPA"):
         rep = compuerta(hacer_exp(), tmp_path, inst, hacer_tr())
         for r in rep.resultados:

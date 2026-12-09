@@ -8,17 +8,17 @@ import shapefile
 from pyproj import CRS
 
 from omega.expediente.modelo import Expediente
-from omega.ingesta.coordenadas import geo_a_lambert_mx, utm_a_geo
+from omega.ingesta.coordenadas import geo_a_lambert_mx, geo_a_wgs84, utm_a_geo
 
-# atajo: la conversión a Lambert parte de WGS84 (geo_a_lambert_mx); si el polígono del expediente
-# está en otro datum la diferencia es submétrica para ITRF2008 y mayor para NAD27, revisar antes de ingresar.
+# KML y Lambert parten de WGS84: las geográficas del expediente se llevan a WGS84 según su datum.
+# atajo: ITRF2008 se toma como WGS84 (diferencia submétrica); NAD27 sin mallas de PROJ es aproximado.
 
 
 def vertices_geo(exp: Expediente) -> list[tuple[float, float]]:
-    """(lat, lon) del anillo cerrado; usa geográficas y, si no hay, convierte las UTM."""
+    """(lat, lon) WGS84 del anillo cerrado; usa geográficas y, si no hay, convierte las UTM."""
     u = exp.ubicacion
     if u.poligono_geo:
-        return [(v.lat, v.lon) for v in u.poligono_geo.vertices]
+        return [geo_a_wgs84(v.lat, v.lon, u.poligono_geo.datum.value) for v in u.poligono_geo.vertices]
     if u.poligono_utm:
         p = u.poligono_utm
         return [utm_a_geo(v.este, v.norte, p.zona, p.hemisferio, p.datum.value) for v in p.vertices]

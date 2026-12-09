@@ -84,8 +84,8 @@ def _bloque(doc, nombre):
         _filas_for(t, "permisos", "p", ["numero", "autoridad", "actividad", "vigencia"])
     elif nombre == "responsables":
         doc.add_heading("Responsables y organigrama", 2)
-        t = _tabla_filas(doc, ["Puesto", "Nombre"], None)
-        _filas_for(t, "organigrama", "o", ["puesto", "nombre"])
+        t = _tabla_filas(doc, ["Puesto", "Nombre", "Reporta a"], None)
+        _filas_for(t, "organigrama", "o", ["puesto", "nombre", "reporta_a"])
 
 
 def construir_plantilla(el: dict, d: dict) -> BytesIO:
