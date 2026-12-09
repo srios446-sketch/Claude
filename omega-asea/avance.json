@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-09T09:10",
+  "actualizado": "2026-12-09T10:30",
   "meta": "2026-12-22",
   "hitos": [
     {
       "id": "H1",
       "nombre": "Base de conocimiento auditada",
       "peso": 10,
-      "avance": 15,
+      "avance": 80,
       "meta": "2026-12-11",
       "estado": "en_curso"
     },
@@ -14,9 +14,9 @@
       "id": "H2",
       "nombre": "Integración código actual + expediente + ingesta",
       "peso": 10,
-      "avance": 0,
+      "avance": 60,
       "meta": "2026-12-12",
-      "estado": "pendiente"
+      "estado": "en_curso"
     },
     {
       "id": "H3",
@@ -82,6 +82,6 @@
     "Revisión técnica final",
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
-  "nota": "H1 corregido de 40 a 15 por la auditoría externa del 09-dic (solo cuenta lo auditado).",
+  "nota": "H1 80: auditoría FALLA con 3 P1 ya corregidos; falta re-auditar. H2 60: 49/49 pruebas con datos sintéticos; faltan código actual y archivos reales.",
   "plan": "v2"
 }

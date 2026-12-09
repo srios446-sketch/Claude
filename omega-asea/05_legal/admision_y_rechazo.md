@@ -26,7 +26,7 @@
 
 - → **Solicitud + MIA en la modalidad correcta** (particular o regional, **REIA 9–11**).
 - → **Resumen** de la MIA (**REIA 17 fr. II**).
-- → **Constancia de pago de derechos** (**REIA 17 fr. III**; **LFD 194-H**: MIA particular $48,338.98 / $96,680.23 / $145,021.50 según Tablas A y B; confirmar cuota del Anexo 19 RMF al pagar).
+- → **Constancia de pago de derechos** (**REIA 17 fr. III**; **LFD 194-H**: MIA particular $48,338.98 / $96,680.23 / $145,021.50 (texto LFD; **cuota del año POR CONFIRMAR** en Anexo 19 RMF vigente al pagar) según Tablas A y B; confirmar cuota del Anexo 19 RMF al pagar).
 - → **Estudio de riesgo** si hay actividad altamente riesgosa (**LGEEPA 30 párr. 2**; **REIA 17 último párr.**; contenido **REIA 18**).
 - → **Carta responsiva bajo protesta de decir verdad** del responsable técnico y del promovente (**LGEEPA 35 BIS 1**; **REIA 36**).
 - → **Personalidad**: acta constitutiva, poder, identificación (**LFPA 15**, 15-A).
