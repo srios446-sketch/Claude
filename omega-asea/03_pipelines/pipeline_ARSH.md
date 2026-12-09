@@ -17,7 +17,7 @@
   - **Meteorología**: **1.5 m/s con estabilidad A-B (día) y F (noche)**, salvo que se demuestre otra cosa con 10 años de datos.
   - **Explosión**: TNT con **10 % de la energía**.
 - **Matriz de riesgo**: la define el regulado (p. ej. 6×6), con regiones **A No tolerable / B ALARP / C Tolerable** [F15 §5.4.1.4].
-- **Actualización del ARSH**: **cada 5 años** o antes, si hay cambios, accidentes o una nueva etapa. Debe hacerlo un **equipo multidisciplinario** [F18 Anexo I, II.3–4].
+- **Actualización del ARSH**: **cada 5 años** o antes, si hay cambios, accidentes o una nueva etapa. Debe hacerlo un **equipo multidisciplinario** [F18 Anexo I, II.3–4]. Para estaciones de servicio, la **NOM-023-ASEA-2026** (vigor 24-05-2027) también exige el ARSH cada 5 años [FUND].
 - **El ARSH no tiene homoclave propia** en las listas revisadas: viaja dentro del SASISOPA (elemento II) o como ERA dentro de la MIA → **POR CONFIRMAR** que no exista entrega independiente en otras DACG.
 
 ---
@@ -115,7 +115,7 @@
 | Plazo | 82 días naturales [F8] | 124 días naturales (industrial) / 82 (expendio y distribución) [F8] |
 | Prevención | LFPA 17-A (≥ 5 días hábiles) [F3] | DACG: 10 a 20 días hábiles para prevenir; 10 a 15 días hábiles para subsanar [F18][F19] |
 | Vigencia | La de la autorización de la MIA [F2 art. 49] | **5 años** o antes si hay cambios [F18 Anexo I, II.3] |
-| Obligaciones | Seguros o garantías por actividad altamente riesgosa [F2 art. 51 fr. III]; **Programa para la Prevención de Accidentes** [F1 art. 147] | Mantenerlo actualizado; comunicar resultados al personal [F18 Anexo I, II.5] |
+| Obligaciones | Seguros o garantías por actividad altamente riesgosa [F2 art. 51 fr. III]; **Programa para la Prevención de Accidentes**, trámite **ASEA-00-030** [F1 art. 147][FUND F20] | Mantenerlo actualizado; comunicar resultados al personal [F18 Anexo I, II.5] |
 
 ---
 
@@ -167,10 +167,11 @@
 | F17 | "Tema 4 Materiales peligrosos" (curso; confirma la Tabla 31) | material de capacitación en gob.mx | 25-11-2022 | apoyo | https://www.gob.mx/cms/uploads/attachment/file/788901/TEMA_4_MATERIALES_PELIGROSOS.pdf |
 | F18 | DACG SASISOPA (régimen industrial), texto vigente | ASEA | DOF 13-05-2016; últ. mod. 04-05-2020 | arts. 12, 21; Anexo I, II.3–II.5 | https://www.gob.mx/cms/uploads/attachment/file/552807/DACG_s_SASISOPA_Insdutrial_Texto_Vigente.pdf |
 | F19 | DACG SASISOPA expendio y distribución | ASEA | DOF 16-06-2017 | arts. 9, 29 | https://www.gob.mx/cms/uploads/attachment/file/231626/2017_06_16_MAT_semarnat2a_SASISOPA_Expendio.pdf |
+| FUND | omega-asea/01_fundamentos/fundamentos.md (NOM-023-ASEA-2026 DOF 25-11-2026; PPA ASEA-00-030 según la Guía PPA 011 de ASEA) | O.M.E.G.A. | 2026 | verificado ahí | https://www.gob.mx/cms/uploads/attachment/file/1059317/011_GU_A_PPA_SH.pdf |
 | F26 | RMP Offsite Consequence Analysis, cap. 4 (referencia técnica) | US EPA | — | contraste de criterios | https://archive.epa.gov/emergencies/docs/chem/web/pdf/w-chap-04.pdf |
 
 ## POR CONFIRMAR
 1. Si alguna DACG sectorial (ductos, almacenamiento, GNL) exige entregar el ARSH como trámite independiente.
 2. Fecha de la guía del Estudio de Riesgo vigente [F16] y si la ASEA la sustituyó por la Guía ARSH para el ERA. La Guía ARSH dice que "puede utilizarse"; no es obligatoria.
 3. Si la ASEA acepta AEGL o ERPG como alternativa a IDLH y TLV (la guía no lo prevé).
-4. Si se exige el Programa para la Prevención de Accidentes como trámite aparte para el sector y con qué homoclave.
+4. Plazo de resolución del PPA ASEA-00-030 (01_fundamentos también lo marca POR CONFIRMAR).

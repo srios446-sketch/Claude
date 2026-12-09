@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T04:10",
+  "actualizado": "2026-12-09T09:10",
   "meta": "2026-12-22",
   "hitos": [
     {
@@ -12,7 +12,7 @@
     },
     {
       "id": "H2",
-      "nombre": "Expediente maestro + ingesta de archivos",
+      "nombre": "Integración código actual + expediente + ingesta",
       "peso": 10,
       "avance": 0,
       "meta": "2026-12-12",
@@ -20,15 +20,15 @@
     },
     {
       "id": "H3",
-      "nombre": "Motor de consecuencias propio (sustituto ALOHA)",
-      "peso": 15,
+      "nombre": "Puente PHAST/EFFECTS + verificador propio",
+      "peso": 10,
       "avance": 0,
       "meta": "2026-12-14",
       "estado": "pendiente"
     },
     {
       "id": "H4",
-      "nombre": "Pilar A: ARSH/ERA completo",
+      "nombre": "Pilar A: ARSH/ERA + PPA",
       "peso": 15,
       "avance": 0,
       "meta": "2026-12-16",
@@ -44,8 +44,8 @@
     },
     {
       "id": "H6",
-      "nombre": "Pilar B: MIA completa",
-      "peso": 15,
+      "nombre": "Pilar B: MIA (ensamblador + HITL)",
+      "peso": 10,
       "avance": 0,
       "meta": "2026-12-19",
       "estado": "pendiente"
@@ -68,8 +68,8 @@
     },
     {
       "id": "H9",
-      "nombre": "Prueba piloto de punta a punta + HITL",
-      "peso": 5,
+      "nombre": "Prueba piloto: reproduce expediente y detecta prevenciones",
+      "peso": 15,
       "avance": 0,
       "meta": "2026-12-21",
       "estado": "pendiente"
@@ -82,5 +82,6 @@
     "Revisión técnica final",
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
-  "nota": "H1 corregido de 40 a 15 por la auditoría externa del 09-dic (solo cuenta lo auditado)."
+  "nota": "H1 corregido de 40 a 15 por la auditoría externa del 09-dic (solo cuenta lo auditado).",
+  "plan": "v2"
 }

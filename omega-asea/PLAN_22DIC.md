@@ -2,7 +2,16 @@
 
 **En una línea:** el 22-dic O.M.E.G.A. se abre, recibe los archivos del proyecto y entrega los paquetes ARSH/ERA, MIA y SASISOPA listos para revisión humana y firma, con un motor de consecuencias propio en lugar de ALOHA.
 
-Versión 1 · 2026-12-09 · Autor: orquestador (Claude) · Lo audita: auditor externo de entrega.
+Versión 2 · 2026-12-09 · Autor: orquestador (Claude) · Lo audita: auditor externo de entrega.
+
+## Cambios v2 (respuesta a la auditoría externa que rechazó la v1)
+→ **P0-1 Código existente:** Sebastian sube hoy el código actual de O.M.E.G.A.; se reutiliza primero (HAZOP, mapas, plantillas) y solo se construye lo que falte. Entra en H2.
+→ **P0-2 Radios:** Sebastian tiene **PHAST o EFFECTS**. Los radios que van al expediente salen de ese software (**HITL**). O.M.E.G.A. exporta los escenarios listos para capturar, importa los resultados y su motor propio **solo verifica** (±20 %) los fenómenos del piloto. H3 baja de 15 % a 10 %.
+→ **P0-3 Piloto:** llega el **10-dic**, con su oficio de prevención si lo tuvo.
+→ **P0-4 Base legal:** ya existe `05_legal/` (94 instrumentos, 38 reglas de admisión y rechazo) y `base_leyes/indice.md` (67 ligas oficiales).
+→ **P0-5 MIA:** H6 es un **ensamblador de capítulos con HITL**: O.M.E.G.A. arma lo que sale del expediente y de las capas oficiales; el trabajo de campo y la vinculación jurídica los firma una persona.
+→ **P0-6 Cero rechazos:** se mide contra el piloto: el paquete reproduce el expediente aprobado y el validador detecta las prevenciones reales que recibió. H9 sube de 5 % a 15 %.
+→ **P1:** se agregan el **PPA** (Programa para la Prevención de Accidentes, ingresa con el ERA) y la separación **ERA / ARSH**; los umbrales de zona son solo los de la Guía ARSH (5 / 1.4 kW/m², 1.0 / 0.5 psi, IDLH / TLV); 12.5 kW/m² y 3 psi quedan solo como daño a equipo. No se cita NOM-007-SECRE-2010 (no vigente).
 
 ## 1. Qué significa "funcionando" (definición de terminado)
 → **Se abre:** una aplicación local (navegador en `localhost`) que arranca con un solo comando o doble clic.
@@ -56,14 +65,14 @@ ingesta → expediente.json → motores → validador cero rechazos → HITL →
 | Hito | Peso | Meta |
 |---|---|---|
 | H1 Base de conocimiento auditada | 10 % | 11-dic |
-| H2 Expediente maestro + ingesta | 10 % | 12-dic |
-| H3 Motor de consecuencias validado | 15 % | 14-dic |
-| H4 Pilar A: ARSH/ERA completo | 15 % | 16-dic |
+| H2 Integración del código actual + expediente maestro + ingesta | 10 % | 12-dic |
+| H3 Puente PHAST/EFFECTS + verificador propio | 10 % | 14-dic |
+| H4 Pilar A: ARSH/ERA + PPA completo | 15 % | 16-dic |
 | H5 Pilar C: SASISOPA (paquete docxtpl) | 10 % | 17-dic |
-| H6 Pilar B: MIA completa | 15 % | 19-dic |
+| H6 Pilar B: MIA (ensamblador de capítulos + HITL) | 10 % | 19-dic |
 | H7 Validador cero rechazos (3 listas) | 10 % | 19-dic |
 | H8 App local que abre, recibe y entrega | 10 % | 20-dic |
-| H9 Prueba de punta a punta con caso piloto + HITL | 5 % | 21-dic |
+| H9 Prueba piloto: reproduce el expediente y detecta sus prevenciones | 15 % | 21-dic |
 | **Colchón** | — | 22-dic |
 → **El orden** prioriza el pilar que ya se construía (A), luego el de más valor comercial y menor riesgo técnico (C), y al final el más pesado en redacción (B).
 → **Fuente única del avance:** `omega-asea/avance.json`, que alimenta la página de avance.
@@ -84,6 +93,7 @@ ingesta → expediente.json → motores → validador cero rechazos → HITL →
 | Código actual de O.M.E.G.A. en la PC | Medio | Núcleo nuevo en el repo; integración después del 22-dic |
 
 ## 8. Qué necesito de Sebastian
-1. **Un proyecto anterior completo** (ARSH o MIA ya ingresado o aprobado), para la prueba piloto. Va en `entregas/`, que no se versiona.
+1. **Un proyecto anterior completo** (ARSH o MIA ya ingresado o aprobado), para la prueba piloto, el **10-dic**. Va en `entregas/`, que no se versiona.
+0. **El código actual de O.M.E.G.A.**, hoy (confirmado).
 2. **La fuente** de que ASEA ya no acepta ALOHA (oficio, prevención o criterio), si la tienes.
 3. **Formato corporativo** en Word (logo, encabezados) para las plantillas.

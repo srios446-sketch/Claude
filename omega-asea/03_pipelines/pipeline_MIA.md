@@ -50,7 +50,7 @@
 ### 1.4 Administrativas
 - Pago de derechos LFD 194-H: calcular con la Tabla A y la Tabla B [F9].
 - Estudio de Riesgo, si hay actividad altamente riesgosa [F1 art. 30][F2 art. 17]. Ver pipeline_ARSH.md.
-- Formato de solicitud: **POR CONFIRMAR**. La página del trámite no lo nombra, y los acuerdos de 2025 y 2026 no tocan la MIA [F7][F10][F11].
+- Formato de solicitud: **POR CONFIRMAR**. La página del trámite no lo nombra, y los acuerdos de 2025 y 2026 no tocan la MIA [F7][F10][F11]. Las homoclaves y plazos coinciden con 01_fundamentos/fundamentos.md §1.
 
 ---
 
@@ -177,7 +177,7 @@
 | F7 | Ficha ASEA-00-015-C (página del trámite) | ASEA | 29-03-2021 | Segundo Listado, ventanilla, horario, montos 2023 | https://www.gob.mx/asea/documentos/asea-00-015-c |
 | F8 | Acuerdo que simplifica los tiempos de respuesta de trámites ASEA | ASEA | DOF 26-11-2020 (firmado 11-11-2020) | 015-A/B/C y 024: de 60 días hábiles a **82 días naturales** | https://sidof.segob.gob.mx/notas/docFuente/5605872 |
 | F9 | Ley Federal de Derechos | Congreso | últ. ref. DOF 13-11-2026; cuotas 2026 según RMF Anexo 4 (DOF 28-12-2025) | art. 194-H, Tablas A y B | https://www.diputados.gob.mx/LeyesBiblio/pdf/LFD.pdf |
-| F10 | Acuerdo de simplificación ASEA (solo formatos de pozos y datos del regulado) | ASEA | DOF 02-11-2026 | no toca MIA ni SASISOPA | https://www.gob.mx/asea/articulos/se-publica-el-acuerdo-por-el-que-se-establecen-acciones-de-simplificacion-para-tramites-que-se-realizan-ante-la-asea |
+| F10 | Acuerdo de simplificación ASEA (formatos de pozos; elimina los informes SASISOPA ASEA-00-026, -028 y -029; ver 01_fundamentos F10) | ASEA | DOF 02-11-2026 | no toca la MIA | https://www.gob.mx/asea/articulos/se-publica-el-acuerdo-por-el-que-se-establecen-acciones-de-simplificacion-para-tramites-que-se-realizan-ante-la-asea |
 | F11 | Acuerdo de simplificación ASEA (licencias de estaciones, LAU, 02-008/009-D) | ASEA | 2025 (fecha DOF **POR CONFIRMAR**; despachos dicen 05-11-2025) | no toca MIA | https://sidof.segob.gob.mx/notas/docFuente/5771951 |
 | F12 | Acuerdo de simplificación de impacto ambiental de **SEMARNAT** (no aplica a la ASEA) | SEMARNAT | DOF 01-04-2026 | contraste | https://dof.gob.mx/nota_detalle.php?codigo=5783845&fecha=01%2F04%2F2026 |
 | F14 | Reglas Generales OPE 2.0 (fuente secundaria) | ASEA | DOF 03-07-2025 | ingreso electrónico optativo | https://hlc.com/es/publications/asea-lanza-ope-20-nueva-era-para-tramites-electronicos-en-el-sector-hidrocarburos |

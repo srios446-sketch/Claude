@@ -7,8 +7,8 @@
 ## TL;DR
 
 - **Hay dos regímenes. Decidir primero cuál aplica:**
-  - **Industrial**: exploración y extracción; petróleo; gas natural (proceso, transporte, almacenamiento, distribución); almacenamiento de GLP y petrolíferos; transporte y distribución de **alto riesgo**; ductos petroquímicos [F18 art. 2]. Son **dos trámites**: Registro de la Conformación (**FF-ASEA-048**, antes de construir) y Autorización de la Implementación (**FF-ASEA-044**, homoclave **ASEA-00-022**, antes de operar) [F18 arts. 7, 8, 15, 17][F8].
-  - **Expendio y distribución** (estaciones de servicio, gas LP, gas natural): **ASEA-01-005** (registro + autorización en un trámite) y **ASEA-01-007** (distribución) [F19 arts. 8, 16][F8].
+  - **Industrial**: exploración y extracción; petróleo; gas natural (proceso, transporte, almacenamiento, distribución); almacenamiento de GLP y petrolíferos; transporte y distribución de **alto riesgo**; ductos petroquímicos [F18 art. 2]. Son **dos trámites**: Registro de la Conformación (**ASEA-00-021**, FF-ASEA-048, antes de construir) y Autorización de la Implementación (**ASEA-00-022**, FF-ASEA-044, antes de operar) [F18 arts. 7, 8, 15, 17][F8][FUND §3].
+  - **Expendio y distribución** (estaciones de servicio, gas LP, gas natural): **ASEA-01-005** (expendio: registro + autorización en un trámite), **ASEA-01-006** (constancia de conformación + CURR, distribución) y **ASEA-01-007** (autorización por proyecto, distribución) [F19 arts. 8, 16][F8][FUND §3].
 - **Plazos**:
   - **Industrial**: prevención ≤ 20 días hábiles y 15 para subsanar; admisión ≤ 20; observaciones ≤ 50 días hábiles y **30 para atenderlas**; resolución **90 días hábiles**, que la ASEA fijó en **124 días naturales** [F18 arts. 18-20][F8].
   - **Expendio**: prevención 10 + 10; observaciones 40 + 30; resolución **60 días hábiles → 82 días naturales** [F19 arts. 9-11][F8].
@@ -63,8 +63,8 @@
 | S8 | Solicitud de **Autorización** (antes de operar) | FF-ASEA-044 [F18 arts. 15, 17]; en expendio, registro y autorización en un solo trámite y un registro para varios permisos del mismo titular [F19 arts. 15-16]. |
 | S9 | **Ingreso** | En línea (medios que establezca la ASEA) o presencial: original y copia, en español, con versión digital [F18 art. 6]. OPE 2.0 [F14]. |
 | S10 | Prevención y observaciones | Responder punto por punto dentro del plazo (§5). |
-| S11 | Implementación | Informes **semestrales** del programa, dentro de los primeros 20 días hábiles de cada periodo [F18 art. 29][F19 art. 36 (distribución)]. |
-| S12 | Operación | **Informe anual de desempeño en el primer trimestre** (Anexo V) [F18 art. 29 BIS][F19 art. 37]. **Auditoría externa cada 2 años**; informe y plan de hallazgos en ≤ 20 días hábiles; seguimiento semestral [F18 arts. 30-31][F19 arts. 38-40]. Avisos de cambios y de no ejecución (art. 28 BIS) [F18]. |
+| S11 | Implementación | La DACG pide informes **semestrales** del programa [F18 art. 29][F19 art. 36], pero el **Acuerdo DOF 02-11-2026 eliminó su presentación (ASEA-00-026)**. Se ejecuta y se conserva la evidencia; no se entrega [FUND F10]. |
+| S12 | Operación | **Informe anual de desempeño (ASEA-00-027), primer trimestre, formato FF-ASEA-061** [F18 art. 29 BIS][F19 art. 37][FUND F10]. **Auditoría externa cada 2 años: sigue siendo obligatoria** [F18 art. 30][F19 art. 38]. Desde el 02-11-2026 **ya no se presentan** el informe de resultados (ASEA-00-029) ni los semestrales de hallazgos (ASEA-00-028) [FUND F10]. Avisos de modificación (ASEA-00-025) y de no ejecución (art. 28 BIS) [F18][FUND §3]. |
 
 ### 2.1 Los 18 elementos (Ley ASEA art. 13) [F21] → apartado de la DACG [F18 Anexo I]
 | Ley art. 13 | Elemento | DACG Anexo I | Evidencia mínima |
@@ -123,14 +123,14 @@
 | Dato | Industrial | Expendio / distribución |
 |---|---|---|
 | Autoridad | ASEA [F21] | ASEA |
-| Homoclave | **ASEA-00-022** Autorización (registro: homoclave **POR CONFIRMAR**) [F8] | **ASEA-01-005** expendio; **ASEA-01-007** distribución; **ASEA-01-008** modificación [F8] |
+| Homoclave | **ASEA-00-021** Registro; **ASEA-00-022** Autorización [F8][FUND §3] | **ASEA-01-005** expendio; **ASEA-01-006** y **01-007** distribución; **ASEA-01-008** modificación [F8][FUND §3] |
 | Cuándo | Registro antes de construir; autorización antes de operar [F18 arts. 7, 15] | Antes de cualquier etapa [F19 art. 8] |
 | Prevención (autoridad) | Registro: 10 días; autorización: ≤ 20 días hábiles [F18 arts. 9, 18] | ≤ 10 días hábiles [F19 art. 9] |
 | Para subsanar | Registro: 10 días hábiles; autorización: 15 [F18 arts. 9, 18] | 10 días hábiles [F19 art. 9] |
 | Observaciones | Una sola vez, ≤ 50 días hábiles; **30** para atender; suspende el plazo [F18 art. 20] | ≤ 40 días hábiles; 30 para atender [F19 art. 10] |
 | Resolución | Registro: 15 días hábiles [F18 art. 11]; Autorización: 90 días hábiles → **124 días naturales** [F18 art. 19][F8] | 60 días hábiles → **82 días naturales** [F19 art. 11][F8] |
 | Vigencia | Durante toda la vida del proyecto, con operación permanente [F18 art. 28]; ARSH cada 5 años | Ídem [F19 art. 35] |
-| Obligaciones | Informes semestrales de implementación; informe anual (1er trimestre); auditoría externa bienal (+ informe en 20 días hábiles); seguimiento semestral de hallazgos [F18 arts. 29-31] | Informe anual (1er trimestre); auditoría externa bienal; seguimiento semestral de hallazgos [F19 arts. 37-40] |
+| Obligaciones | Informe anual ASEA-00-027 (1er trimestre, FF-ASEA-061); auditoría externa bienal **sin presentar** el informe ni los semestrales (eliminados el 02-11-2026) [F18 arts. 29 BIS-31][FUND F10] | Ídem [F19 arts. 37-40][FUND F10] |
 | Si niegan | Se puede presentar una nueva solicitud [F18 arts. 13, 22][F19 art. 13] | Ídem |
 
 ---
@@ -159,7 +159,7 @@
 | S5 dictamen | — | FALTA (externo) | Paquete listo para el Tercero Autorizado |
 | S6–S8 solicitudes | — | FALTA | Llenado de FF-ASEA-048 y 044; Programa de Implementación ≤ 2 años |
 | S10 observaciones | — | FALTA | Plantilla de respuesta punto por punto con contador de 30 días hábiles |
-| S11–S12 post | — | FALTA | Calendario de informes semestrales y anuales y de auditoría bienal |
+| S11–S12 post | — | FALTA | Calendario: informe anual ASEA-00-027 y auditoría bienal (con la evidencia guardada) |
 | Gates | — | FALTA | Detector de placeholders y de datos de otro cliente |
 
 ---
@@ -173,13 +173,14 @@
 | F14 | Reglas OPE 2.0 (fuente secundaria) | ASEA | DOF 03-07-2025 | ingreso electrónico | https://hlc.com/es/publications/asea-lanza-ope-20-nueva-era-para-tramites-electronicos-en-el-sector-hidrocarburos |
 | F15 | Guía ARSH | ASEA | rev. 10-08-2020 | elemento III | https://www.gob.mx/cms/uploads/attachment/file/569599/V.Web_GUIA_ARSH_10.08.2020.pdf |
 | F18 | DACG SASISOPA (industrial), texto vigente | ASEA | DOF 13-05-2016; últ. mod. 04-05-2020 | arts. 2, 6–22, 27–31; Anexos I, II, IV, V | https://www.gob.mx/cms/uploads/attachment/file/552807/DACG_s_SASISOPA_Insdutrial_Texto_Vigente.pdf |
-| F19 | DACG SASISOPA expendio de GN, distribución y expendio de GLP y petrolíferos | ASEA | DOF 16-06-2017 (vigor 14-10-2017); modificación 2018 **POR CONFIRMAR** | arts. 8–16, 27, 35–40 | https://www.gob.mx/cms/uploads/attachment/file/231626/2017_06_16_MAT_semarnat2a_SASISOPA_Expendio.pdf |
+| F19 | DACG SASISOPA expendio de GN, distribución y expendio de GLP y petrolíferos | ASEA | DOF 16-06-2017 (vigor 14-10-2017); últ. mod. DOF 02-08-2018 (texto de la modificación no revisado aquí) | arts. 8–16, 27, 35–40 | https://www.gob.mx/cms/uploads/attachment/file/231626/2017_06_16_MAT_semarnat2a_SASISOPA_Expendio.pdf |
 | F20 | SASISOPA para expendio y distribución al público | ASEA | 10-08-2018 | marco, guía tipo | https://www.gob.mx/asea/acciones-y-programas/sasisopa-para-actividades-de-expendio-y-distribucion-al-publico |
 | F21 | Ley de la ASEA | Congreso | DOF 11-08-2014; últ. ref. 11-05-2022 | art. 13 (18 elementos) | https://www.diputados.gob.mx/LeyesBiblio/ |
+| FUND | omega-asea/01_fundamentos/fundamentos.md (§3; F10 = Acuerdo ASEA DOF 02-11-2026 que elimina ASEA-00-026, -028 y -029, verificado) | O.M.E.G.A. | 2026 | homoclaves 00-021, 00-025, 00-027, 01-006 | https://dof.gob.mx/nota_detalle.php?codigo=5802719&fecha=02/11/2026 |
 | F22 | Ley del Sector Hidrocarburos | Congreso | DOF 18-03-2025 | abroga la Ley de Hidrocarburos; CNE | https://www.diputados.gob.mx/LeyesBiblio/ref/lsh.htm |
 
 ## POR CONFIRMAR
-1. Homoclave del **Registro de la Conformación** en el régimen industrial.
+1. Monto 2026 del aprovechamiento (ver punto 3).
 2. Texto de la modificación de 2018 a la DACG de expendio: ¿sigue exigiendo el dictamen del tercero y los mismos plazos?
 3. Monto del aprovechamiento 2026 por registro y autorización.
 4. Si la DACG industrial cambió después del 04-05-2020 (el texto vigente revisado es de esa fecha).
