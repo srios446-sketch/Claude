@@ -1,0 +1,38 @@
+"""Detector de marcadores sin llenar y de datos de otro cliente."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from omega.expediente.modelo import normalizar_texto
+
+PATRONES = [
+    ("POR CONFIRMAR", re.compile(r"POR\s+CONFIRMAR", re.I)),
+    ("{{", re.compile(r"\{\{|\}\}|\{%")),
+    ("XXX", re.compile(r"(?<![A-Za-z])X{3,}(?![A-Za-z])")),
+    ("[PENDIENTE]", re.compile(r"\[\s*PENDIENTE[^\]]*\]|\bPENDIENTE\s+DE\s+LLENAR\b", re.I)),
+]
+
+
+@dataclass
+class Hallazgo:
+    documento: str
+    marcador: str
+    linea: int
+    contexto: str
+
+
+def buscar_marcadores(documentos, nombres_ajenos: list[str]) -> list[Hallazgo]:
+    out: list[Hallazgo] = []
+    ajenos = [(n, normalizar_texto(n)) for n in nombres_ajenos if n.strip()]
+    for d in documentos:
+        for i, linea in enumerate(d.texto.splitlines(), 1):
+            for etiqueta, rx in PATRONES:
+                if rx.search(linea):
+                    out.append(Hallazgo(d.relativa, etiqueta, i, linea.strip()[:100]))
+            nl = normalizar_texto(linea)
+            for n, nn in ajenos:
+                if nn in nl:
+                    out.append(Hallazgo(d.relativa, f"nombre ajeno: {n}", i, linea.strip()[:100]))
+    return out

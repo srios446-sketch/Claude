@@ -178,6 +178,8 @@ def construir_parser() -> argparse.ArgumentParser:
     g.add_argument("--salida", default="sasisopa_salida")
     g.add_argument("--logo")
     g.set_defaults(func=cmd_sasisopa_generar)
+    from omega.consecuencias.comandos import registrar as _h3
+    _h3(sub)  # H3 consecuencias
     return p
 
 
