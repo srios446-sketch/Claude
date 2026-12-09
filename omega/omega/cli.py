@@ -136,6 +136,27 @@ def cmd_sasisopa_generar(args) -> int:
     return 0
 
 
+def cmd_validar(args) -> int:
+    from omega.validador import NO_EXPORTAR, compuerta
+
+    carpeta = Path(args.carpeta)
+    if not carpeta.is_dir():
+        print(f"No es una carpeta: {carpeta}", file=sys.stderr)
+        return 2
+    ruta = Path(args.expediente)
+    if not ruta.exists() and (carpeta / NOMBRE_ARCHIVO).exists():
+        ruta = carpeta / NOMBRE_ARCHIVO
+    if not ruta.exists():
+        print(f"No existe {args.expediente}. Crea uno con `omega nuevo`.", file=sys.stderr)
+        return 2
+    rep = compuerta(cargar(ruta), carpeta, args.instrumento)
+    if args.salida:
+        md, js = rep.escribir(args.salida)
+        print(f"Reportes: {md} y {js}")
+    print(rep.a_json() if args.json else rep.a_markdown())
+    return 1 if rep.resultado == NO_EXPORTAR else 0
+
+
 def construir_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="omega", description="O.M.E.G.A. · expediente maestro e ingesta")
     p.add_argument("--expediente", default=NOMBRE_ARCHIVO, help="ruta de expediente.json (por defecto ./expediente.json)")
@@ -171,6 +192,13 @@ def construir_parser() -> argparse.ArgumentParser:
     s.add_argument("--salida")
     s.set_defaults(func=cmd_resumen)
 
+    s = sub.add_parser("validar", help="validador cero rechazos: EXPORTAR / NO_EXPORTAR")
+    s.add_argument("--instrumento", required=True, choices=["MIA", "ARSH", "ERA", "PPA", "SASISOPA"])
+    s.add_argument("--carpeta", required=True)
+    s.add_argument("--salida", help="carpeta donde escribir reporte_cero_rechazos.md/.json")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(func=cmd_validar)
+
     s = sub.add_parser("sasisopa", help="paquete documental SASISOPA (H5)")
     ss = s.add_subparsers(dest="subcomando", required=True)
     g = ss.add_parser("generar", help="genera .docx, matriz .xlsx y .zip")
@@ -185,7 +213,7 @@ def construir_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = construir_parser().parse_args(argv)
-    if args.comando != "nuevo" and args.comando != "ingesta" and not Path(args.expediente).exists():
+    if args.comando not in ("nuevo", "ingesta", "validar") and not Path(args.expediente).exists():
         print(f"No existe {args.expediente}. Crea uno con `omega nuevo`.", file=sys.stderr)
         return 2
     return args.func(args)

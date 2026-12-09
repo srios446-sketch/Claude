@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T10:30",
+  "actualizado": "2026-12-09T12:00",
   "meta": "2026-12-22",
   "hitos": [
     {
@@ -22,9 +22,9 @@
       "id": "H3",
       "nombre": "Puente PHAST/EFFECTS + verificador propio",
       "peso": 10,
-      "avance": 0,
+      "avance": 60,
       "meta": "2026-12-14",
-      "estado": "pendiente"
+      "estado": "en_curso"
     },
     {
       "id": "H4",
@@ -38,9 +38,9 @@
       "id": "H5",
       "nombre": "Pilar C: SASISOPA (paquete docxtpl)",
       "peso": 10,
-      "avance": 0,
+      "avance": 60,
       "meta": "2026-12-17",
-      "estado": "pendiente"
+      "estado": "en_curso"
     },
     {
       "id": "H6",
@@ -54,9 +54,9 @@
       "id": "H7",
       "nombre": "Validador cero rechazos",
       "peso": 10,
-      "avance": 0,
+      "avance": 60,
       "meta": "2026-12-19",
-      "estado": "pendiente"
+      "estado": "en_curso"
     },
     {
       "id": "H8",
@@ -82,6 +82,6 @@
     "Revisión técnica final",
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
-  "nota": "H1 80: auditoría FALLA con 3 P1 ya corregidos; falta re-auditar. H2 60: 49/49 pruebas con datos sintéticos; faltan código actual y archivos reales.",
+  "nota": "Avance verificado por pytest (118/118) solo con datos sintéticos. H3/H5/H7 al 60 %: falta probar con el piloto real y la revisión humana.",
   "plan": "v2"
 }

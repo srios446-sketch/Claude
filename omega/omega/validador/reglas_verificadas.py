@@ -6,7 +6,7 @@ import re
 from datetime import date
 
 from . import catalogo as cat
-from .base import (Contexto, Resultado, Severidad as S, TODOS, falla, no_aplica, pasa, regla)
+from .base import (Contexto, Estado, Resultado, Severidad as S, TODOS, falla, no_aplica, pasa, regla)
 from .calendario import (LFPA_MIN_SUBSANAR, MIA_INFO_ADICIONAL, MIA_INTEGRACION, MIA_PRORROGA_MAX,
                          MIA_SUSPENSION_MAX, OBSERVACIONES, PLAZO_RESOLUCION_HOMOCLAVE,
                          PLAZO_RESOLUCION_REGIMEN, PREVENCION_EMITIR, PREVENCION_SUBSANAR,
@@ -138,14 +138,16 @@ def _regla_dacg(ctx: Contexto, reg_req: str) -> Resultado:
     reg = regimen_de("SASISOPA", _hc(ctx), t.regimen_sasisopa)
     if reg != reg_req:
         return no_aplica(f"el régimen del trámite no es {reg_req}")
-    r = _prevencion(ctx, PREVENCION_EMITIR[reg], "habiles", PREVENCION_SUBSANAR[reg])
+    partes = [_prevencion(ctx, PREVENCION_EMITIR[reg], "habiles", PREVENCION_SUBSANAR[reg])]
     if reg in OBSERVACIONES:
         o = _observaciones(ctx, reg)
         if o is not None:
-            if o.estado == "FALLA" or r.estado == "NO_APLICA":
-                return o if r.estado != "FALLA" else falla(r.evidencia + " | " + o.evidencia)
-            return pasa(r.evidencia + " | " + o.evidencia)
-    return r
+            partes.append(o)
+    partes = [x for x in partes if x.estado != Estado.NO_APLICA]
+    if not partes:
+        return no_aplica("sin prevención ni observaciones registradas")
+    texto = " | ".join(x.evidencia for x in partes)
+    return falla(texto) if any(x.estado == Estado.FALLA for x in partes) else pasa(texto)
 
 
 @regla("R04", "SASISOPA Industrial Registro: prevención 10 / subsanar 10 / resolución 15 días hábiles",
