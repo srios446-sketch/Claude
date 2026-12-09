@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T14:30",
+  "actualizado": "2026-12-09T15:00",
   "meta": "2026-12-22",
   "hitos": [
     {
@@ -30,7 +30,7 @@
       "id": "H4",
       "nombre": "Pilar A: ARSH/ERA + PPA",
       "peso": 15,
-      "avance": 80,
+      "avance": 60,
       "meta": "2026-12-16",
       "estado": "en_curso"
     },
@@ -38,7 +38,7 @@
       "id": "H5",
       "nombre": "Pilar C: SASISOPA (paquete docxtpl)",
       "peso": 10,
-      "avance": 60,
+      "avance": 50,
       "meta": "2026-12-17",
       "estado": "en_curso"
     },
@@ -46,7 +46,7 @@
       "id": "H6",
       "nombre": "Pilar B: MIA (ensamblador + HITL)",
       "peso": 10,
-      "avance": 70,
+      "avance": 60,
       "meta": "2026-12-19",
       "estado": "en_curso"
     },
@@ -54,7 +54,7 @@
       "id": "H7",
       "nombre": "Validador cero rechazos",
       "peso": 10,
-      "avance": 80,
+      "avance": 60,
       "meta": "2026-12-19",
       "estado": "en_curso"
     },
@@ -62,7 +62,7 @@
       "id": "H8",
       "nombre": "App local: abrir, subir archivos, descargar",
       "peso": 10,
-      "avance": 75,
+      "avance": 55,
       "meta": "2026-12-20",
       "estado": "en_curso"
     },
@@ -82,7 +82,7 @@
     "Revisión técnica final",
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
-  "nota": "Reauditoría: PPA PASA, ARSH 4/5 P1 cerrados y H-A8 corregido (marcador PENDIENTE DE CONFIRMAR). App con HAZOP/MIA/ARSH/PPA. 147 pruebas pasan. ARSH sigue bloqueado (A06) hasta tener la matriz con fuente de Sebastian.",
+  "nota": "Ajustado a la baja por auditor externo (2026-12-09_1430): el avance mide definición de terminado, no código escrito. Nada llega a 100 sin piloto real. 147 pruebas pasan.",
   "plan": "v2",
   "pendientes_sebastian": [
     {
@@ -95,7 +95,7 @@
     },
     {
       "que": "Documento de matriz de riesgo aceptado por ASEA (no es 5x5; es más que una cuadrícula). Sustituye escalas.json POR CONFIRMAR de H4",
-      "para": "POR CONFIRMAR"
+      "para": "2026-12-12"
     },
     {
       "que": "Llave ANTHROPIC_API_KEY en la laptop para el borrador HAZOP",
