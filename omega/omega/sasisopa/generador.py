@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import re
+
+from omega.expediente.modelo import normalizar_texto
 import zipfile
 from datetime import date
 from pathlib import Path
@@ -15,10 +17,13 @@ from openpyxl.styles import Font
 
 from omega.expediente.modelo import Expediente, Instrumento
 
-from .plantillas import construir_plantilla
+from .plantillas import PENDIENTE, construir_plantilla
 
-REGIMENES = {"comercial": "DACG de expendio y distribución al público (F19)",
-             "industrial": "DACG industrial (F18)"}
+REGIMENES = {"comercial": "DACG de expendio y distribución al público (DOF 16-06-2017, mod. 02-08-2018)",
+             "industrial": "DACG industrial (DOF 13-05-2016, última reforma 04-05-2020)"}
+PI = {"codigo": "PI-00", "tipo": "programa", "titulo": "Programa de Implementación del Sistema de Administración",
+      "fundamento": {"industrial": "DACG industrial art. 17 fr. II; Anexos III y IV, apartado B",
+                     "comercial": "DACG comercial art. 8 fr. III; Anexo II, columna A"}}
 PROHIBIDOS = ("{{", "}}", "{%", "%}", "POR CONFIRMAR", "XXXX", "a verificar")
 
 
@@ -32,8 +37,28 @@ def cargar_catalogo() -> dict:
     return json.loads((Path(__file__).with_name("catalogo.json")).read_text(encoding="utf-8"))
 
 
+def cargar_anexos() -> dict:
+    """Texto de los Anexos de las DACG (documento puente y Programa de Implementación)."""
+    return json.loads((Path(__file__).with_name("anexos_dacg.json")).read_text(encoding="utf-8"))
+
+
+def _validar_regimen(exp: Expediente, regimen: str, cat: dict) -> None:
+    """El régimen debe corresponder al tipo de instalación (DACG ind. art. 2; com. art. 3). Dato en catalogo.json."""
+    tipo = exp.proyecto.tipo_instalacion
+    r = cat["regimen_por_tipo"].get(tipo.value) if tipo else None
+    if r is None:
+        return  # sin tipo: lo reporta exp.faltantes
+    if r["regimen"] not in REGIMENES:
+        raise DatosFaltantes([f"tipo de instalación {tipo.value}: régimen {r['regimen']} ({r['fuente']}); "
+                              "confirma con ASEA cuál DACG aplica antes de generar"])
+    if r["regimen"] != regimen:
+        eq = f"; {r['equivalencia']}" if r.get("equivalencia") else ""
+        raise DatosFaltantes([f"régimen {regimen!r} no corresponde al tipo de instalación {tipo.value}: "
+                              f"aplica {r['regimen']!r} ({r['fuente']}{eq})"])
+
+
 def _slug(s: str) -> str:
-    s = re.sub(r"[^\w]+", "_", s.lower(), flags=re.ASCII).strip("_")
+    s = re.sub(r"[^\w]+", "_", normalizar_texto(s), flags=re.ASCII).strip("_")  # "Política" → "politica", no "pol_tica"
     return s[:60]
 
 
@@ -127,7 +152,16 @@ def generar_paquete(expediente: Expediente, carpeta_salida, regimen: str, *, log
     fecha = fecha or expediente.fechas.elaboracion or date.today()
     _verificar(expediente, fecha)
     cat = cargar_catalogo()
+    _validar_regimen(expediente, regimen, cat)
+    anexos = cargar_anexos()
     ctx = _contexto(expediente, regimen, organigrama, fecha)
+    clave = "comercial" if regimen == "comercial" else "industrial"
+    resp = expediente.proyecto.responsable_tecnico.nombre
+    ctx["pi"] = [{"ref": f"{f['ref']}, ap. {a['apartado']}.{x['n']}", "actividad": x["texto"], "responsable": resp,
+                  "inicio": PENDIENTE, "termino": PENDIENTE, "evidencia": PENDIENTE}
+                 for f in anexos["programa"][clave] for a in f["apartados"] for x in a["actividades"]]
+    ctx["pi_plazo"] = ("Plazo máximo de ejecución: dos años (DACG industrial art. 17 fr. II)." if clave == "industrial"
+                       else "Plazo de ejecución: el que fije este Programa y evalúe el Tercero autorizado (DACG comercial art. 8 fr. III).")
     salida = Path(carpeta_salida)
     salida.mkdir(parents=True, exist_ok=True)
     env = Environment(undefined=StrictUndefined, autoescape=True)
@@ -140,9 +174,7 @@ def generar_paquete(expediente: Expediente, carpeta_salida, regimen: str, *, log
             docs[0] = (el, el, el["documentos"][0])  # la política es el documento del elemento I
             continue
         docs += [(el, el, d) for d in el["documentos"]]
-    # manual primero tras la política
-    docs = [docs[0], docs[1]] + docs[2:]
-    clave = "comercial" if regimen == "comercial" else "industrial"
+    docs = [docs[0], docs[1]] + docs[2:] + [("PI", None, PI)]  # manual tras la política; Programa al final
 
     def fund(el):
         f = el["fundamento"]
@@ -151,7 +183,9 @@ def generar_paquete(expediente: Expediente, carpeta_salida, regimen: str, *, log
     ctx["matriz"] = [{"elemento": f"{el['numero']}. {el['nombre']}", "documento": f"{d['codigo']} {d['titulo']}",
                       "fundamento": fund(el)} for el in cat["elementos"] for d in el["documentos"]]
     ctx["matriz"].insert(1, {"elemento": "Sistema (todos)", "documento": "M-00 Manual del sistema SASISOPA",
-                             "fundamento": f"Ley ASEA art. 13 [F21]; {cat['fundamento_regimen'][clave]}"})
+                             "fundamento": f"Ley ASEA art. 13; {cat['fundamento_regimen'][clave]}"})
+    ctx["matriz"].append({"elemento": "Implementación", "documento": f"{PI['codigo']} {PI['titulo']}",
+                          "fundamento": PI["fundamento"][clave]})
     malos = [m for m in PROHIBIDOS if any(m in x["fundamento"] for x in ctx["matriz"])]
     if malos:
         raise DatosFaltantes([f"matriz: fundamento sin confirmar {malos} (régimen {regimen})"])
@@ -185,20 +219,26 @@ def generar_paquete(expediente: Expediente, carpeta_salida, regimen: str, *, log
         c.font = Font(bold=True)
     for el, d, nombre in filas:
         if el is None:
-            ws.append(["—", "—", "Sistema", d["codigo"], d["titulo"], d["tipo"], nombre,
-                       f"Ley ASEA art. 13 [F21]; {cat['fundamento_regimen'][clave]}", "proyecto.*", "Pendiente HITL 4"])
+            fund_d = PI["fundamento"][clave] if d is PI else f"Ley ASEA art. 13; {cat['fundamento_regimen'][clave]}"
+            ws.append(["—", "—", "Sistema", d["codigo"], d["titulo"], d["tipo"], nombre, fund_d, "proyecto.*", PENDIENTE])
         else:
             ws.append([el["numero"], el["fraccion_ley_art13"], el["nombre"], d["codigo"], d["titulo"], d["tipo"],
-                       nombre, fund(el), ", ".join(el["campos_expediente"]), "Pendiente HITL 4"])
-    if regimen == "industrial":  # documento puente (Anexo II, F18 art. 8 fr. III): elemento -> Anexo I -> documento
-        wp = wb.create_sheet("Documento puente")
-        wp.append(["Elemento", "Requisito Anexo I (F18)", "Documento del regulado", "Archivo"])
-        for c in wp[1]:
-            c.font = Font(bold=True)
-        for el, d, nombre in filas:
-            if el is not None:
-                wp.append([f"{el['numero']}. {el['nombre']}", el["fundamento"]["industrial"],
-                           f"{d['codigo']} {d['titulo']}", nombre])
+                       nombre, fund(el), ", ".join(el["campos_expediente"]), PENDIENTE])
+    # documento puente (Anexo II): una fila por numeral; vale para ambos regímenes (ind. Anexo II; com. Anexo II col. B)
+    wp = wb.create_sheet("Documento puente")
+    wp.append(["Elemento", "Apartado Anexo II", "Numeral", "Requisito (texto de la DACG)", "Documento del regulado",
+               "Archivo", "Tomo/Sección/Página donde se puede consultar la información"])
+    for c in wp[1]:
+        c.font = Font(bold=True)
+    apartados = {a["apartado"]: a for a in anexos["anexo_ii"][clave]}
+    for el, d, nombre in filas:
+        if el is None or d is not el["documentos"][0]:
+            continue
+        a = apartados[anexos["elemento_apartado"][str(el["numero"])]]
+        sec = "Compromisos de la alta dirección" if el["numero"] == 1 else "4. Desarrollo técnico"
+        for x in a["numerales"]:
+            wp.append([f"{el['numero']}. {el['nombre']}", f"{a['apartado']}. {a['titulo']}", x["n"], x["texto"],
+                       f"{d['codigo']} {d['titulo']}", nombre, f"{d['codigo']} / sección «{sec}» / p. {PENDIENTE}"])
     for col, w in zip("ABCDEFGHIJ", (5, 10, 40, 9, 55, 12, 45, 70, 40, 18)):
         ws.column_dimensions[col].width = w
     wb.save(matriz)

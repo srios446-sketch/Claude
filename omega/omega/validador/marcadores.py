@@ -13,6 +13,10 @@ PATRONES = [
     ("PENDIENTE DE CONFIRMAR", re.compile(r"PENDIENTE\s+DE\s+CONFIRMAR", re.I)),
     ("{{", re.compile(r"\{\{|\}\}|\{%")),
     ("XXX", re.compile(r"(?<![A-Za-z])X{3,}(?![A-Za-z])")),
+    # esqueletos de O.M.E.G.A. que un responsable debe redactar (SASISOPA; MIA y ARSH también llevan recuadros HITL)
+    ("HITL 4", re.compile(r"HITL\s*4", re.I)),
+    ("Pendiente HITL", re.compile(r"Pendiente\s+HITL", re.I)),
+    ("a revisar", re.compile(r"\ba\s+revisar\s+por\b", re.I)),
     ("[PENDIENTE]", re.compile(r"\[\s*PENDIENTE[^\]]*\]|\bPENDIENTE\s+DE\s+LLENAR\b", re.I)),
 ]
 

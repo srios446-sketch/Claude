@@ -1,0 +1,2048 @@
+{
+ "fuente": {
+  "industrial": "DACG industrial, DOF 13-05-2016, última reforma 04-05-2020: Anexo II (documento puente), Anexo III y Anexo IV apartado B (Programa de Implementación)",
+  "comercial": "DACG expendio y distribución al público, DOF 16-06-2017, mod. 02-08-2018: Anexo II columnas A y B (documento puente y resultados del Programa de Implementación)"
+ },
+ "elemento_apartado": {
+  "1": "I",
+  "2": "XI",
+  "3": "II",
+  "4": "IX",
+  "5": "IV",
+  "6": "V",
+  "7": "VI",
+  "8": "X",
+  "9": "VII",
+  "10": "VIII",
+  "11": "XII",
+  "12": "XIII",
+  "13": "XVI",
+  "14": "XIV",
+  "15": "XV",
+  "16": "III",
+  "17": "XVII",
+  "18": "XVIII"
+ },
+ "anexo_ii": {
+  "industrial": [
+   {
+    "apartado": "I",
+    "titulo": "POLÍTICA DE SEGURIDAD INDUSTRIAL, SEGURIDAD OPERATIVA Y PROTECCIÓN AL MEDIO AMBIENTE",
+    "pagina": 26,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Mecanismo para contar con una política en materia de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente, la cual deba:"
+     },
+     {
+      "n": "1.1",
+      "texto": "Ser autorizada por la alta dirección del Regulado."
+     },
+     {
+      "n": "1.2",
+      "texto": "Ser apropiada para los propósitos de la organización, para la naturaleza de los riesgos y para la atención de las áreas de oportunidad derivadas de sus actividades."
+     },
+     {
+      "n": "1.3",
+      "texto": "Proporcionar un marco para establecer y alcanzar los objetivos del Sistema de Administración."
+     },
+     {
+      "n": "1.4",
+      "texto": "Incluir el compromiso para la identificación de peligros, la jerarquización y control de riesgos, la prevención y cuantificación de los impactos ambientales, el cumplimiento normativo por parte del Regulado, de sus contratistas, subcontratistas, proveedores y prestadores de servicios, siempre que su actividad implique riesgos para la población, a las instalaciones o impactos al medio ambiente; la mejora continua, e incluir la participación del personal."
+     },
+     {
+      "n": "2",
+      "texto": "Un mecanismo para que la política:"
+     },
+     {
+      "n": "2.1",
+      "texto": "Esté disponible como información documentada y sea comunicada a todo el personal en la organización."
+     },
+     {
+      "n": "2.2",
+      "texto": "Esté disponible para las partes interesadas."
+     },
+     {
+      "n": "2.3",
+      "texto": "Sea revisada periódicamente para asegurar que sea apropiada para el cumplimiento de los objetivos de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente."
+     }
+    ]
+   },
+   {
+    "apartado": "II",
+    "titulo": "IDENTIFICACIÓN DE PELIGROS Y ANÁLISIS DE RIESGOS",
+    "pagina": 26,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Identificación de peligros y Análisis de Riesgos en actividades rutinarias y no rutinarias:"
+     },
+     {
+      "n": "1.1",
+      "texto": "El proceso de exploración, perforación, extracción, producción, ensamblaje, construcción, transporte, distribución y/o mantenimiento, incluyendo desmantelamiento y abandono."
+     },
+     {
+      "n": "1.2",
+      "texto": "El diseño de las áreas de trabajo, procesos, instalaciones, maquinaria/equipo, operaciones, personal, contratistas, subcontratistas, prestadores de servicios y proveedores, incluyendo la adaptación para personal con necesidades especiales cuando se requiera."
+     },
+     {
+      "n": "1.3",
+      "texto": "La infraestructura, equipo, materiales, sustancias y condiciones físicas del lugar de trabajo."
+     },
+     {
+      "n": "1.4",
+      "texto": "Cambios actuales o propuestos para la organización."
+     },
+     {
+      "n": "1.5",
+      "texto": "Accidentes e incidentes ocurridos en operaciones similares."
+     },
+     {
+      "n": "1.6",
+      "texto": "Preparación y respuesta a emergencias."
+     },
+     {
+      "n": "1.7",
+      "texto": "Situaciones que no son controladas por la organización y que ocurren fuera de su lugar de trabajo, pero que pueden causar lesiones o daños a la salud de las personas que se encuentran en el lugar de trabajo y daños al medio ambiente."
+     },
+     {
+      "n": "1.8",
+      "texto": "Capacidades físicas y otros factores humanos."
+     },
+     {
+      "n": "2",
+      "texto": "Evaluación de riesgos:"
+     },
+     {
+      "n": "2.1",
+      "texto": "Evaluar y jerarquizar los riesgos aplicando metodologías aceptadas nacional o internacionalmente, considerando incidentes pasados, accidentes, daños a la salud y al medio ambiente."
+     },
+     {
+      "n": "2.2",
+      "texto": "Identificar las oportunidades para reducirlos considerando la jerarquía de control."
+     },
+     {
+      "n": "2.3",
+      "texto": "Establecer las medidas de mitigación, prevención y control necesarias para la reducción de los riesgos identificados."
+     },
+     {
+      "n": "2.4",
+      "texto": "Considerar en los controles los requerimientos legales y otros que la organización haya suscrito."
+     },
+     {
+      "n": "2.5",
+      "texto": "Incluir los resultados en los procedimientos de operación, mantenimiento, inspección y en los planes de respuesta a emergencia."
+     },
+     {
+      "n": "3",
+      "texto": "Revisión de Análisis de Riesgos:"
+     },
+     {
+      "n": "3.1",
+      "texto": "Los Análisis de Riesgo se deberán actualizar cada 5 años, o cuando se presenten los siguientes casos: 3.1.1 Previo al inicio de cualquier Etapa de Desarrollo del Proyecto; 3.1.2 Previo a un desmantelamiento; 3.1.3 Ocurran accidentes; 3.1.4 Se realicen modificaciones que impliquen cambios en los equipos, instalaciones o procesos originalmente aprobados en la Asignación, Contrato o permiso otorgado; o 3.1.5 Se realice cualquier otra modificación que afecte el resultado del Análisis de Riesgo en cualquiera de las Etapas de Desarrollo del Proyecto."
+     },
+     {
+      "n": "4",
+      "texto": "Equipo organizacional para el Análisis de Riesgos integrado por grupos multidisciplinarios con conocimientos en ingeniería, operaciones, diseño, proceso, seguridad, medio ambiente y otras especialidades según proceda, capacitados y con experiencia en la metodología que se emplea."
+     },
+     {
+      "n": "5",
+      "texto": "Mecanismo para comunicar los resultados del Análisis de Riesgos, así como las medidas para prevenir, mitigar y controlar los riesgos al personal involucrado, incluyendo contratistas, subcontratistas, prestadores de servicios y proveedores, siempre que su actividad implique riesgos para la población o las instalaciones o impactos al medio ambiente."
+     },
+     {
+      "n": "6",
+      "texto": "Mecanismo para identificar los aspectos e impactos ambientales y la definición de criterios de evaluación para determinar su significancia, así como los mecanismos de prevención, control, atenuación y mitigación de los mismos."
+     }
+    ]
+   },
+   {
+    "apartado": "III",
+    "titulo": "REQUISITOS LEGALES",
+    "pagina": 28,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Establece un mecanismo para la identificación y acceso a los requisitos legales y otros aplicables, relacionados con la Seguridad Industrial, Seguridad Operativa y protección al medio ambiente; así como para la actualización de dichos requisitos cuando se presenten cambios en la legislación."
+     },
+     {
+      "n": "2",
+      "texto": "Determina cómo se aplican estos requisitos en el Sistema de Administración."
+     },
+     {
+      "n": "3",
+      "texto": "Establecer un mecanismo de comunicación de la información relevante sobre los requisitos legales y otros a las personas que trabajan bajo el control del Regulado, así como a los contratistas, subcontratistas, prestadores de servicios y proveedores, siempre que su actividad implique riesgos para la población o las instalaciones o impactos al medio ambiente."
+     },
+     {
+      "n": "4",
+      "texto": "Establece un mecanismo para la evaluación periódica del cumplimiento con los requisitos legales y otros aplicables, así como la identificación de puntos de incumplimiento, establecimiento y cumplimiento de acciones para su corrección."
+     }
+    ]
+   },
+   {
+    "apartado": "IV",
+    "titulo": "METAS, OBJETIVOS E INDICADORES",
+    "pagina": 28,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Mecanismo para el diseño y establecimiento de objetivos, metas e indicadores."
+     },
+     {
+      "n": "2",
+      "texto": "Establece objetivos, metas e indicadores consistentes con su política de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente, tomando en cuenta los requerimientos legales aplicables y otros requerimientos suscritos por la organización, así como los resultados de la evaluación de los impactos y riesgos."
+     },
+     {
+      "n": "3",
+      "texto": "Indicadores proactivos y reactivos en materia de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente para medir el desempeño en la organización."
+     },
+     {
+      "n": "4",
+      "texto": "Considera en la planeación de objetivos, metas e indicadores los recursos, responsables, fechas de cumplimiento, monitoreo y evaluación y su integración dentro de los procesos del negocio."
+     }
+    ]
+   },
+   {
+    "apartado": "V",
+    "titulo": "FUNCIONES, RESPONSABILIDADES Y AUTORIDAD",
+    "pagina": 29,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Establece las funciones, responsabilidades y el ámbito de autoridad del área responsable del Regulado ante la Agencia considerando, entre otras, las siguientes:"
+     },
+     {
+      "n": "1.1",
+      "texto": "Fungir como representante técnico de los Regulados ante la Agencia."
+     },
+     {
+      "n": "1.2",
+      "texto": "Proponer la adopción de medidas para aplicar las mejores prácticas internacionales."
+     },
+     {
+      "n": "1.3",
+      "texto": "Dar aviso a la Agencia de cualquier riesgo o riesgo crítico que pueda comprometer la Seguridad Industrial, la Seguridad Operativa o el medio ambiente."
+     },
+     {
+      "n": "1.4",
+      "texto": "Coordinar los trabajos internos para subsanar las irregularidades o incumplimientos de la normatividad externa e interna aplicable."
+     },
+     {
+      "n": "3",
+      "texto": "Considera en los códigos de comportamiento y ética del Regulado el cumplimiento de los aspectos de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente."
+     },
+     {
+      "n": "4",
+      "texto": "Mecanismo para establecer funciones, responsabilidades, autoridad y ámbito de competencia para la Implementación, evaluación y mejora del Sistema de Administración, del cumplimiento de su política y objetivos de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente y de sus resultados en cada uno de los puestos de trabajo y niveles jerárquicos de su organización, incluyendo contratistas, subcontratistas, proveedores y prestadores de servicios, siempre que su actividad implique riesgos para la población o las instalaciones, o impactos al medio ambiente."
+     },
+     {
+      "n": "5",
+      "texto": "Habilitar un mecanismo para establecer la autoridad del personal propio, así como del personal de los contratistas, subcontratistas, prestadores de servicios y proveedores, siempre que su actividad implique riesgos para la población o las instalaciones, o impactos al medio ambiente, que sean testigos de riesgos inminentes, actos o condiciones inseguras para reportarlas y detener los trabajos u operaciones, si fuese necesario."
+     }
+    ]
+   },
+   {
+    "apartado": "VI",
+    "titulo": "COMPETENCIA, CAPACITACIÓN Y ENTRENAMIENTO",
+    "pagina": 29,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Mecanismo para identificar las necesidades de capacitación, entrenamiento y reentrenamiento del personal, incluyendo contratistas, subcontratistas, prestadores de servicio y proveedores, considerando los impactos y riesgos de sus actividades, así como los resultados del proceso de identificación y evaluación de impactos ambientales y riesgos, tomando en cuenta los requerimientos legales aplicables."
+     },
+     {
+      "n": "2",
+      "texto": "Asegura la competencia del personal con base al puesto y sus necesidades de conocimiento, capacitación, certificación y experiencia necesarias."
+     },
+     {
+      "n": "3",
+      "texto": "Establecer un mecanismo para capacitar al personal, incluyendo a contratistas, subcontratistas, prestadores de servicios y proveedores, siempre que su actividad implique riesgos para la población o las instalaciones, o impactos al medio ambiente, en la identificación de actos y condiciones inseguras, su proceso de reporte y paro de trabajos u operaciones, cuando se considere necesario."
+     },
+     {
+      "n": "4",
+      "texto": "Incluye en los programas para mantener la competencia del personal, al menos:"
+     },
+     {
+      "n": "4.1",
+      "texto": "La capacitación inicial para los trabajadores de nuevo ingreso."
+     },
+     {
+      "n": "4.2",
+      "texto": "La capacitación para operar o mantener equipos nuevos."
+     },
+     {
+      "n": "4.3",
+      "texto": "La capacitación de actualización para el personal al menos cada 3 años, de acuerdo a la actualización o cambios en reglas, instrucciones de trabajo, tecnología, procedimientos y normatividad."
+     }
+    ]
+   },
+   {
+    "apartado": "VII",
+    "titulo": "COMUNICACIÓN, PARTICIPACIÓN Y CONSULTA",
+    "pagina": 30,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Establecer los mecanismos de comunicación, difusión y consulta, considerando los diferentes niveles y funciones de la organización con personal interno, así como con el personal de los contratistas, subcontratistas, prestadores de servicios, proveedores, siempre que su actividad implique riesgos para la población o las instalaciones, o impactos al medio ambiente, u otros interesados."
+     },
+     {
+      "n": "2",
+      "texto": "Disponer de mecanismos para la participación y consulta del personal en el Sistema de Administración en todos sus niveles y funciones, incluyendo al personal de los contratistas, subcontratistas, prestadores de servicios y proveedores, siempre que su actividad implique riesgos para la población o las instalaciones, o impactos al medio ambiente."
+     },
+     {
+      "n": "3",
+      "texto": "Mecanismos para la atención, respuesta y seguimiento de inquietudes, necesidades de información, quejas y sugerencias relacionadas con el Sistema de Administración."
+     }
+    ]
+   },
+   {
+    "apartado": "VIII",
+    "titulo": "CONTROL DE DOCUMENTOS Y REGISTROS",
+    "pagina": 30,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Mecanismo para la gestión de los documentos del Sistema de Administración con el propósito de mantenerlos actualizados, controlarlos y protegerlos, considerando su distribución, acceso, control de cambios, prevención del uso no intencionado de documentos obsoletos y que los trabajadores tengan acceso a los documentos pertinentes de su entorno de trabajo, cuidando que se respete la confidencialidad de la información."
+     },
+     {
+      "n": "2",
+      "texto": "Mecanismo para el control de los registros del Sistema de Administración con el propósito de protegerlos, mantenerlos disponibles y recuperarlos, asegurando su trazabilidad, uso y retención."
+     }
+    ]
+   },
+   {
+    "apartado": "IX",
+    "titulo": "MEJORES PRÁCTICAS Y ESTÁNDARES",
+    "pagina": 31,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Mecanismo para documentar que el equipo se diseña, fabrica, opera, mantiene e inspecciona, con base en prácticas de ingeniería reconocidas y generalmente aceptadas a nivel nacional e internacional."
+     },
+     {
+      "n": "2",
+      "texto": "Mecanismo para documentar y administrar la información relativa a los peligros de las sustancias peligrosas y las mejores prácticas para su manejo."
+     },
+     {
+      "n": "3",
+      "texto": "Mecanismo para documentar y administrar la información de la tecnología relativa al proceso o a la actividad, como diagramas de flujo de proceso, diagramas de tubería e instrumentación, química del proceso, inventario máximo previsto y límites seguros de operación de las variables del proceso."
+     },
+     {
+      "n": "4",
+      "texto": "Mecanismo para documentar y administrar la información relacionada con el equipo, materiales de construcción, diagramas de tubería e instrumentación, diagramas de flujo de proceso, planos de clasificación eléctrica, bases del diseño de equipo de relevo de presión, bases de diseño de sistemas de desfogue y quemadores, código y estándares de diseño, balances de materia y energía, sistemas de seguridad, entre otros."
+     },
+     {
+      "n": "5",
+      "texto": "Mecanismo para identificar e incorporar las mejores prácticas y estándares nacionales e internacionales que considere necesarios para mejorar el desempeño de la organización en materia de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente."
+     }
+    ]
+   },
+   {
+    "apartado": "X",
+    "titulo": "CONTROL DE ACTIVIDADES Y PROCESOS",
+    "pagina": 31,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Mecanismo para identificar los requerimientos de procedimientos de seguridad, protección al medio ambiente, respuesta a emergencias, operación, mantenimiento, inspecciones y pruebas, acceso al lugar de trabajo y prácticas seguras de trabajo, congruentes con sus actividades, resultados del proceso de evaluación de impactos y riesgos, tomando en consideración los requisitos legales aplicables."
+     },
+     {
+      "n": "2",
+      "texto": "Mecanismo para establecer los pasos y controles de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente para cada fase operativa y de desmantelamiento y abandono en las situaciones de arranque inicial, operaciones normales, operaciones temporales, operaciones y paros de emergencia, paro normal, arranque después de un cambio o un paro de emergencia, activación de sistemas de seguridad; estableciendo los límites de operación, las consecuencias de desviaciones y acciones necesarias para corregirlas o evitarlas."
+     },
+     {
+      "n": "3",
+      "texto": "Mecanismo para establecer documentación escrita para la ejecución de actividades de alto riesgo, tales como bloqueo de fuentes de energía, apertura de líneas y equipos, trabajos en altura, espacios confinados, manejo de materiales y residuos peligrosos, trabajos de excavaciones, trabajos submarinos, manejo de cargas e izaje de personal, trabajos de corte y soldadura, equipo de protección especial o cualquier otra actividad de riesgo."
+     },
+     {
+      "n": "4",
+      "texto": "Establecer un mecanismo para analizar los riesgos de Seguridad Industrial, Seguridad Operativa y protección del medio ambiente de los trabajos de construcción, montaje, operación, mantenimiento, reparaciones, entre otros, que incluya la participación del personal propio, así como de los contratistas, subcontratistas, prestadores de servicios y proveedores, siempre que su actividad implique riesgos para la población o las instalaciones, o impactos al medio ambiente, así como de los responsables de supervisar y autorizar los trabajos."
+     },
+     {
+      "n": "5",
+      "texto": "Mecanismo para planear y autorizar la ejecución de trabajos de alto riesgo que establezca el análisis y verificación de condiciones de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente en trabajos de construcción, montaje, operación, mantenimiento y desmantelamiento de instalaciones para actividades rutinarias y no rutinarias."
+     },
+     {
+      "n": "7",
+      "texto": "Establecer un mecanismo para administrar y comunicar cambios temporales o definitivos, exceptuando los reemplazos equivalentes, en las sustancias peligrosas, tecnología, instalaciones, equipo, procedimientos, organizacionales y del personal, incluyendo el personal de sus contratistas, subcontratistas, prestadores de servicios y proveedores, cuando la actividad de éstos implique riesgos para la población o las instalaciones, o impactos al medio ambiente, que considere el fundamento técnico del cambio, los impactos en Seguridad Industrial, Seguridad Operativa y protección al medio ambiente, modificaciones a procedimientos, periodo de tiempo necesario para el cambio y requisitos para su autorización, considerando actualizaciones necesarias en la documentación de la información del proceso y la capacitación del personal."
+     },
+     {
+      "n": "8",
+      "texto": "Mecanismo para la verificación de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente, previo al arranque de instalaciones nuevas, instalaciones con reparaciones o modificaciones mayores, verificando el cumplimiento de las especificaciones de diseño, la actualización y comunicación de los procedimientos de seguridad, operación, mantenimiento y emergencia, la capacitación necesaria del personal, el cierre de recomendaciones de Análisis de Riesgos de proceso, así como el cierre de la administración del cambios."
+     },
+     {
+      "n": "9",
+      "texto": "Establecer, en función de los riesgos de las actividades de construcción, operación, mantenimiento o inspección, la periodicidad con la que se requiere revisar los procedimientos para garantizar su actualización y correspondencia con la ejecución de las actividades, tecnología, equipos, instrumentación, herramientas, riesgos y controles."
+     },
+     {
+      "n": "10",
+      "texto": "Mecanismo para que todo el personal, incluyendo contratistas, subcontratistas, prestadores de servicios y proveedores, cuando su actividad implique riesgos para la población o las instalaciones, o impactos al medio ambiente, puedan reportar actos y condiciones inseguras y detener trabajos u operaciones cuando sean testigos de riesgos inminentes."
+     },
+     {
+      "n": "11",
+      "texto": "Mecanismo de registro, atención y cierre de recomendaciones por trabajos u operaciones que se detengan, debido a riesgos inminentes, actos y condiciones inseguras."
+     }
+    ]
+   },
+   {
+    "apartado": "XI",
+    "titulo": "INTEGRIDAD MECÁNICA Y ASEGURAMIENTO DE LA CALIDAD",
+    "pagina": 33,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "[Respecto de la Integridad Mecánica] Mecanismo que permita contar con documentos escritos para mantener y asegurar la integridad mecánica de los activos y el aseguramiento de la calidad de equipos de proceso, instalados o nuevos, sus refacciones y partes de repuesto. 3.1 Derogado 3.2 Derogado 3.3 Derogado 3.4 Derogado 3.5 Derogado 3.6 Derogado Numerales derogados DOF 04-05-2020"
+     },
+     {
+      "n": "2",
+      "texto": "Mecanismo para contar con procedimientos para ejecutar o administrar la capacitación necesaria para quienes desarrollan las actividades de mantenimiento relacionado con la integridad mecánica."
+     },
+     {
+      "n": "3",
+      "texto": "Mecanismo para ejecutar inspecciones y pruebas apegadas a recomendaciones de fabricantes y consistentes con las mejores prácticas de ingeniería aplicables y contar con los criterios de aceptación o rechazo y las directrices para atender casos fuera de especificación."
+     },
+     {
+      "n": "C.1",
+      "texto": "[Respecto del Aseguramiento de la Calidad] Mecanismos para asegurar que los equipos y refacciones fueron diseñados, construidos, transportados, almacenados e instalados, de acuerdo al servicio para el cual serán usados."
+     },
+     {
+      "n": "C.2",
+      "texto": "Mecanismo para efectuar las inspecciones y pruebas para que el equipo sea instalado correctamente y cumpla con las especificaciones de diseño y construcción."
+     }
+    ]
+   },
+   {
+    "apartado": "XII",
+    "titulo": "SEGURIDAD DE CONTRATISTAS",
+    "pagina": 34,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Disponer de un mecanismo que permita que los contratistas, subcontratistas, prestadores de servicios y proveedores se apeguen a los requerimientos y documentos del Sistema de Administración del Regulado para su desempeño en materia de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente."
+     },
+     {
+      "n": "2",
+      "texto": "Mecanismo por el cual el Regulado asume la responsabilidad por las actividades y la administración de riesgos que se derivan de los contratistas, subcontratistas, prestadores de servicio y proveedores que participan en cualquiera de las Etapas de Desarrollo del Proyecto."
+     },
+     {
+      "n": "3",
+      "texto": "Disponer de un proceso de selección de contratistas, subcontratistas, prestadores de servicios y proveedores en función de su desempeño en Seguridad Industrial, Seguridad Operativa y protección al medio ambiente."
+     },
+     {
+      "n": "4",
+      "texto": "Mecanismo para evaluar periódicamente y mejorar, a través de iniciativas, estrategias, entrenamiento, supervisión, programas y actividades, el desempeño en Seguridad Operativa, Seguridad Industrial y protección al medio ambiente de los contratistas y subcontratistas, prestadores de servicio y proveedores, según su impacto en el Sistema de Administración."
+     }
+    ]
+   },
+   {
+    "apartado": "XIII",
+    "titulo": "PREPARACIÓN Y RESPUESTA A EMERGENCIAS",
+    "pagina": 34,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Mecanismo para identificar situaciones potenciales de emergencia como resultado de su proceso de evaluación de impactos ambientales y riesgos, tales como fugas, derrames, incendio y/o explosión, de las sustancias peligrosas y actividades de alto riesgo."
+     },
+     {
+      "n": "2",
+      "texto": "Mecanismo para cuantificar escenarios de riesgo aplicando metodologías probadas de simulación para estimar las consecuencias e identificar zonas de riesgo para las instalaciones, el personal, la población y medio ambiente."
+     },
+     {
+      "n": "3",
+      "texto": "Mecanismos de respuesta para cada situación potencial de emergencia identificada, disponiendo de los recursos necesarios para controlar o hacer frente al evento, tales como: recursos financieros y humanos preparados, capacitados y, en su caso, certificados, servicios médicos, equipamiento, sistema contra incendio, sistemas de contención, rutas de evacuación, equipo de protección personal y medios de comunicación, entre otros."
+     },
+     {
+      "n": "4",
+      "texto": "Mecanismo para disponer en las instalaciones de una organización con responsabilidad y autoridad definida para responder y controlar una emergencia integrada por quienes tienen la responsabilidad de operar y mantener las instalaciones y acorde a su autoridad y responsabilidad operativa, la cual debe estar capacitada y entrenada para actuar de manera segura y controlada ante un evento de emergencia."
+     },
+     {
+      "n": "5",
+      "texto": "Mecanismo para establecer un centro de operación a emergencias el cual debe estar en una zona segura y dotada de los medios y recursos necesarios, tales como medios de comunicación, equipos de cómputo, servicios de internet, simuladores, planos y diagramas de la instalación, hojas de datos de seguridad; en general, información de la seguridad del proceso, así como el propio plan de respuesta a emergencias, planes de contingencia por explosiones, fugas y derrames de sustancias peligrosas e Hidrocarburos, donde la organización realice sus actividades de coordinación, comunicación y toma de decisiones para la respuesta y control de una emergencia."
+     },
+     {
+      "n": "6",
+      "texto": "Mecanismo que facilite el resguardo de instalaciones después de una emergencia para que las posibles evidencias no sean alteradas, de tal manera que permita disponer de elementos para llevar a cabo la investigación y análisis del accidente y evaluar las condiciones de integridad de las instalaciones."
+     },
+     {
+      "n": "7",
+      "texto": "Mecanismo para formular programas de simulacros de respuesta a emergencias y evacuaciones para ejecutarse periódicamente con la participación de todo el personal involucrado o afectado potencialmente por la emergencia. Cada simulacro debe ser evaluado por personal competente para identificar y corregir debilidades. Se deben mantener procedimiento y medios para establecer la coordinación con las autoridades competentes en la atención a emergencias."
+     },
+     {
+      "n": "8",
+      "texto": "Mecanismo para la adquisición y disponibilidad de equipos, materiales y sistemas para la atención de emergencias certificados y su inclusión dentro de los programas de mantenimiento."
+     },
+     {
+      "n": "9",
+      "texto": "Mecanismo para considerar los requerimientos de estándares nacionales e internacionales para el diseño, construcción, selección, pruebas y operación de equipos de respuesta a emergencia y contingencias ambientales."
+     }
+    ]
+   },
+   {
+    "apartado": "XIV",
+    "titulo": "MONITOREO, VERIFICACIÓN Y EVALUACIÓN",
+    "pagina": 35,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Mecanismo para identificar las operaciones y actividades que deben ser monitoreadas y medidas en cumplimiento con su Sistema de Administración y establecer los criterios y/o métodos para medir el desempeño."
+     },
+     {
+      "n": "2",
+      "texto": "Mecanismo para establecer la frecuencia con la que se debe hacer el monitoreo y medición del desempeño y la periodicidad de su análisis y evaluación que incluya el cumplimiento de objetivos, metas y programas, resultados de evaluaciones, identificación de áreas de oportunidad, cumplimiento de programas de atención a recomendaciones de auditorías y visitas de verificación e identificación de elementos que no estén operando adecuadamente."
+     },
+     {
+      "n": "3",
+      "texto": "Establecer, implementar y mantener los mecanismos necesarios para administrar los hallazgos, los procesos de acciones preventivas y correctivas, así como la revisión de su eficacia."
+     }
+    ]
+   },
+   {
+    "apartado": "XV",
+    "titulo": "AUDITORÍAS",
+    "pagina": 36,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "[Respecto de Auditoría Interna] Mecanismo para planear, operar y mantener un programa de auditoría interna al Sistema de Administración que especifique: alcance, frecuencia, métodos, definición de criterios, responsabilidades, requerimientos de planeación, reporte y selección de auditores."
+     },
+     {
+      "n": "2",
+      "texto": "Mecanismo para planear, implementar y mantener un programa de auditoría interna, incluyendo a personal de los diferentes niveles de la organización y profesionales de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente orientado a observar el comportamiento de los trabajadores en la ejecución de sus actividades, a las condiciones físicas de las instalaciones y equipos, a los dispositivos y sistema de seguridad, a la respuesta en la ejecución de simulacros y a los equipos de respuesta a emergencias y contingencias ambientales."
+     },
+     {
+      "n": "3",
+      "texto": "Mecanismo para comunicar los resultados de las auditorías a todos los niveles de la organización."
+     },
+     {
+      "n": "4",
+      "texto": "[Respecto de Auditoría Externa] Mecanismo para planear, operar y mantener un programa de Auditorías Externas que incluya todos los elementos del Sistema de Administración, considerando el control operativo, integridad de activos, sistemas instrumentados de seguridad, sistemas de seguridad y protección al medio ambiente y respuesta a emergencias. Dichas auditorías deberán llevarse a cabo a través de Auditores Externos, conforme a las disposiciones administrativas de carácter general aplicables."
+     }
+    ]
+   },
+   {
+    "apartado": "XVI",
+    "titulo": "INVESTIGACIÓN DE INCIDENTES Y ACCIDENTES",
+    "pagina": 36,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Establecer un mecanismo para la investigación y análisis de incidentes y accidentes."
+     },
+     {
+      "n": "2",
+      "texto": "Mecanismo para iniciar la investigación inmediatamente después de que haya ocurrido el accidente o incidente teniendo en cuenta la necesidad de asegurar la escena del incidente/accidente y proteger a las personas y medio ambiente. Establecer la comunicación proactiva y obligatoria de incidentes y accidentes a las autoridades competentes."
+     },
+     {
+      "n": "3",
+      "texto": "Mecanismo para establecer un equipo multidisciplinario de investigación con personal experto en el proceso u operaciones involucradas, incluyendo contratistas, subcontratistas, prestadores de servicios y proveedores, siempre que la actividad de éstos implique riesgos para la población o las instalaciones, o al medio ambiente, cuando sea necesario, y con un facilitador que tenga experiencia en el manejo de la metodología de investigación que se va a aplicar."
+     },
+     {
+      "n": "4",
+      "texto": "Mecanismo para facilitar la aplicación de metodologías utilizadas a nivel nacional o internacional en el Sector Hidrocarburos para realizar la investigación de incidentes o accidentes."
+     },
+     {
+      "n": "5",
+      "texto": "Mecanismo para preparar informes del incidente o accidente, el cual incluya el análisis de causa raíz del evento y las recomendaciones derivadas como resultado de la investigación."
+     },
+     {
+      "n": "6",
+      "texto": "Mecanismo para atender y resolver los hallazgos que incluya las recomendaciones y el plan de acción para evitar recurrencia del incidente o accidente."
+     },
+     {
+      "n": "7",
+      "texto": "Establecer el mecanismo de comunicación a todo el personal afectado, incluyendo al personal de los contratistas, subcontratistas, prestadores de servicios y proveedores, donde aplique. Establecer la apertura y envío de información a las autoridades competentes, una vez concluida la investigación y establecer el periodo de resguardo de la información, para los efectos legales que apliquen."
+     }
+    ]
+   },
+   {
+    "apartado": "XVII",
+    "titulo": "REVISIÓN DE RESULTADOS",
+    "pagina": 37,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Mecanismo para llevar a cabo la revisión de resultados y tomar las acciones necesarias para alcanzar los objetivos y metas del Sistema de Administración."
+     },
+     {
+      "n": "2",
+      "texto": "Mecanismos de evaluación de oportunidades de mejora y la necesidad de efectuar cambios o mejoras en el Sistema de Administración incluyendo la política, objetivos y metas."
+     },
+     {
+      "n": "3",
+      "texto": "Incluir para la revisión de resultados, entre otros:"
+     },
+     {
+      "n": "3.1",
+      "texto": "Indicadores de desempeño de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente."
+     },
+     {
+      "n": "3.2",
+      "texto": "Los resultados de las auditorías internas y externas y evaluaciones de cumplimiento con los requisitos legales y otros."
+     },
+     {
+      "n": "3.3",
+      "texto": "Las comunicaciones con las partes interesadas externas, incluyendo quejas y sugerencias."
+     },
+     {
+      "n": "3.4",
+      "texto": "El desempeño del Sistema de Administración."
+     },
+     {
+      "n": "3.5",
+      "texto": "El grado de cumplimiento de los objetivos, metas e indicadores."
+     },
+     {
+      "n": "3.6",
+      "texto": "El estado de las acciones correctivas y preventivas derivadas de incidentes, accidentes, auditorías, fallas, paros no programados, Análisis de Riesgos, administración de cambios, entre otros."
+     },
+     {
+      "n": "3.7",
+      "texto": "El seguimiento de las acciones resultantes de las revisiones previas llevadas a cabo por la dirección."
+     },
+     {
+      "n": "3.8",
+      "texto": "Los cambios en las circunstancias, incluyendo las actualizaciones del marco normativo aplicable."
+     },
+     {
+      "n": "3.9",
+      "texto": "Las recomendaciones para la mejora continua."
+     }
+    ]
+   },
+   {
+    "apartado": "XVIII",
+    "titulo": "INFORMES DE DESEMPEÑO",
+    "pagina": 37,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Mecanismo para elaborar y comunicar los resultados de la evaluación del desempeño del Sistema de Administración a todos los niveles pertinentes de la organización en función de su involucramiento y responsabilidad."
+     }
+    ]
+   }
+  ],
+  "comercial": [
+   {
+    "apartado": "I",
+    "titulo": "POLÍTICA.",
+    "pagina": 19,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Una política documentada en materia de Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente, la cual debe:"
+     },
+     {
+      "n": "1.1",
+      "texto": "Estar autorizada por la alta dirección del Regulado."
+     },
+     {
+      "n": "1.2",
+      "texto": "Ser apropiada para los propósitos de la organización, considerando la naturaleza de los Riesgos y los Aspectos Ambientales derivados del Proyecto."
+     },
+     {
+      "n": "1.3",
+      "texto": "Proporcionar un marco de referencia para establecer los objetivos del Sistema de Administración."
+     },
+     {
+      "n": "1.4",
+      "texto": "Incluir el compromiso para el control de los Peligros y los Impactos Ambientales, así como para el cumplimiento normativo por parte del Regulado, de sus contratistas, subcontratistas, proveedores y prestadores de servicio."
+     },
+     {
+      "n": "1.5",
+      "texto": "Incluir el compromiso para asegurar la mejora continua del Desempeño en materia de Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente, y que considere la participación del personal."
+     }
+    ]
+   },
+   {
+    "apartado": "II",
+    "titulo": "IDENTIFICACIÓN DE PELIGROS Y ASPECTOS AMBIENTALES, ANÁLISIS DE RIESGO Y EVALUACIÓN DE IMPACTOS AMBIENTALES",
+    "pagina": 19,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo para la Identificación de Peligros y de Aspectos Ambientales considerando los siguientes puntos: Y EVALUACIÓN DE IMPACTOS AMBIENTALES"
+     },
+     {
+      "n": "1.1",
+      "texto": "La identificación en las actividades rutinarias, no rutinarias y en situaciones de emergencia; así como, el diseño de las áreas de trabajo, los procesos, las instalaciones, la maquinaria, las operaciones y el personal, incluyendo a contratistas y proveedores."
+     },
+     {
+      "n": "1.2",
+      "texto": "Documentar los Aspectos Ambientales e Impactos Ambientales asociados."
+     },
+     {
+      "n": "1.3",
+      "texto": "Que indique la manera de identificar, establecer prioridad, controlar y documentar los Peligros y los Riesgos. El Mecanismo señalado deberá determinar los controles aplicados para la reducción de los Riesgos de acuerdo a la siguiente jerarquía: eliminación, sustitución, controles de ingeniería, señalizaciones y controles administrativos y equipo de protección personal."
+     },
+     {
+      "n": "1.4",
+      "texto": "Que considere los cambios que pueden presentarse en el Proyecto para la actualización de la identificación de peligros y Análisis de Riesgo."
+     },
+     {
+      "n": "1.5",
+      "texto": "Que considere los Accidentes e Incidentes ocurridos en instalaciones similares."
+     },
+     {
+      "n": "1.6",
+      "texto": "Que considere situaciones que no están controladas por el Regulado y que pueden causar lesiones o daños a las personas o al medio ambiente, tales como fenómenos naturales, los actos o actividades de otras personas físicas o morales externas a la organización del Regulado, entre otros."
+     },
+     {
+      "n": "1.7",
+      "texto": "Que considere los requisitos legales y otros requisitos que la organización haya suscrito que apliquen tanto a los Peligros como a los Aspectos Ambientales identificados para el establecimiento de controles."
+     },
+     {
+      "n": "2",
+      "texto": "Un mecanismo para realizar el Análisis de Riesgo y evaluación de Aspectos Ambientales, considerando los siguientes puntos:"
+     },
+     {
+      "n": "2.1",
+      "texto": "La aplicación de metodologías aceptadas nacional o internacionalmente."
+     },
+     {
+      "n": "2.2",
+      "texto": "Definir y documentar los criterios de evaluación para determinar la significancia de los Aspectos Ambientales e Impactos Ambientales asociados. El Regulado debe comunicar los Aspectos Ambientales significativos a todo el personal, de acuerdo con sus funciones y niveles."
+     },
+     {
+      "n": "2.3",
+      "texto": "Los controles y las medidas de mitigación necesarias para la reducción de los Riesgos y la mitigación de los Impactos Ambientales."
+     },
+     {
+      "n": "2.4",
+      "texto": "Los resultados del Análisis de Riesgo y evaluación de Impactos Ambientales en los Procedimientos de operación, mantenimiento, inspección y en los planes de respuesta a emergencias. El Representante Técnico deberá ser responsable de realizar el Análisis de Riesgo y la evaluación de los Aspectos Ambientales."
+     },
+     {
+      "n": "2.5",
+      "texto": "Indicar la actualización de la identificación de peligros, el Análisis de Riesgo y la evaluación de Aspectos Ambientales, al menos antes de iniciar cada una de las Etapas de Desarrollo del Proyecto y cuando ocurran Accidentes o en caso de modificaciones que impliquen cambios en los equipos, instalaciones, productos comercializables o procesos originalmente aprobados en el permiso otorgado."
+     }
+    ]
+   },
+   {
+    "apartado": "III",
+    "titulo": "REQUISITOS LEGALES",
+    "pagina": 21,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo para la identificación y acceso a los requisitos legales y otros requisitos aplicables, relacionados con la Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente, así como para la actualización y documentación de dichos requisitos cuando se presenten cambios en la legislación. El Mecanismo debe indicar cómo aplican estos requisitos en el Sistema de Administración, así como la forma en la que se comunican los requisitos legales y otros aplicables a las personas que trabajan bajo el control del Regulado, así como a los contratistas, subcontratistas, prestadores de servicios y proveedores."
+     }
+    ]
+   },
+   {
+    "apartado": "IV",
+    "titulo": "OBJETIVOS, METAS E INDICADORES",
+    "pagina": 22,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo para diseñar y establecer objetivos, metas e indicadores consistentes con la Política de Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente, tomando en cuenta los requisitos legales aplicables y otros requisitos suscritos por la organización, así como los resultados de la evaluación de los Aspectos Ambientales y Análisis de Riesgo. El Mecanismo debe indicar como se integran las acciones para el logro de los objetivos y las metas, considerando los recursos necesarios, los responsables, las fechas de cumplimiento, el Monitoreo y la evaluación y su integración dentro de los procesos del Proyecto."
+     }
+    ]
+   },
+   {
+    "apartado": "V",
+    "titulo": "FUNCIONES, RESPONSABILIDADES Y AUTORIDAD",
+    "pagina": 22,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo para asegurar la disponibilidad de recursos necesarios para establecer, implementar, documentar, mantener y mejorar el Sistema de Administración; incluyendo, entre otros, los financieros, los humanos, los tecnológicos, de infraestructura y de equipos."
+     },
+     {
+      "n": "2",
+      "texto": "Designar a una persona o un grupo de personas como representante técnico ante la Agencia, estableciendo las funciones, responsabilidades y el ámbito de autoridad ante la Agencia, para cumplir con lo siguiente:"
+     },
+     {
+      "n": "2.1",
+      "texto": "Asegurar que el Sistema de Administración es conforme con los requisitos establecidos en los presentes Lineamientos y demás normativa aplicable."
+     },
+     {
+      "n": "2.2",
+      "texto": "Informar a la alta dirección del Regulado acerca del Desempeño del Sistema de Administración."
+     },
+     {
+      "n": "2.3",
+      "texto": "Proponer la adopción de las mejores prácticas nacionales e internacionales en la implementación del Sistema de Administración."
+     },
+     {
+      "n": "2.4",
+      "texto": "Coordinar las acciones necesarias para subsanar los incumplimientos de la normatividad interna y externa aplicable e informar a la Agencia de cualquier situación crítica que vulnere la Seguridad Industrial, Seguridad Operativa y a la Protección del Medio Ambiente."
+     }
+    ]
+   },
+   {
+    "apartado": "VI",
+    "titulo": "COMPETENCIA DEL PERSONAL, CAPACITACIÓN Y ENTRENAMIENTO",
+    "pagina": 23,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo para determinar los criterios de competencia, identificar las necesidades de capacitación para desarrollar y ejecutar programas de inducción, capacitación y entrenamiento del personal propio, así como del de los contratistas, subcontratistas, prestadores de servicio y proveedores, considerando los Aspectos Ambientales y Peligros identificados para sus actividades y tomando en cuenta los requisitos legales aplicables con el fin de asegurar que el personal es competente para el puesto que ocupa. El Mecanismo debe incluir la evaluación de manera periódica de la eficacia de la capacitación. Para el caso específico del representante técnico, el Mecanismo deberá determinar los criterios de competencia suficientes para garantizar el cumplimiento de las siguientes funciones: representar al Regulado ante la Agencia, garantizar una eficaz implementación del Sistema de Administración, proponer la adopción de las mejores prácticas en materia de Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente en el Sistema de Administración y ser capaz de detectar situaciones críticas por las cuales deba informar a la Agencia."
+     },
+     {
+      "n": "2",
+      "texto": "Un Mecanismo para que todo su personal, así como de contratistas, subcontratistas, prestadores de servicio y proveedores, sean conscientes de la importancia de la política del Sistema de Administración, sus objetivos y metas, así como de la importancia de la aplicación de los controles operacionales."
+     }
+    ]
+   },
+   {
+    "apartado": "VII",
+    "titulo": "COMUNICACIÓN, PARTICIPACIÓN Y CONSULTA",
+    "pagina": 25,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo de comunicación, considerando los diferentes niveles y funciones de la organización incluyendo al personal de los contratistas, subcontratistas, prestadores de servicios y proveedores. El mecanismo deberá asegurar la comunicación al interior de la organización de: a. La política de Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente; b. Las funciones, responsabilidades, autoridad y rendición de cuentas a todo el personal de la organización, de contratistas, subcontratistas, proveedores y prestadores de servicio. c. Los Riesgos propios del Proyecto; d. Los Aspectos Ambientales; e. Los requisitos legales vigentes y otros requisitos aplicables al Proyecto; f. El cumplimiento de objetivos y metas; g. Los resultados de las Auditorías al Sistema de Administración h. Los resultados de la evaluación del Desempeño sobre la Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente. i. La revisión de resultados por parte de la Dirección y las acciones que se deriven de ésta. Este mecanismo debe incluir la participación y consulta del personal en el Sistema de Administración en todos los niveles de la organización para asegurar el reporte de los actos y condiciones inseguras de trabajo, así como, la identificación de actos y condiciones que pueden dañar al ambiente."
+     },
+     {
+      "n": "2",
+      "texto": "Un Mecanismo para la atención, respuesta y seguimiento de solicitudes, necesidades de información, quejas y sugerencias relacionadas con el Sistema de Administración."
+     }
+    ]
+   },
+   {
+    "apartado": "VIII",
+    "titulo": "CONTROL DE DOCUMENTOS Y REGISTROS",
+    "pagina": 26,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": ""
+     },
+     {
+      "n": "2",
+      "texto": ""
+     }
+    ]
+   },
+   {
+    "apartado": "IX",
+    "titulo": "MEJORES PRÁCTICAS Y ESTÁNDARES",
+    "pagina": 26,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo a través del cual el Regulado diseñe, construya, opere, mantenga e inspeccione sus instalaciones, procesos, sistemas de seguridad y todo aquello relativo a su Proyecto, utilizando normas, códigos, estándares u otras regulaciones reconocidas y aceptadas a nivel nacional e internacional."
+     }
+    ]
+   },
+   {
+    "apartado": "X",
+    "titulo": "CONTROL DE ACTIVIDADES Y PROCESOS",
+    "pagina": 27,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo documentado en el que se identifiquen los criterios de operación para el control de los aspectos ambientales significativos y la reducción del riesgo, así como para la implementación de controles acordes a dichos criterios, mismos que deberán aplicarse en todas las Etapas de Desarrollo del Proyecto del Regulado. El Mecanismo mencionado en el párrafo anterior deberá considerar a las actividades ejecutadas por contratistas, subcontratistas, prestadores de servicios y proveedores, así como de otras personas que eventualmente realicen actividades dentro de la instalación, en este caso se debe definir el tipo de control que se aplicará a estas actividades. El Regulado deberá comunicar a los contratistas, subcontratistas, prestadores de servicios y proveedores aquellos Mecanismos en donde estén establecidos controles para actividades que éstos realicen."
+     }
+    ]
+   },
+   {
+    "apartado": "XI",
+    "titulo": "INTEGRIDAD MECÁNICA Y ASEGURAMIENTO DE LA CALIDAD",
+    "pagina": 29,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo para asegurar que en el diseño, la construcción y el mantenimiento de las instalaciones se consideran las mejores prácticas de ingeniería y de Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente, aceptadas a nivel nacional e internacional."
+     },
+     {
+      "n": "2",
+      "texto": "Un Mecanismo para asegurar que los equipos y sus accesorios se seleccionan, instalan, operan, mantienen e inspeccionan, considerando las mejores opciones desde el punto de vista de Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente, aceptadas a nivel nacional e internacional. Este Mecanismo debe asegurar la integridad mecánica de:"
+     },
+     {
+      "n": "2.1",
+      "texto": "Recipientes o contenedores sujetos a presión, tanques de almacenamiento, u otros."
+     },
+     {
+      "n": "2.2",
+      "texto": "Equipos dinámicos tales como bombas y compresores."
+     },
+     {
+      "n": "2.3",
+      "texto": "Equipos estáticos tales como tuberías y accesorios."
+     },
+     {
+      "n": "2.4",
+      "texto": "Sistemas de paros de emergencias."
+     },
+     {
+      "n": "2.5",
+      "texto": "Instrumentación y control, incluyendo sensores de Monitoreo, alarmas, sistemas de bloqueo, válvulas de presión, válvulas de venteo, válvulas de seguridad, válvulas internas, dispositivos para purga, dispositivos para recuperación de vapores, dispositivos para llenado de contenedores, dispositivos para el sistema de medición, dispositivos de detección de fugas y otros que conformen a la instalación."
+     },
+     {
+      "n": "2.6",
+      "texto": "Instalaciones eléctricas tales como tableros de instrumentación y control, tableros de distribución de carga, entre otras."
+     },
+     {
+      "n": "3",
+      "texto": "Un Mecanismo para ejecutar las inspecciones y pruebas a los equipos, cumpliendo la normativa aplicable, y tomando en cuenta las recomendaciones de fabricantes y consistente con las mejores prácticas de ingeniería, que incluya los criterios de aceptación o rechazo y las directrices para atender casos fuera de especificación."
+     }
+    ]
+   },
+   {
+    "apartado": "XII",
+    "titulo": "SEGURIDAD DE CONTRATISTAS",
+    "pagina": 30,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un documento por medio del cual el Regulado asume la responsabilidad de las actividades y la administración de Riesgos y de Aspectos Ambientales que derivan de las actividades de los contratistas, subcontratistas, prestadores de servicio y proveedores que participan en cualquiera de las Etapas de Desarrollo del Proyecto."
+     },
+     {
+      "n": "2",
+      "texto": "Un Mecanismo de selección de contratistas, subcontratistas, prestadores de servicios y proveedores que garantice que estos trabajen considerando los requisitos del Sistema de Administración del Regulado."
+     },
+     {
+      "n": "3",
+      "texto": "Un Mecanismo para asegurar que los contratistas, subcontratistas, prestadores de servicios o proveedores, ejecutan los trabajos contratados con los permisos de trabajo correspondientes y los controles de las autorizaciones, según la naturaleza de las actividades propias del Proyecto."
+     }
+    ]
+   },
+   {
+    "apartado": "XIII",
+    "titulo": "PREPARACIÓN Y RESPUESTA A EMERGENCIAS",
+    "pagina": 31,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo para identificar situaciones potenciales de emergencia, tales como fugas, derrames, incendios o explosiones, por el manejo de las sustancias peligrosas y otras situaciones de emergencia potenciales relacionadas con factores externos como los meteorológicos o los sociales."
+     },
+     {
+      "n": "2",
+      "texto": "Un Mecanismo de respuesta para cada situación potencial de emergencia identificada, que asegure la disponibilidad de los recursos necesarios para controlar o hacer frente al evento, tales como recursos financieros y personal capacitado y en su caso, certificado, servicios médicos, equipamiento, sistema contra incendio, sistemas de contención de fugas, rutas de evacuación, equipo de protección personal y medios de comunicación, entre otros, es decir, con planes de atención a emergencias que den respuesta eficaz a todas las situaciones potenciales de emergencia identificadas por el Regulado. El mecanismo debe incluir al menos los siguientes elementos:"
+     },
+     {
+      "n": "2.1",
+      "texto": "Disponer de brigada(s) para la atención y respuesta a las situaciones de emergencia reales, incluyendo las responsabilidades y la autoridad para cada una de las personas que conformen las brigadas, quienes deberán ser seleccionadas del personal que opera y da mantenimiento a las instalaciones."
+     },
+     {
+      "n": "2.2",
+      "texto": "Capacitación y entrenamiento al personal de las brigadas, que asegure una actuación expedita y eficaz durante una emergencia."
+     },
+     {
+      "n": "2.3",
+      "texto": "Comunicar y proveer de la información relevante a todo el personal, contratistas, subcontratistas, prestadores de servicio y proveedores, acerca de sus funciones y responsabilidades ante una emergencia."
+     },
+     {
+      "n": "2.4",
+      "texto": "Garantizar el resguardo de las instalaciones después de una emergencia real para evitar la alteración del escenario, una vez controlada la emergencia; lo anterior con el fin de disponer de los elementos suficientes para llevar a cabo la investigación y análisis de la emergencia y evaluar las condiciones de integridad de las instalaciones."
+     },
+     {
+      "n": "2.5",
+      "texto": "Indicar como se establece y mantiene la comunicación y coordinación con las autoridades competentes y otras partes interesadas en la atención a emergencias."
+     },
+     {
+      "n": "2.6",
+      "texto": "Establecer programas de simulacros que incluyan a todas las situaciones de emergencia identificadas. En los simulacros a efectuar deberá participar todo el personal que pudiera verse afectado por la potencial emergencia. El Mecanismo debe incluir la forma de evaluación del simulacro con el fin de identificar áreas de oportunidad de los planes de emergencia y aplicar cambios para su mejora."
+     },
+     {
+      "n": "2.7",
+      "texto": "Asegurar la disponibilidad de equipos, materiales y sistemas para la atención de emergencias, certificados siempre que sea factible. Los equipos para la atención de emergencias, como equipos contra incendios, deben incluirse dentro de los programas de mantenimiento."
+     }
+    ]
+   },
+   {
+    "apartado": "XIV",
+    "titulo": "MONITOREO, VERIFICACIÓN Y EVALUACIÓN",
+    "pagina": 33,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo para identificar las operaciones y actividades que deben ser monitoreadas y medidas en cumplimiento con su Sistema de Administración y establecer los criterios y/o métodos para medir el Desempeño. Este Mecanismo deberá indicar la frecuencia del Monitoreo y medición de aquellos parámetros de Desempeño, así como la periodicidad para realizar el análisis de resultados y la evaluación. El Mecanismo deberá considerar por lo menos el Monitoreo de objetivos y los programas para su cumplimiento y de Desempeño de Seguridad Industrial, Seguridad Operativa y de Protección al Medio Ambiente. Para llevar a cabo el Monitoreo y la medición, el Mecanismo deberá incluir indicadores cuyo diseño permita un seguimiento eficaz a los parámetros de Desempeño."
+     },
+     {
+      "n": "2",
+      "texto": "Un Mecanismo de calibración, verificación y mantenimiento de los equipos que son empleados en la medición del Desempeño y Monitoreo de las operaciones."
+     },
+     {
+      "n": "3",
+      "texto": "Un Mecanismo para la evaluación periódica del cumplimiento de los requisitos legales y otros aplicables."
+     },
+     {
+      "n": "4",
+      "texto": "Un Mecanismo para administrar los Hallazgos derivados del Monitoreo del Sistema de Administración del Regulado. El Mecanismo debe indicar la forma de aplicar acciones que eliminen las causas de los Hallazgos no conformes. Asimismo, el Mecanismo deberá indicar la forma para efectuar la revisión de la efectividad de las acciones aplicadas."
+     }
+    ]
+   },
+   {
+    "apartado": "XV",
+    "titulo": "AUDITORÍAS",
+    "pagina": 34,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo para planificar, implementar y mantener un Programa de Auditorías al Sistema de Administración, que especifique el objetivo, alcance, Procedimientos de Auditoría, frecuencia, métodos, definición de criterios, responsabilidades, competencia, requerimientos de planeación, reporte y selección de auditores. El Mecanismo debe indicar que las Auditorías Externas que deberá realizar el Regulado a su Sistema de Administración, deben cumplir con lo establecido en los Lineamientos emitidos por la Agencia."
+     },
+     {
+      "n": "2",
+      "texto": "Un Mecanismo para comunicar los resultados de las Auditorías internas y externas a todos los niveles de la organización. El Mecanismo debe indicar la forma de conservar los registros asociados a la realización de Auditorías internas y externas."
+     }
+    ]
+   },
+   {
+    "apartado": "XVI",
+    "titulo": "INVESTIGACIÓN DE INCIDENTES Y ACCIDENTES",
+    "pagina": 34,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo para el registro, la investigación y análisis de Incidentes y Accidentes que considere lo establecido en las Disposiciones Administrativas de carácter general emitidas por la Agencia."
+     }
+    ]
+   },
+   {
+    "apartado": "XVII",
+    "titulo": "REVISIÓN DE RESULTADOS",
+    "pagina": 35,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo para llevar a cabo la revisión de resultados, a intervalos planificados y tomar las acciones para, en su caso, efectuar los cambios requeridos en el Sistema de Administración para que éste sea adecuado y eficaz. Las acciones pueden incluir cambios en la política y objetivos del Sistema de Administración. El Mecanismo debe indicar que la revisión considera, como información base, lo siguiente:"
+     },
+     {
+      "n": "1.1",
+      "texto": "Indicadores de Desempeño de Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente."
+     },
+     {
+      "n": "1.2",
+      "texto": "Los resultados de las Auditorías y evaluaciones de cumplimiento con los requisitos legales y otros."
+     },
+     {
+      "n": "1.3",
+      "texto": "Las comunicaciones con las partes interesadas externas, incluyendo quejas y sugerencias."
+     },
+     {
+      "n": "1.4",
+      "texto": "El grado de cumplimiento de los objetivos y metas."
+     },
+     {
+      "n": "1.5",
+      "texto": "El estado de las acciones aplicadas para la administración de Hallazgos."
+     },
+     {
+      "n": "1.6",
+      "texto": "El seguimiento de las acciones resultantes de las revisiones previas llevadas a cabo por el Regulado a su Sistema de Administración."
+     },
+     {
+      "n": "1.7",
+      "texto": "Los cambios en las circunstancias, incluyendo las actualizaciones del marco normativo aplicable."
+     },
+     {
+      "n": "1.8",
+      "texto": "Las recomendaciones para la mejora."
+     },
+     {
+      "n": "2",
+      "texto": "El Mecanismo anterior debe indicar que en el informe de la revisión debe estar documentado y considerar al menos, lo siguiente:"
+     },
+     {
+      "n": "2.1",
+      "texto": "Las conclusiones acerca de la eficacia del Sistema de Administración."
+     },
+     {
+      "n": "2.2",
+      "texto": "Las decisiones relativas a las oportunidades de mejora."
+     },
+     {
+      "n": "2.3",
+      "texto": "Los cambios en el Sistema de Administración."
+     },
+     {
+      "n": "2.4",
+      "texto": "Las acciones a aplicar en caso de incumplimiento de objetivos."
+     }
+    ]
+   },
+   {
+    "apartado": "XVIII",
+    "titulo": "INFORMES DE DESEMPEÑO",
+    "pagina": 36,
+    "numerales": [
+     {
+      "n": "1",
+      "texto": "Un Mecanismo para elaborar y comunicar los resultados de la evaluación del Desempeño del Sistema de Administración a todos los niveles pertinentes del Regulado, en función de su nivel de responsabilidad."
+     },
+     {
+      "n": "2",
+      "texto": "Un Mecanismo para cumplir con los informes requeridos por las autoridades competentes."
+     }
+    ]
+   }
+  ]
+ },
+ "programa": {
+  "industrial": [
+   {
+    "fuente": "Anexo III",
+    "apartados": [
+     {
+      "apartado": "I",
+      "titulo": "POLÍTICA",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Implementar la política del Sistema del Regulado en materia de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente."
+       },
+       {
+        "n": "2",
+        "texto": "Asegurarse que los contratistas, subcontratistas y proveedores cumplan con su política de Seguridad Industrial, Operativa y protección al medio ambiente, siempre que la ejecución de sus actividades implique riesgos para la población o las instalaciones o impactos al medio ambiente."
+       },
+       {
+        "n": "3",
+        "texto": "Asegurar que la política del Regulado se encuentre disponible a las partes interesadas."
+       }
+      ]
+     },
+     {
+      "apartado": "II",
+      "titulo": "IDENTIFICACIÓN DE PELIGROS Y ANÁLISIS DE RIESGOS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe identificar los peligros, así como analizar, evaluar, jerarquizar, monitorear y mitigar los riesgos relacionados con las actividades propias de su Proyecto en las diferentes Etapas de Desarrollo del mismo. El Regulado debe desarrollar un Análisis de Riesgos en etapas de diseño conceptual, ingeniería básica e ingeniería de detalle cuando agregue nuevas instalaciones, realice cambios en la tecnología del proceso o bien previo a un desmantelamiento, considerando por lo menos: a) Actividades rutinarias, no rutinarias y situaciones potenciales de emergencias, incluyendo desmantelamiento y abandono. c) Situaciones que no están controladas por la organización, tales como fenómenos naturales, los actos o actividades de otras personas físicas o morales externas a la organización del Regulado, entre otros. d) Los productos, procesos, instalaciones, equipos, materiales, personas y áreas geográficas afectadas. e) Incidentes pasados, accidentes, daños a la salud y al ambiente, daños a la infraestructura, equipo y condiciones físicas del lugar de trabajo."
+       },
+       {
+        "n": "2",
+        "texto": "Las metodologías empleadas y aceptadas nacional e internacionalmente para la realización del Análisis de Riesgo que corresponda a la Etapa de Desarrollo del Proyecto de que se trate."
+       },
+       {
+        "n": "3",
+        "texto": "El Regulado debe incluir los resultados de la identificación de riesgos en los procedimientos de operación, mantenimiento, inspección y en los planes de respuesta a emergencia del Proyecto."
+       },
+       {
+        "n": "4",
+        "texto": "El Regulado debe establecer y documentar la atención y seguimiento a las acciones y recomendaciones derivadas de los Análisis de Riesgos que incluyan las medidas de mitigación, prevención y control para la reducción de los riesgos identificados."
+       },
+       {
+        "n": "5",
+        "texto": "El Regulado debe documentar los indicadores, programas y planes que sean resultado de la atención a las acciones y recomendaciones derivadas de los Análisis de Riesgo."
+       },
+       {
+        "n": "6",
+        "texto": "El Regulado debe identificar las oportunidades para reducir los riesgos identificados, con base en la jerarquía de control y establecer las medidas de mitigación, prevención y control necesarias para reducirlos, considerando los requisitos legales y otros que el Regulado haya suscrito."
+       },
+       {
+        "n": "7",
+        "texto": "En caso de modificaciones que impliquen cambios en los equipos, instalaciones o procesos originalmente aprobados en la Asignación, Contrato o Permiso otorgado o cualquier otra modificación que afecte el resultado del Análisis de Riesgo en las diferentes Etapas de Desarrollo del Proyecto, el Regulado deberá realizar la actualización del Análisis de Riesgo."
+       },
+       {
+        "n": "8",
+        "texto": "En operaciones continuas, el Regulado debe actualizar la identificación de peligros y los Análisis de Riesgos al menos cada 5 años y en caso de accidentes. ASPECTOS AMBIENTALES"
+       },
+       {
+        "n": "9",
+        "texto": "El Regulado deberá implementar y documentar la identificación, evaluación y jerarquización de los Aspectos Ambientales propios del Proyecto para determinar aquellos aspectos que tienen o pueden tener impactos significativos sobre el medio ambiente y debe incorporar, al menos, los siguientes elementos: a) Las metodologías empleadas para cada Etapa de Desarrollo del Proyecto de que se trate. b) Los criterios ambientales y considerar los requisitos legales aplicables al Proyecto. c) Las actividades rutinarias, no rutinarias y las situaciones potenciales de emergencias ambientales. d) Las situaciones que no están controladas por la organización, tales como fenómenos naturales, los actos o actividades de otras personas físicas o morales externas a la organización del Regulado, entre otros. e) Las actividades, productos y servicios asociados a cada Proyecto. f) Los Aspectos Ambientales asociados a las actividades pasadas, presentes y futuras. g) La periodicidad para la actualización de la identificación de los Aspectos Ambientales y la determinación de su significancia."
+       },
+       {
+        "n": "10",
+        "texto": "Determinar e implementar los mecanismos de prevención, control y mitigación de los impactos ambientales que pueden tener los aspectos ambientales sobre el medio ambiente."
+       },
+       {
+        "n": "11",
+        "texto": "En caso de modificaciones a las condiciones del proceso autorizadas o cualquier actividad que afecte el resultado de la identificación y jerarquización de los aspectos ambientales, en cualquiera de las Etapas de Desarrollo del Proyecto, se deberá actualizar la evaluación de los Aspectos Ambientales."
+       }
+      ]
+     },
+     {
+      "apartado": "III",
+      "titulo": "REQUISITOS LEGALES",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe implementar el mecanismo para la identificación, acceso y actualización de los requisitos legales vigentes y otros requisitos aplicables, considerando de forma enunciativa mas no limitativa: a) Los requisitos legales vigentes, nacionales e internacionales, en materia de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente asociados a los riesgos, aspectos e impactos ambientales aplicables a las actividades reguladas. b) Los permisos, autorizaciones, licencias y otros trámites que correspondan a las actividades reguladas. c) Otros requisitos a los que el Regulado se encuentre suscrito, corporativos, de asociaciones, clientes, entre otros."
+       },
+       {
+        "n": "2",
+        "texto": "El Regulado debe cumplir con los requisitos legales y otros aplicables, durante todas las operaciones del Proyecto, en cualquiera de sus Etapas de Desarrollo."
+       },
+       {
+        "n": "3",
+        "texto": "El Regulado deberá implementar el mecanismo de evaluación periódica para asegurar el cumplimiento con los requisitos legales y otros aplicables incluyendo: a) La metodología empleada para la evaluación. b) Los criterios de periodicidad de evaluación. c) El programa de las acciones necesarias para la atención de los hallazgos identificados."
+       }
+      ]
+     },
+     {
+      "apartado": "IV",
+      "titulo": "METAS, OBJETIVOS E INDICADORES",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe establecer objetivos, metas e indicadores consistentes con su política de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente, tomando en cuenta los requerimientos legales aplicables y otros requerimientos suscritos por la organización, así como los resultados de la evaluación de los Aspectos Ambientales y riesgos."
+       },
+       {
+        "n": "2",
+        "texto": "Los objetivos deben ser medibles, alcanzables, delimitados en el tiempo y deben ser establecidos de acuerdo a los diferentes niveles de la organización."
+       },
+       {
+        "n": "3",
+        "texto": "El Regulado debe considerar, para el cumplimiento de sus objetivos y metas, los recursos, responsables, fechas de cumplimiento, monitoreo y evaluación y su integración dentro de los procesos del Proyecto."
+       },
+       {
+        "n": "4",
+        "texto": "Establecer indicadores para evaluar su desempeño en las materias de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente, considerando entre otros: a) Los indicadores correspondientes a cada objetivo establecido; b) Las unidades de medida de los indicadores; c) Los criterios de periodicidad para la actualización de los indicadores."
+       }
+      ]
+     },
+     {
+      "apartado": "V",
+      "titulo": "FUNCIONES, RESPONSABILIDADES Y AUTORIDAD",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe establecer las funciones, responsabilidades y el ámbito de autoridad y ámbito de competencia para la implementación, evaluación, mejora y operación del Sistema de Administración, del cumplimiento de su política y objetivos de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente y de sus resultados en cada uno de los puestos de trabajo y niveles jerárquicos de su organización, incluyendo contratistas, subcontratistas, proveedores y prestadores de servicios, siempre que su actividad implique riesgos para la población o las instalaciones o impactos al medio ambiente."
+       },
+       {
+        "n": "2",
+        "texto": "Asignar los recursos necesarios para la implementación de los Sistemas de Administración, incluyendo, entre otros, los financieros, humanos, tecnológicos, de infraestructura y de equipos."
+       },
+       {
+        "n": "3",
+        "texto": "Designar al responsable del Sistema de Administración, considerando la imparcialidad y objetividad que se requieren para su operación."
+       },
+       {
+        "n": "4",
+        "texto": "Promover que el personal del Regulado, así como el personal de los contratistas, subcontratistas, proveedores y prestadores de servicio, siempre que su actividad implique riesgos para la población o las instalaciones o impactos al medio ambiente, cumpla con los aspectos de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente considerados en los códigos de comportamiento y ética del Regulado."
+       },
+       {
+        "n": "5",
+        "texto": "Empoderar al personal propio, así como al de los contratistas, subcontratistas, prestadores de servicios y proveedores, siempre que su actividad implique riesgos para la población o las instalaciones o impactos al medio ambiente, para que cuando sean testigos de riesgos inminentes, actos o condiciones inseguras, los reporten y detengan los trabajos u operaciones, si fuese necesario."
+       }
+      ]
+     },
+     {
+      "apartado": "VI",
+      "titulo": "COMPETENCIA, CAPACITACIÓN Y ENTRENAMIENTO",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe asegurar la competencia del personal propio, así como la del personal de los contratistas, subcontratistas, prestadores de servicios y proveedores, siempre que la ejecución de sus actividades implique riesgos para la población o las instalaciones o impactos al medio ambiente, en cualquiera de las Etapas de Desarrollo del Proyecto, con base en el puesto y sus necesidades de conocimiento, capacitación, certificación y experiencia necesarias."
+       },
+       {
+        "n": "2",
+        "texto": "Establecer los criterios de competencia identificados para los responsables de las tareas relacionadas con la Seguridad Industrial, Operativa y la protección al medio ambiente, incluyendo contratistas, subcontratista, prestadores de servicio y proveedores: a) Responsable(s) del Sistema de Administración. b) Responsable (s) de la evaluación de los riesgos. c) Responsable(s) de la administración de la seguridad de los procesos. d) Responsable(s) de la evaluación de los Aspectos Ambientales, e) Responsable(s) de la asignación de los recursos. f) Responsables(s) del logro de los objetivos. g) Responsable(s) para el cumplimiento y evaluación de las obligaciones legales. h) Responsables(s) para la atención de emergencias. i) Responsable(s) de la realización de las auditorías internas y externas. j) Responsable(s) de la investigación de incidentes y accidentes. k) Responsables(s) de las tareas críticas de operación, mantenimiento, inspección y Seguridad Industrial y Seguridad Operativa."
+       },
+       {
+        "n": "3",
+        "texto": "Contar con documento(s) que establezcan las necesidades de capacitación, entrenamiento y reentrenamiento propias del puesto, que considere entre otros: a) Los impactos y riesgos de sus actividades, así como los resultados del proceso de evaluación de aspectos ambientales y riesgos. b) Los requerimientos legales, c) Las tareas asignadas, d) Las funciones y responsabilidades, e) Los resultados de las investigaciones de incidentes y accidentes, f) Las capacidades individuales y el manejo del idioma (lectura y escritura)"
+       },
+       {
+        "n": "4",
+        "texto": "Desarrollar y ejecutar programas de inducción, capacitación, entrenamiento y reentrenamiento para personal propio, contratistas, subcontratistas, proveedores y prestadores de servicio. Los programas deberán incluir, al menos: a) Capacitación inicial para el personal de nuevo ingreso. b) Capacitación para operar o mantener equipos nuevos. c) Capacitación de actualización para el personal al menos cada 3 años de acuerdo a la actualización o cambios en reglas, instrucciones de trabajo, tecnología, procedimientos y normatividad."
+       },
+       {
+        "n": "5",
+        "texto": "Evaluar de la manera periódica la eficacia de la capacitación, el entrenamiento y reentrenamiento."
+       },
+       {
+        "n": "6",
+        "texto": "Desarrollar e implementar documento(s) para determinar la competencia del personal de nuevo ingreso, reingreso, movilidad y el mantenimiento del personal ya ingresado, contratistas y subcontratistas."
+       }
+      ]
+     },
+     {
+      "apartado": "VII",
+      "titulo": "COMUNICACIÓN, PARTICIPACIÓN Y CONSULTA",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe comunicar y difundir en materia de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente, considerando los diferentes niveles y funciones de la organización y a contratistas, subcontratistas, prestadores de servicios o proveedores los resultados de la operación de su Sistema de Administración."
+       },
+       {
+        "n": "2",
+        "texto": "Comunicar al interior de la organización: a) La política de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente; b) Las funciones, responsabilidades, autoridad y rendición de cuentas a todo el personal de la organización, de contratistas, subcontratistas, proveedores y prestadores de servicio. c) Los riesgos propios del Proyecto; d) Los Aspectos Ambientales significativos; e) Los requisitos legales vigentes y otros requisitos aplicables al Proyecto; f) El cumplimiento de objetivos y metas; g) Los resultados de las auditorías internas y externas; h) Los resultados de la evaluación del desempeño sobre la Seguridad Industrial, Seguridad Operativa y protección al medio ambiente. i) La revisión de resultados y las acciones que se deriven de ésta."
+       },
+       {
+        "n": "3",
+        "texto": "El Regulado debe fomentar la participación y consulta de los trabajadores en el Sistema de Administración en todos sus niveles y funciones, incluyendo contratistas, subcontratistas, proveedores y prestadores de servicio."
+       },
+       {
+        "n": "4",
+        "texto": "Promover la participación y consulta del personal, contratistas, subcontratistas, prestadores de servicios y proveedores: a) En el reporte efectivo de los actos y condiciones inseguras de trabajo. b) En la identificación y evaluación de riesgos y Aspectos Ambientales. c) En la investigación de incidentes y accidentes. d) En la Comisión de seguridad e higiene. e) En la selección y uso de equipo de protección personal (EPP). f) En otras actividades y decisiones."
+       },
+       {
+        "n": "5",
+        "texto": "El Regulado debe dar atención, respuesta y seguimiento a inquietudes, necesidades de información, quejas y sugerencias, tanto internas como externas, relacionadas con el Sistema de Administración a su cargo."
+       }
+      ]
+     },
+     {
+      "apartado": "VIII",
+      "titulo": "CONTROL DE DOCUMENTOS Y REGISTROS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe gestionar los documentos del Sistema de Administración con el propósito de controlarlos y protegerlos adecuadamente, desde la emisión hasta la distribución, incluyendo el acceso, control de cambios y prevención del uso no intencionado. Asimismo, debe considerar los registros como documentos."
+       },
+       {
+        "n": "2",
+        "texto": "El Regulado deberá mantener en México los registros completos y otros documentos relacionados a la operación de su Sistema de Administración."
+       },
+       {
+        "n": "3",
+        "texto": "El Regulado deberá elaborar y actualizar un listado de procedimientos para actividades de alto riesgo y el listado de procedimientos a ser desarrollados para la ejecución de las actividades propias del Proyecto."
+       }
+      ]
+     },
+     {
+      "apartado": "IX",
+      "titulo": "MEJORES PRÁCTICAS Y ESTÁNDARES",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe diseñar, construir, operar, mantener e inspeccionar sus instalaciones, procesos, sistemas de seguridad y todo aquello relativo a su Proyecto, utilizando normas, códigos, estándares u otras regulaciones reconocidas y generalmente aceptadas a nivel internacional. Lo anterior, puede incluir regulación o buenas prácticas de ingeniería escritas y aplicadas, provenientes de otros países, institutos, asociaciones o empresas."
+       },
+       {
+        "n": "2",
+        "texto": "El Regulado debe asegurarse que el equipo y sus instrumentos, así como las refacciones y partes de repuesto que utilizará durante la ejecución de su Proyecto son diseñados, fabricados, mantenidos, probados e inspeccionados, cuando se requiera, con base en normas, códigos, estándares u otras regulaciones reconocidas y aceptadas a nivel internacional. Lo anterior, puede incluir regulación o buenas prácticas escritas y aplicadas provenientes de otros países, institutos, asociaciones o empresas."
+       },
+       {
+        "n": "3",
+        "texto": "El Regulado debe integrar, conservar y mantener actualizado un paquete de información de la tecnología y la seguridad relativa al Proyecto que desarrolla. Éste debe contener, sin ser limitativo: a) La información de Seguridad Industrial, Seguridad Operativa y de protección al medio ambiente de los materiales peligrosos manejados en el Proyecto en todas sus Etapas de Desarrollo (materia prima, productos, subproductos, residuos, materiales auxiliares en la operación, materiales del mantenimiento y la inspección, catalizadores u otros). b) La información relativa al proceso y su filosofía de operación como son, de manera enunciativa, mas no limitativa: diagramas de flujo de proceso, diagramas de tubería e instrumentación, química del proceso, inventarios máximos previstos, variables del proceso y sus límites seguros de operación y balances de materia y energía. c) La información relacionada con el equipo como son, de manera enunciativa, mas no limitativa: materiales de construcción, diagramas de tubería e instrumentación, diagramas de flujo de proceso, la ingeniería de detalle del sistema contra incendio, planos de clasificación eléctrica, planos estructurales, bases de diseño de los equipos, bases de diseño de equipos de relevo de presión, bases de diseño de sistemas de desfogue y quemadores, bases de diseño de sistemas instrumentados de seguridad, entre otros."
+       }
+      ]
+     },
+     {
+      "apartado": "X",
+      "titulo": "CONTROL DE ACTIVIDADES Y PROCESOS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe ejecutar las actividades de Seguridad Industrial, Operativa y de protección al medio ambiente en la construcción, situaciones de arranque inicial, operaciones normales, temporales, paros programados y no programados, arranques, mantenimiento, inspecciones y pruebas, entre otras propias de su Proyecto, con base en documentos escritos y prácticas seguras de trabajo documentadas, considerando los resultados del proceso de evaluación de impactos y riesgos y tomando en consideración los requisitos legales aplicables."
+       },
+       {
+        "n": "2",
+        "texto": "Los contratistas, subcontratistas, prestadores de servicios y proveedores que participen o ejecuten actividades de alto riesgo, deben conocer y ejecutar los procedimientos del Regulado u homologar los suyos con los del mismo para practicarlos de la igual manera, cuando la ejecución de sus actividades impliquen un riesgo para la población o las instalaciones o impactos al medio ambiente."
+       },
+       {
+        "n": "3",
+        "texto": "El Regulado debe contar con un mecanismo para la planeación y autorización de la ejecución de trabajos de alto riesgo que establezca el análisis y verificación de condiciones de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente en trabajos de construcción, montaje, operación, mantenimiento, reparaciones y desmantelamiento de instalaciones, para actividades rutinarias y no rutinarias."
+       },
+       {
+        "n": "4",
+        "texto": "El Regulado debe contar con un mecanismo para ejecutar los análisis de seguridad de los trabajos. El análisis debe ejecutarse tanto por el personal interno como por los contratistas, subcontratistas, prestadores de servicio y proveedores que participan en la planeación, programación y ejecución de los trabajos, utilizando un proceso homologado."
+       },
+       {
+        "n": "5",
+        "texto": "El Regulado debe administrar, documentar y comunicar cambios temporales o definitivos, exceptuando reemplazos equivalentes, en las sustancias peligrosas, variables del proceso, tecnología, instalaciones, equipo, procedimientos organizacionales y de personal, incluyendo contratistas que considere el fundamento técnico del cambio, los impactos en Seguridad Industrial, Operativa y protección al medio ambiente, modificaciones a procedimientos, periodo de tiempo necesario para el cambio y requisitos para su autorización, considerando actualizaciones necesarias en la documentación de la información del proceso y la capacitación del personal."
+       },
+       {
+        "n": "6",
+        "texto": "Ejecutar la verificación de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente, previo al arranque de instalaciones nuevas, o de instalaciones con reparaciones o modificaciones mayores, considerando la verificación del cumplimiento de las especificaciones de diseño, la actualización y comunicación de los procedimientos de seguridad, operación, mantenimiento y emergencia, la capacitación necesaria del personal, el cierre de recomendaciones de análisis de riesgos de proceso, así como el cierre de la administración de cambios."
+       },
+       {
+        "n": "7",
+        "texto": "Establecer en función de los riesgos de las actividades de construcción, operación, mantenimiento o inspección, la periodicidad con la que se requiere revisar los documentos para garantizar su actualización y correspondencia con la ejecución de las actividades, tecnología, equipos, instrumentación, herramientas, riesgos y controles."
+       },
+       {
+        "n": "8",
+        "texto": "El Regulado debe motivar y promover que su personal, incluyendo el de los contratistas, subcontratistas, prestadores de servicios y proveedores reporten actos y condiciones inseguras y detengan trabajos u operaciones, cuando sean testigos o involucrados en riesgos inminentes de accidentes o incidentes."
+       },
+       {
+        "n": "9",
+        "texto": "El Regulado debe registrar, atender y cerrar recomendaciones por actos y condiciones inseguras que se reporten, trabajos u operaciones que se detengan por riesgos de incidentes o accidentes."
+       }
+      ]
+     },
+     {
+      "apartado": "XI",
+      "titulo": "INTEGRIDAD MECÁNICA Y ASEGURAMIENTO DE LA CALIDAD",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe mantener la integridad mecánica de los activos y el aseguramiento de la calidad de equipos de proceso, instalados o nuevos, sus refacciones y partes de repuesto, en cualquiera de las Etapas de Desarrollo del Proyecto y desde sus especificaciones de diseño, compra, fabricación, transporte, almacenamiento e instalación."
+       },
+       {
+        "n": "2",
+        "texto": "El Regulado debe establecer un programa de auditorías de la integridad mecánica. Respecto del Aseguramiento de la Calidad:"
+       },
+       {
+        "n": "3",
+        "texto": "El Regulado debe establecer mecanismos para asegurar que los equipos y refacciones fueron diseñados, construidos, transportados, almacenados e instalados, de acuerdo al servicio para el cual serán usados."
+       },
+       {
+        "n": "4",
+        "texto": "El Regulado debe ejecutar el mantenimiento, las inspecciones y pruebas, apegado a recomendaciones de fabricantes y consistentes con las mejores prácticas de ingeniería aplicables y aplicando criterios de aceptación o rechazo, atendiendo casos fuera de especificación."
+       }
+      ]
+     },
+     {
+      "apartado": "XII",
+      "titulo": "SEGURIDAD DE CONTRATISTAS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado es responsable por el desempeño en Seguridad Industrial, Seguridad Operativa y protección del medio ambiente de sus contratistas, subcontratistas, proveedores y prestadores de servicio en todas las Etapas de Desarrollo de su Proyecto."
+       },
+       {
+        "n": "2",
+        "texto": "El Regulado debe, durante la ejecución del Proyecto en sus diferentes etapas, establecer en los contratos o en cualquier acuerdo de voluntad que celebre con sus contratistas, subcontratistas, proveedores y prestadores de servicios, siempre que su actividad implique riesgos para la población o las instalaciones o impactos al medio ambiente, que éstos deben apegarse al Sistema de Administración del Regulado."
+       },
+       {
+        "n": "3",
+        "texto": "El Regulado debe seleccionar a sus contratistas, subcontratistas proveedores y prestadores de servicio considerando su desempeño en Seguridad Industrial, Seguridad Operativa y protección del medio ambiente, evaluando entre otros: a) El histórico de incidentes y accidentes. b) Los indicadores de desempeño de Seguridad Operativa, Seguridad Industrial y protección al medio ambiente. c) La competencia del personal propuesto para desarrollar las actividades y administrar la Seguridad Operativa, Seguridad Industrial y protección al medio ambiente. d) Su experiencia en la materia, así como de su capacidad técnica. e) Que la infraestructura propuesta cumpla con la normatividad aplicable. f) Los criterios de Seguridad Operativa, Seguridad Industrial y protección al medio ambiente para la aceptación de los contratistas, subcontratistas, prestadores de servicios y proveedores, para ser susceptibles de contrato."
+       },
+       {
+        "n": "4",
+        "texto": "Debe incluir en el contrato o cualquier otro acuerdo de voluntades que celebren, las funciones y responsabilidades del personal de la empresa contratista, subcontratista, proveedores y prestadores de servicios para la administración de la Seguridad Industrial, Operativa y protección del medio ambiente, el desempeño en la materia y control de los riesgos al proceso, al personal, a las comunidades y al medio ambiente."
+       },
+       {
+        "n": "5",
+        "texto": "Debe autorizar el programa de Seguridad Industrial, Seguridad Operativa y de protección al medio ambiente del contratista, subcontratista, proveedores y prestadores de servicios, de acuerdo a la naturaleza de las actividades propias del contrato y asegurar su ejecución."
+       },
+       {
+        "n": "6",
+        "texto": "El personal del contratista, del subcontratista, de los proveedores y prestadores de servicios debe mantener la competencia necesaria, de acuerdo con las actividades que desarrolla, con los riesgos existentes en su entorno y con los mecanismos de respuesta a emergencia, ya sea proporcionada de manera interna o externa."
+       },
+       {
+        "n": "7",
+        "texto": "El personal del contratista, subcontratista, proveedores y prestadores de servicios en los procesos debe participar en la planeación y programación de actividades de construcción, operación, mantenimiento, inspección, reparación u otras, asociadas con riesgos críticos y aspectos ambientales significativos."
+       },
+       {
+        "n": "8",
+        "texto": "Durante la ejecución de las actividades propias del contrato o cualquier acuerdo de voluntad celebrado con el Regulado, el personal del contratista, subcontratista, proveedores y prestadores de servicios, debe cumplir con los procedimientos y condiciones de Seguridad Industrial, Seguridad Operativa y de protección al medio ambiente, así como con las prácticas seguras que corresponden a su actividad."
+       },
+       {
+        "n": "9",
+        "texto": "Los trabajos que ejecuten los contratistas, subcontratistas, prestadores de servicios o proveedores, deben contar con los permisos de trabajo y los controles de las autorizaciones correspondientes, según la naturaleza de las actividades propias del Proyecto."
+       },
+       {
+        "n": "10",
+        "texto": "Durante la ejecución de los trabajos propios de la obra o el servicio realizado por los contratistas, subcontratistas, proveedores o prestadores de servicios, se deben utilizar mecanismos para identificar, corregir y prevenir actos y condiciones inseguras que pudieran afectar el desempeño en Seguridad Industrial, Seguridad Operativa y de protección al medio ambiente, así como el seguimiento y cierre de las recomendaciones derivadas de la aplicación de dichos mecanismos."
+       },
+       {
+        "n": "11",
+        "texto": "Durante el tiempo en que se ejecuten los alcances del contrato o cualquier otro acuerdo de voluntades que celebren, se deben reportar, registrar e investigar los incidentes y accidentes relacionados con el personal del contratista, subcontratista, proveedores y prestadores de servicios, así como el seguimiento y cierre de recomendaciones derivadas de las investigaciones."
+       },
+       {
+        "n": "12",
+        "texto": "El Regulado debe evaluar y mejorar el desempeño en Seguridad Operativa, Seguridad Industrial y protección al medio ambiente de sus contratista, subcontratista, proveedores y prestadores de servicios, según su impacto en el Sistema de Administración."
+       },
+       {
+        "n": "13",
+        "texto": "Los contratistas, subcontratistas, proveedores y prestadores de servicios deben cumplir con las iniciativas de mejora para el desempeño en la Seguridad Industrial, Seguridad Operativa y protección al medio ambiente."
+       }
+      ]
+     },
+     {
+      "apartado": "XIII",
+      "titulo": "PREPARACIÓN Y RESPUESTA A EMERGENCIAS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe estar preparado y ejecutar mecanismos de respuesta para las situaciones de emergencia de Seguridad Industrial, Seguridad Operativa y de protección al medio ambiente que se presenten durante las diferentes Etapas de Desarrollo de su Proyecto."
+       },
+       {
+        "n": "2",
+        "texto": "El Regulado debe planificar las situaciones potenciales de emergencia identificadas tomando en consideración la siguiente información: a) Los resultados de la evaluación de riesgos y la evaluación de los Aspectos Ambientales. b) Los requisitos legales vigentes y otros requisitos aplicables. c) Los procesos, las actividades, los equipos, los lugares de trabajo y los materiales empleados. d) Las condiciones normales, anormales y potenciales situaciones de emergencia. e) La periodicidad para la revisión de los planes de atención y respuesta a emergencias. f) El impacto que una situación de emergencia puede ocasionar en las personas, instalaciones y áreas de influencia del Proyecto. g) Personas con necesidades especiales. h) Los posibles impactos sobre los servicios de emergencia. i) Experiencias previas, propias y de otras organizaciones similares. j) Información de incidentes o accidentes propios del Proyecto a realizar."
+       },
+       {
+        "n": "3",
+        "texto": "El Regulado debe contar con los recursos necesarios para controlar o hacer frente a los diferentes eventos de emergencia que pudieran presentarse, incluyendo el peor escenario y el más probable."
+       },
+       {
+        "n": "4",
+        "texto": "El Regulado debe contar con una organización con responsabilidad y autoridad definida para responder y controlar las emergencias que pudieran presentarse durante las diferentes Etapas de Desarrollo del Proyecto."
+       },
+       {
+        "n": "5",
+        "texto": "El Regulado debe contar con un centro de operación a emergencias donde la organización realice sus actividades de coordinación, comunicación y toma de decisiones para la respuesta y control de una posible emergencia."
+       },
+       {
+        "n": "6",
+        "texto": "El Regulado debe ejecutar y evaluar simulacros y ejercicios de respuesta para los diferentes casos de emergencia posibles, incluyendo el peor de ellos y el más frecuente, dando seguimiento y cumplimiento a las acciones de mejora necesarias."
+       },
+       {
+        "n": "7",
+        "texto": "El Regulado debe disponer de equipos, materiales y sistemas de respuesta a emergencia y evacuación certificados, cuando aplique para tal fin, y tenerlos disponibles y listos para ser utilizados en cualquier momento."
+       },
+       {
+        "n": "8",
+        "texto": "El Regulado debe diseñar, construir, seleccionar, probar y operar, los equipos de respuesta a emergencia y contingencias ambientales con base en estándares de aplicación y reconocimiento nacional o internacional."
+       },
+       {
+        "n": "9",
+        "texto": "El Regulado debe realizar pruebas periódicas de los equipos y sistemas de emergencia."
+       }
+      ]
+     },
+     {
+      "apartado": "XIV",
+      "titulo": "MONITOREO, VERIFICACIÓN Y EVALUACIÓN",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe documentar y medir el cumplimiento de su Sistema de Administración y el desempeño en Seguridad Industrial, Seguridad Operativa y de protección al medio ambiente durante la ejecución de su Proyecto."
+       },
+       {
+        "n": "2",
+        "texto": "El Regulado debe establecer los criterios con los cuales se va a evaluar el desempeño del Sistema de Administración y su efectividad considerando, entre otros, los siguientes aspectos: a) El cumplimiento de la política. b) La consecución de objetivos y metas. c) La consecución de la mejora continua. d) El cumplimiento de los requisitos legales y otros requisitos. e) Los Incidentes de Seguridad Industrial, Seguridad Operativa y ambientales. f) Los controles operacionales existentes. g) La necesidad de modificar o introducir nuevos controles. h) La calibración y verificación de los equipos empleados en el de seguimiento y medición."
+       },
+       {
+        "n": "3",
+        "texto": "El Regulado debe monitorear lo necesario para poder cumplir con los requisitos del Sistema de Administración de Seguridad Industrial, Seguridad Operativa y de protección ambiental, así como con los requisitos legales y otros que el Regulado suscriba en la materia. Para tal efecto, debe considerar, entre otras, las siguientes: a) Los resultados de las auditorías e inspecciones. b) La evaluación de la eficacia de la formación en materia de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente. c) La cultura de la satisfacción de los trabajadores en materia de Seguridad Industrial, Seguridad Operativa y de protección al medio ambiente. d) El uso eficaz de los resultados de las auditorías internas y externas. e) La eficacia de los procesos de participación de los empleados."
+       },
+       {
+        "n": "4",
+        "texto": "El Regulado debe cerrar los hallazgos, así como las acciones preventivas y correctivas, derivadas de la medición del cumplimiento y el desempeño y mantener la documentación correspondiente."
+       },
+       {
+        "n": "5",
+        "texto": "El Regulado debe mantener en buen estado, los equipos de seguimiento y medición y calibrarse o verificarse según corresponda."
+       },
+       {
+        "n": "6",
+        "texto": "Contar con personal competente para la calibración y mantenimiento de los equipos empleados en las mediciones."
+       },
+       {
+        "n": "7",
+        "texto": "Elaborar un programa anual de mantenimiento, calibración, certificación y verificación de los equipos críticos y los equipos empleados para la atención a emergencias."
+       }
+      ]
+     },
+     {
+      "apartado": "XV",
+      "titulo": "AUDITORÍAS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe documentar, planificar, establecer, ejecutar y mantener un programa de auditorías internas y externas para el Sistema de Administración."
+       },
+       {
+        "n": "2",
+        "texto": "El Regulado debe mantener en ejecución un programa de auditorías operativas orientado a identificar y corregir actos inseguros y condiciones de riesgo en instalaciones y equipos, dispositivos y sistema de seguridad, así como equipos de respuesta a emergencias y contingencias ambientales."
+       },
+       {
+        "n": "3",
+        "texto": "Emplear una metodología para la realización de auditorías en donde se incluya el método de muestreo que asegure una muestra representativa de los sitios y las actividades críticas a auditar."
+       },
+       {
+        "n": "4",
+        "texto": "Identificar los hallazgos, investigar las causas y establecer y cumplir las acciones correctivas y preventivas. Tratándose de las auditorías externas se deberá observar lo dispuesto en las reglas de carácter general que para tal efecto emita la Agencia."
+       }
+      ]
+     },
+     {
+      "apartado": "XVI",
+      "titulo": "INVESTIGACIÓN DE INCIDENTES Y ACCIDENTES",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe registrar, investigar, analizar, identificar las causas, dar seguimiento hasta el cumplimiento de las recomendaciones y comunicar los incidentes y accidentes que ocurran durante cualquiera de las etapas de su Proyecto, considerando las actividades del propio Regulado, así como la de sus contratistas o subcontratistas."
+       },
+       {
+        "n": "2",
+        "texto": "El Regulado debe asignar personal competente para realizar la investigación de los incidentes y accidentes."
+       },
+       {
+        "n": "3",
+        "texto": "El Regulado debe integrar grupos de investigación de incidentes y accidentes que incluyan al personal relacionado con el evento, así como contratistas, subcontratistas, proveedores y prestadores de servicio cuando sea necesario."
+       },
+       {
+        "n": "4",
+        "texto": "El Regulado debe aplicar metodologías de uso y reconocimiento nacional o internacional para realizar la investigación de incidentes o accidentes, hasta la identificación de las causas que son origen del evento."
+       },
+       {
+        "n": "5",
+        "texto": "El Regulado debe identificar en cada investigación de incidente o accidente que realice, las causas que dieron origen al evento."
+       },
+       {
+        "n": "6",
+        "texto": "El Regulado debe establecer las recomendaciones, acciones correctivas y preventivas derivadas de las investigaciones de los incidentes y accidentes para favorecer que éstos no se repitan."
+       },
+       {
+        "n": "7",
+        "texto": "El Regulado debe cumplir las recomendaciones, acciones correctivas y acciones preventivas que se deriven de la investigación del incidente o accidentes."
+       },
+       {
+        "n": "8",
+        "texto": "El Regulado debe comunicar los resultados de la investigación y del cumplimiento de recomendaciones, acciones correctivas y preventivas, al personal que participa en el Proyecto, incluyendo administradores, ejecutores, contratistas, subcontratistas, proveedores y prestadores de servicios, que por sus actividades pudieran tener relación con el evento."
+       },
+       {
+        "n": "9",
+        "texto": "El Regulado debe comunicar al interior de la organización, contratistas, subcontratistas, proveedores y prestadores de servicio el cumplimiento de la totalidad de acciones y recomendaciones emitidas."
+       },
+       {
+        "n": "10",
+        "texto": "El Regulado debe implementar y ejecutar un mecanismo para favorecer la apertura y cultura de reporte de incidentes y accidentes."
+       },
+       {
+        "n": "11",
+        "texto": "El Regulado debe comunicar a la Agencia, los incidentes y accidentes que se presenten durante la ejecución de su Proyecto. Para el cumplimiento de lo dispuesto en el presente apartado, se deberá observar lo dispuesto en los lineamientos que para tal efecto emita la Agencia."
+       }
+      ]
+     },
+     {
+      "apartado": "XVII",
+      "titulo": "REVISIÓN DE RESULTADOS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe revisar los resultados de la ejecución de su Sistema de Administración, el cumplimiento de sus objetivos y metas, así como tomar las acciones necesarias para mejorar su desempeño de manera continua y permanente; la revisión debe tener una periodicidad definida."
+       }
+      ]
+     },
+     {
+      "apartado": "XVIII",
+      "titulo": "INFORMES DE DESEMPEÑO",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El Regulado debe elaborar y comunicar los resultados de la evaluación del desempeño del Sistema de Administración a todos los niveles pertinentes de la organización."
+       }
+      ]
+     }
+    ],
+    "ref": "Anexo III"
+   },
+   {
+    "fuente": "Anexo IV, apartado B",
+    "apartados": [
+     {
+      "apartado": "I",
+      "titulo": "POLÍTICA",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Documentos que identifiquen a la alta dirección del Regulado, indicando su nivel de autoridad y responsabilidad."
+       },
+       {
+        "n": "2",
+        "texto": "Criterios documentados para la revisión, actualización y autorización de la política."
+       }
+      ]
+     },
+     {
+      "apartado": "II",
+      "titulo": "IDENTIFICACIÓN DE PELIGROS Y ANÁLISIS DE RIESGOS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "El listado de documentos donde se incluyan los mecanismos para la identificación de peligros, evaluación y jerarquización de los riesgos."
+       },
+       {
+        "n": "2",
+        "texto": "El documento que evidencie las competencias técnicas de los integrantes del equipo de trabajo responsable de elaborar los Análisis de Riesgo."
+       },
+       {
+        "n": "3",
+        "texto": "El programa quinquenal para la actualización de la identificación de peligros y análisis de riesgos."
+       },
+       {
+        "n": "4",
+        "texto": "El documento que establezca los mecanismos de difusión y comunicación de los resultados derivados de la identificación de peligros y Análisis de Riesgos al personal propio, al de los contratistas, subcontratistas, a los prestadores de servicio y a los proveedores."
+       }
+      ]
+     },
+     {
+      "apartado": "III",
+      "titulo": "ASPECTOS AMBIENTALES",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Criterios para la actualización periódica de los Aspectos Ambientales."
+       }
+      ]
+     },
+     {
+      "apartado": "IV",
+      "titulo": "REQUISITOS LEGALES",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Mecanismo de evaluación periódica para asegurar el cumplimiento de los requisitos legales y otros requisitos adoptados por el Regulado en materia de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente."
+       },
+       {
+        "n": "2",
+        "texto": "Los criterios para establecer las acciones necesarias en caso de incumplimiento."
+       }
+      ]
+     },
+     {
+      "apartado": "V",
+      "titulo": "METAS, OBJETIVOS E INDICADORES",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Los objetivos, metas e indicadores para la evaluación del desempeño en materia de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente para todas las Etapas de Desarrollo del Proyecto y autorizados por la alta dirección del Regulado;"
+       },
+       {
+        "n": "2",
+        "texto": "Programas de ejecución y cumplimiento de objetivos y metas;"
+       },
+       {
+        "n": "3",
+        "texto": "El plan de atención a las acciones necesarias en caso de incumplimiento de los objetivos y metas."
+       },
+       {
+        "n": "4",
+        "texto": "Los criterios de periodicidad para la actualización de objetivos y metas."
+       }
+      ]
+     },
+     {
+      "apartado": "VI",
+      "titulo": "FUNCIONES, RESPONSABILIDADES, AUTORIDAD Y RENDICIÓN DE CUENTAS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Organigrama del Proyecto, autorizado por la alta dirección, donde se indique la estructura de mando, sus funciones, autoridad, sus responsabilidades, la rendición de cuentas y ámbito de competencia que incluya a los contratistas, subcontratistas, prestadores de servicios y proveedores del Regulado, así como comités en el caso que apliquen."
+       }
+      ]
+     },
+     {
+      "apartado": "VII",
+      "titulo": "COMPETENCIA, CAPACITACIÓN Y ENTRENAMIENTO",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Criterios de competencia identificados para los responsables de las tareas relacionadas con la Seguridad Industrial, Seguridad Operativa y la protección al medio ambiente, incluyendo personal de los contratistas, subcontratistas prestadores de servicios y proveedores del Regulado."
+       },
+       {
+        "n": "2",
+        "texto": "Listado de requisitos de competencia para que el personal sepa identificar actos inseguros, condiciones inseguras y riesgos inminentes, reportarlos y detener los trabajos u operaciones, cuando fuese necesario, incluso incluyendo el de los contratistas, subcontratistas, prestadores de servicios y proveedores del Regulado, cuando la actividad de éstos implique riesgos para la población o las instalaciones o impactos al medio ambiente."
+       }
+      ]
+     },
+     {
+      "apartado": "VIII",
+      "titulo": "COMUNICACIÓN, PARTICIPACIÓN Y CONSULTA",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Mecanismo para comunicar al interior de la organización y a otras partes interesadas, según corresponda; la política de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente, los riesgos y los Aspectos Ambientales significativos relacionados a las actividades del Regulado, los requisitos legales aplicables, los objetivos y metas, los resultados de las auditorías internas y externas, así como el resultado de la revisión al desempeño del Sistema de Administración."
+       },
+       {
+        "n": "2",
+        "texto": "Mecanismo para comunicar y reportar el resultado de la investigación de los accidentes e incidentes, así como la comunicación, atención y reporte de quejas y sugerencias relacionadas a la Seguridad Industrial, Seguridad Operativa y protección al medio ambiente."
+       },
+       {
+        "n": "3",
+        "texto": "Mecanismo para favorecer la apertura y cultura de reporte de incidentes y accidentes."
+       }
+      ]
+     },
+     {
+      "apartado": "IX",
+      "titulo": "CONTROL DE DOCUMENTOS Y REGISTROS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Mecanismo a través del cual el Regulado identifica, accede y controla los documentos y los registros del Sistema de Administración, en su emisión, aprobación, revisión, actualización, distribución y resguardo."
+       }
+      ]
+     },
+     {
+      "apartado": "X",
+      "titulo": "INTEGRIDAD MECÁNICA Y ASEGURAMIENTO DE LA CALIDAD",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Listado de los equipos críticos con base en los criterios de integridad mecánica para definir equipo crítico."
+       },
+       {
+        "n": "2",
+        "texto": "Procedimientos y programas de mantenimiento preventivo, predictivo y correctivo, calibración, certificación, verificación, inspecciones y pruebas de equipos críticos."
+       },
+       {
+        "n": "3",
+        "texto": "El procedimiento de aseguramiento de calidad que incluya la fabricación y adquisición, construcción, recepción, almacenamiento, montaje y rehabilitación de materiales, equipos críticos, refacciones y partes de repuesto de equipos críticos."
+       }
+      ]
+     },
+     {
+      "apartado": "XI",
+      "titulo": "SEGURIDAD DE CONTRATISTAS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Requisitos en materia de Seguridad Industrial, Seguridad Operativa y la protección al medio ambiente a los que deberán sujetarse los contratistas, subcontratistas, prestadores de servicio y proveedores para la realización de actividades con el Regulado, siempre que sus actividades impliquen riesgos para la población o las instalaciones o impactos al medio ambiente."
+       },
+       {
+        "n": "2",
+        "texto": "Documento(s) a utilizar para la planeación y autorización de trabajos con riesgo y que pudieran generar impactos significativos al medio ambiente por parte de contratistas, subcontratistas, proveedores y prestadores de servicio en las áreas de ejecución."
+       },
+       {
+        "n": "3",
+        "texto": "Criterios de Seguridad Operativa, Seguridad Industrial y protección al medio ambiente para la selección de los contratistas, subcontratistas, proveedores y prestadores de servicio del Regulado para ser susceptibles de contratación, siempre que la ejecución de esos acuerdos de voluntad implique riesgos para la población o las instalaciones, o al medio ambiente."
+       },
+       {
+        "n": "4",
+        "texto": "Criterios de evaluación del desempeño en materia de Seguridad Industrial, Seguridad Operativa y protección al medio ambiente para los contratistas, subcontratistas, proveedores y prestadores de servicios del Regulado, con base en un esquema de responsabilidad contractual, siempre que la ejecución de esos acuerdos de voluntad implique riesgos para la población o las instalaciones o al medio ambiente."
+       }
+      ]
+     },
+     {
+      "apartado": "XII",
+      "titulo": "PREPARACIÓN Y RESPUESTA A EMERGENCIAS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Programa anual de simulacros que debe incluir un simulacro del peor escenario en las instalaciones y en las áreas de influencia del Proyecto."
+       },
+       {
+        "n": "2",
+        "texto": "El listado de las situaciones potenciales de emergencia identificadas para todas las instalaciones y sitios donde se desarrollen las actividades del Proyecto."
+       }
+      ]
+     },
+     {
+      "apartado": "XIII",
+      "titulo": "MONITOREO, VERIFICACIÓN Y EVALUACIÓN",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Métodos establecidos para poder monitorear, medir, analizar y evaluar las operaciones y actividades que dan cumplimiento al Sistema de Administración del Regulado. Incluir en estos métodos los relacionados a los métodos adecuados de muestreo."
+       }
+      ]
+     },
+     {
+      "apartado": "XIV",
+      "titulo": "AUDITORÍAS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Programa de auditorías, internas y externas, dirigidas de manera específica, a través de metodologías documentales y de ejecución en campo, al cumplimiento y resultados de los elementos del Sistema de Administración a cargo del Regulado."
+       },
+       {
+        "n": "2",
+        "texto": "Criterios de competencia para la calificación, entrenamiento y selección de auditores internos."
+       }
+      ]
+     },
+     {
+      "apartado": "XV",
+      "titulo": "REVISIÓN DE RESULTADOS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Mecanismo para llevar a cabo la revisión de resultados, asegurándose que abarque todos los elementos del Sistema de Administración: a) Política; b) Los resultados de las auditorías internas y externas; c) Los resultados de las evaluaciones del cumplimiento con los requisitos legales y otros; d) Los resultados de la participación y consulta; e) El estado de la investigación de los accidentes e incidentes; f) El estado de las acciones correctivas y preventivas; g) La necesidad de recursos para la operación del Sistema de Administración; h) Las comunicaciones con las partes interesadas externas, incluyendo quejas y sugerencias; i) El desempeño del Sistema de Administración; j) El grado de cumplimiento de los objetivos, metas e indicadores; k) El seguimiento de las acciones resultantes de las revisiones previas del Sistema de Administración; l) Los cambios en las circunstancias, incluyendo las actualizaciones del marco normativo aplicable, y m) Las recomendaciones para la mejora continua."
+       }
+      ]
+     },
+     {
+      "apartado": "XVI",
+      "titulo": "INFORMES DE DESEMPEÑO",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Criterios con los cuales se va a evaluar el desempeño del Sistema de Administración y su efectividad."
+       }
+      ]
+     }
+    ],
+    "ref": "Anexo IV-B"
+   }
+  ],
+  "comercial": [
+   {
+    "fuente": "Anexo II, columna A (resultados a incluir en el Programa de Implementación)",
+    "apartados": [
+     {
+      "apartado": "II",
+      "titulo": "IDENTIFICACIÓN DE PELIGROS Y ASPECTOS AMBIENTALES, ANÁLISIS DE RIESGO Y EVALUACIÓN DE IMPACTOS AMBIENTALES",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Listado de Peligros y Aspectos Ambientales."
+       },
+       {
+        "n": "2",
+        "texto": "El resultado del Análisis de Riesgo y resultado de la evaluación de Aspectos Ambientales."
+       },
+       {
+        "n": "3",
+        "texto": "El listado de los Riesgos y los Aspectos Ambientales significativos a controlar."
+       }
+      ]
+     },
+     {
+      "apartado": "III",
+      "titulo": "REQUISITOS LEGALES",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Listado de los requisitos legales vigentes y otros requisitos aplicables a los procesos y a las actividades de los Regulados, incluyendo permisos, autorizaciones, licencias y otros trámites."
+       }
+      ]
+     },
+     {
+      "apartado": "IV",
+      "titulo": "OBJETIVOS, METAS E INDICADORES",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Programa de Gestión de Objetivos y Metas del Sistema de Administración, que incluya los indicadores para su cumplimiento."
+       }
+      ]
+     },
+     {
+      "apartado": "V",
+      "titulo": "FUNCIONES, RESPONSABILIDADES Y AUTORIDAD",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Designación documentada del Representante Técnico del Regulado ante la Agencia."
+       }
+      ]
+     },
+     {
+      "apartado": "VI",
+      "titulo": "COMPETENCIA DEL PERSONAL, CAPACITACIÓN Y ENTRENAMIENTO",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Perfiles de puesto."
+       },
+       {
+        "n": "2",
+        "texto": "Programas anuales para el desarrollo de la competencia que incluyan al menos: a. Capacitación inicial para el personal de nuevo ingreso; b. Capacitación para operar o mantener equipos nuevos; c. Capacitación de actualización para el personal al menos cada 3 años de acuerdo a la actualización o cambios en las instrucciones de trabajo, la tecnología, los Procedimientos y la normatividad. El programa de capacitación deberá contemplar a los contratistas, subcontratistas, prestadores de servicios y proveedores."
+       },
+       {
+        "n": "3",
+        "texto": "Registros de competencia (inducción, capacitación, entrenamientos y reentrenamientos), del personal propio, así como el de los contratistas, subcontratistas, prestadores de servicio y proveedores."
+       }
+      ]
+     },
+     {
+      "apartado": "VII",
+      "titulo": "COMUNICACIÓN, PARTICIPACIÓN Y CONSULTA",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Formatos para la distribución y control de las comunicaciones."
+       }
+      ]
+     },
+     {
+      "apartado": "VIII",
+      "titulo": "CONTROL DE DOCUMENTOS Y REGISTROS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Listado de la Información documentada del Sistema de Administración."
+       }
+      ]
+     },
+     {
+      "apartado": "IX",
+      "titulo": "MEJORES PRÁCTICAS Y ESTÁNDARES",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Listado de la normatividad, códigos, estándares o prácticas de ingeniería que se utilizarán y aplicarán en las Etapas de Desarrollo, así como en la inspección de las instalaciones, equipos y procesos propios del Proyecto."
+       }
+      ]
+     },
+     {
+      "apartado": "X",
+      "titulo": "CONTROL DE ACTIVIDADES Y PROCESOS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "La descripción de todos los criterios y controles de operación para aplicar en las diferentes Etapas de Desarrollo del Proyecto, atendiendo al menos, lo siguiente:"
+       },
+       {
+        "n": "1.1",
+        "texto": "Actividades de la etapa de preparación y construcción, considerando, entre otras, las siguientes: a. Trabajo de excavación, terracerías, montaje, colados, trabajos en altura, en espacios confinados, trabajos de soldadura y eléctricos; b. Uso de maquinaria, equipo, manejo de combustibles y sustancias químicas, y c. Protección de flora y fauna, protección del suelo y cuerpos de agua, descarga de agua residual, emisión de ruido, emisión de gases a la atmósfera y manejo de residuos."
+       },
+       {
+        "n": "1.2",
+        "texto": "Actividades de la etapa de operación y mantenimiento considerando, entre otras, las siguientes: a. Pruebas y puesta en marcha de instalaciones y equipos; b. Uso de maquinaria, equipo, manejo de combustibles y sustancias químicas; c. Protección de suelo y cuerpos de agua, descarga de agua residual, emisión de ruido, emisión de gases a la atmósfera y manejo de residuos; d. Expendio al público de Gas Natural, Distribución y Expendio al público de Gas Licuado de Petróleo y de Petrolíferos; e. Acceso y circulación de auto-tanques y vehículos de reparto; f. Manejo de recipientes transportables (cilindros) de Gas L.P; g. Administración de cambios de tecnología; y h. Administración de cambios de personal."
+       },
+       {
+        "n": "1.3",
+        "texto": "Actividades de la etapa de desmantelamiento y abandono considerando, entre otras, las siguientes: a. Uso de maquinaria, equipo, manejo de combustibles y sustancias químicas; b. Protección de suelo y cuerpos de agua, descarga de agua residual, emisión de ruido, emisión de gases a la atmósfera y manejo de residuos; c. Desmantelamiento de recipientes sujetos a presión, tanques de almacenamiento, tuberías y accesorios. d. Restauración de áreas contaminadas y manejo de pasivos ambientales, en su caso."
+       }
+      ]
+     },
+     {
+      "apartado": "XI",
+      "titulo": "INTEGRIDAD MECÁNICA Y ASEGURAMIENTO DE LA CALIDAD",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Programas de mantenimiento predictivo, preventivo, calibración, certificación, verificación, inspecciones y pruebas de equipos críticos."
+       }
+      ]
+     },
+     {
+      "apartado": "XII",
+      "titulo": "SEGURIDAD DE CONTRATISTAS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Carta Responsiva firmada por el Representante Legal del Regulado, en donde este asume la responsabilidad por la administración del riesgo y de los impactos al ambiente que se deriven de las actividades de contratistas, prestadores de servicio y proveedores."
+       },
+       {
+        "n": "2",
+        "texto": "Los requisitos en materia de Seguridad Industrial, Seguridad Operativa y de Protección al Medio Ambiente a los que deben sujetarse los contratistas, subcontratistas, prestadores de servicio y proveedores."
+       }
+      ]
+     },
+     {
+      "apartado": "XIII",
+      "titulo": "PREPARACIÓN Y RESPUESTA A EMERGENCIAS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Listado de situaciones potenciales de emergencia identificadas por el Regulado para todas las instalaciones y sitios donde se desarrollen las actividades de Distribución y Expendio al Público."
+       },
+       {
+        "n": "2",
+        "texto": "Planes de atención y respuesta a emergencias y programa de simulacros."
+       }
+      ]
+     },
+     {
+      "apartado": "XIV",
+      "titulo": "MONITOREO, VERIFICACIÓN Y EVALUACIÓN",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Programa de monitoreo y medición de parámetros de desempeño."
+       },
+       {
+        "n": "2",
+        "texto": "Resultados de calibración y mantenimiento de equipos empleados en monitoreo del Sistema de Administración."
+       }
+      ]
+     },
+     {
+      "apartado": "XV",
+      "titulo": "AUDITORÍAS",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Programa de Auditorías, internas y externas, del Sistema de Administración a aplicar en el año en curso."
+       },
+       {
+        "n": "2",
+        "texto": "Criterios de competencia para la calificación, entrenamiento y selección de auditores internos."
+       }
+      ]
+     },
+     {
+      "apartado": "XVI",
+      "titulo": "INVESTIGACIÓN DE INCIDENTES Y ACCIDENTES",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Metodología utilizada para la investigación y análisis de Incidentes y Accidentes que considere lo establecido en las Disposiciones Administrativas de carácter general emitidas por la Agencia."
+       }
+      ]
+     },
+     {
+      "apartado": "XVIII",
+      "titulo": "INFORMES DE DESEMPEÑO",
+      "actividades": [
+       {
+        "n": "1",
+        "texto": "Indicadores de evaluación del desempeño del Sistema de Administración."
+       }
+      ]
+     }
+    ],
+    "ref": "Anexo II col. A"
+   }
+  ]
+ }
+}

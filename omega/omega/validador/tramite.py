@@ -95,6 +95,7 @@ class Tramite(B):
     formato: str | None = None             # p. ej. FF-ASEA-061
     aviso_pozo: bool = False
     numero_autorizacion_arsh_aviso: str | None = None
+    dictamen_tercero: str | None = None    # archivo o referencia del dictamen del Tercero autorizado (SASISOPA)
     # soporte
     pago: Pago = Field(default_factory=Pago)
     firmas: dict[str, Firma] = Field(default_factory=dict)

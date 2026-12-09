@@ -6,7 +6,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-from .base import Contexto, Resultado, Severidad as S, falla, pasa, regla, bloqueada
+from .base import Contexto, Resultado, Severidad as S, falla, no_aplica, pasa, regla, bloqueada
 from .documentos import es_destinado
 
 ARSH = {"ARSH", "ERA"}
@@ -191,3 +191,59 @@ def b08(ctx: Contexto) -> Resultado:
     claves = {c.text for t in d.tables if t.rows[0].cells[0].text == "Clave del escenario" for f in t.rows[1:] for c in f.cells[:1]}
     faltan = sorted(ids - claves)
     return falla(f"{ruta.name}: escenarios del ERA que el PPA no referencia: {', '.join(faltan)}") if faltan else pasa(f"{len(ids)} escenario(s) referenciados")
+
+
+# ------------------------------------------------------------------ SASISOPA
+def _regimen(ctx: Contexto) -> str | None:
+    from .calendario import regimen_de
+    from .catalogo import normalizar_homoclave
+    t = ctx.tramite
+    return regimen_de("SASISOPA", normalizar_homoclave(t.homoclave), t.regimen_sasisopa)
+
+
+@regla("S01", "SASISOPA: documento puente por numeral con Tomo/Sección/Página", {"SASISOPA"}, S.P1,
+       "DACG ind. art. 8 fr. III y Anexo II; DACG com. Anexo II col. B (Documento Puente)")
+def s01(ctx: Contexto) -> Resultado:
+    import openpyxl
+    from omega.sasisopa.generador import cargar_anexos
+    reg = _regimen(ctx)
+    if reg == "industrial_autorizacion":
+        return no_aplica("el documento puente va con el Registro (art. 8 fr. III), no con la Autorización")
+    rutas = _archivos(ctx, "Matriz_cumplimiento_SASISOPA.xlsx")
+    if not rutas:
+        return falla("no hay Matriz_cumplimiento_SASISOPA.xlsx con la hoja 'Documento puente'")
+    wb = openpyxl.load_workbook(rutas[0], read_only=True)
+    if "Documento puente" not in wb.sheetnames:
+        return falla(f"{rutas[0].name}: falta la hoja 'Documento puente'")
+    filas = list(wb["Documento puente"].iter_rows(min_row=2, values_only=True))
+    vacias = [f"{f[2]}" for f in filas if not (f[4] and f[-1])]
+    if vacias or not filas:
+        return falla(f"documento puente sin documento o sin Tomo/Sección/Página en numerales: {', '.join(vacias[:8]) or 'todos'}")
+    if reg:
+        clave = "comercial" if reg == "comercial" else "industrial"
+        esperadas = sum(len(a["numerales"]) for a in cargar_anexos()["anexo_ii"][clave])
+        if len(filas) != esperadas:
+            return falla(f"documento puente con {len(filas)} fila(s); el Anexo II {clave} tiene {esperadas} numerales")
+    return pasa(f"{len(filas)} numeral(es) con documento y ubicación")
+
+
+@regla("S02", "SASISOPA: Programa de Implementación presente", {"SASISOPA"}, S.P1,
+       "DACG ind. art. 17 fr. II (firmado, máx. 2 años); DACG com. art. 8 fr. III y art. 27")
+def s02(ctx: Contexto) -> Resultado:
+    if _regimen(ctx) == "industrial_registro":
+        return no_aplica("el Programa de Implementación va con la Autorización (art. 17 fr. II)")
+    r = _archivos(ctx, "PI-00_*.docx")
+    return pasa(r[0].name) if r else falla("no hay PI-00_*.docx (Programa de Implementación) en la carpeta")
+
+
+@regla("S03", "SASISOPA: dictamen del Tercero autorizado presente", {"SASISOPA"}, S.P1,
+       "DACG ind. art. 8 fr. IV (Dictamen de Conformación); DACG com. art. 8 fr. III y art. 28 fr. II")
+def s03(ctx: Contexto) -> Resultado:
+    if _regimen(ctx) == "industrial_autorizacion":
+        return no_aplica("el art. 17 industrial no lista dictamen del Tercero; sí el art. 8 fr. IV (Registro)")
+    d = ctx.tramite.dictamen_tercero
+    if not d:
+        return falla("falta tramite.dictamen_tercero (dictamen del Tercero autorizado por la Agencia)")
+    if re.search(r"\.\w{2,4}$", d) and not (ctx.carpeta / d).exists():
+        return falla(f"dictamen {d!r} no está en la carpeta")
+    return pasa(f"dictamen {d}")

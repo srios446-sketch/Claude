@@ -6,6 +6,7 @@ from io import BytesIO
 from docx import Document
 from docx.shared import Pt
 
+PENDIENTE = "Pendiente HITL 4"
 REVISION = ("Sección a revisar por el responsable (HITL 4): el contenido técnico de este elemento "
             "no está desarrollado en la base normativa de O.M.E.G.A.; no se inventan requisitos.")
 
@@ -114,6 +115,15 @@ def construir_plantilla(el: dict, d: dict) -> BytesIO:
             _bloque(doc, b)
         doc.add_heading("3. Contenido del manual", 2)
         doc.add_paragraph(REVISION)
+    elif d["tipo"] == "programa":
+        doc.add_paragraph("Programa de Implementación del Sistema de Administración de {{ reg.promovente }} para la "
+                          "instalación «{{ reg.instalacion }}», conforme a {{ reg.regimen_texto }}. "
+                          "Fecha de elaboración: {{ reg.fecha }}. {{ pi_plazo }}")
+        doc.add_heading("Actividades, responsables y tiempos", 2)
+        t = _tabla_filas(doc, ["Referencia DACG", "Actividad o resultado", "Responsable", "Fecha de inicio",
+                               "Fecha de término", "Evidencia documental"], None)
+        _filas_for(t, "pi", "p", ["ref", "actividad", "responsable", "inicio", "termino", "evidencia"])
+        doc.add_paragraph("Firma del representante legal: {{ reg.representante_legal }}, {{ reg.cargo_rep }}.")
     else:
         doc.add_heading("Elemento {{ el.numero }} ({{ el.fraccion }}): {{ el.nombre }}", 2)
         doc.add_heading("1. Fundamento", 2)

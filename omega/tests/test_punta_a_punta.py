@@ -89,7 +89,7 @@ def test_punta_a_punta(carpeta_proyecto, tmp_path, capsys):
     assert cli("mia", "generar", "--salida", t / "mia") == 0
     assert cli("arsh", "generar", "--salida", t / "arsh", "--escalas", copia) == 0
     assert cli("ppa", "generar", "--salida", t / "ppa", "--escalas", copia) == 0
-    assert cli("sasisopa", "generar", "--regimen", "industrial", "--salida", t / "sasisopa") == 0
+    assert cli("sasisopa", "generar", "--regimen", "comercial", "--salida", t / "sasisopa") == 0
     assert real.read_bytes() == antes
     for ruta in ("mia/Reporte_HITL.md", "arsh/Reporte_HITL_ARSH.md", "ppa/Reporte_HITL_PPA.md"):
         assert (t / ruta).exists(), ruta

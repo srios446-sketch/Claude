@@ -244,7 +244,7 @@ def test_t09_t10_t11_expediente(tmp_path):
 def test_bloqueadas_son_advertencia_nunca_pasa(tmp_path):
     (tmp_path / "m.md").write_text(DOC, encoding="utf-8")
     bloq = [r for r in REGISTRO if r.bloqueada]
-    assert len(bloq) == 7 and len(REGISTRO) - len(bloq) == 42
+    assert len(bloq) == 7 and len(REGISTRO) - len(bloq) == 45
     for inst in ("MIA", "ARSH", "SASISOPA"):
         rep = compuerta(hacer_exp(), tmp_path, inst, hacer_tr())
         for r in rep.resultados:
