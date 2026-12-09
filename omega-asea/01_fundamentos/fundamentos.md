@@ -1,366 +1,373 @@
 # O.M.E.G.A. · 01 Fundamentos: MIA, ARSH/ERA y SASISOPA (ASEA)
 
 > Corte: **9 de diciembre de 2026** · Subagente A · Fundamentos
-> **Aviso de método (importante):** en esta sesión **no se pudo abrir el texto completo de ninguna fuente**. Los sitios dof.gob.mx, gob.mx, diputados.gob.mx, catalogonacional.gob.mx y biblioteca.semarnat.gob.mx no se pueden alcanzar desde esta red. Todo lo de abajo se verificó con **buscador web**: URL y fragmentos indexados de fuentes primarias. Cada cita [F#] apunta a la URL primaria. Lo que solo aparece en fuentes secundarias, o que viene de conocimiento previo sin fragmento que lo respalde, está marcado **POR CONFIRMAR**. Antes de usar cualquier dato en un expediente real, abrir la liga y cotejar el texto.
+> **Método:** se descargó el texto de fuentes primarias (dof.gob.mx, gob.mx/asea, diputados.gob.mx). Se guardaron como datos en `/tmp/claude-0/s/521579700712/scratchpad/descargas/oficiales/`.
+> - **[V]** = verificado leyendo el texto primario.
+> - **[B]** = solo verificado por buscador o fuente secundaria.
+> - **POR CONFIRMAR** = sin fuente suficiente.
+> - catalogonacional.gob.mx respondió "Access Denied" (Akamai): las fichas de CONAMER **no se pudieron leer**.
 
 ---
 
 ## TL;DR
 
-- → **Nombre legal correcto:** ASEA = **Agencia Nacional de Seguridad Industrial y de Protección al Medio Ambiente del Sector Hidrocarburos**. Es un órgano desconcentrado de SEMARNAT [F3]. "Agencia de Seguridad, Energía y Ambiente" es solo la etiqueta que usa gob.mx [F31]. **En documentos oficiales va el nombre legal.**
-- → **MIA:** la ASEA (no la DGIRA de SEMARNAT) evalúa y resuelve el impacto y el riesgo ambiental de las obras y actividades del sector hidrocarburos (Ley ASEA art. 7 fr. I) [F3]. Hay modalidad **particular** y **regional**, cada una **con o sin actividad altamente riesgosa (AAR)**. Los trámites son **ASEA-00-015-A/B/C** [F9][F10]. El **Informe Preventivo** es el **ASEA-00-041** y se resuelve en **20 días hábiles** [F11][F12]. La MIA se resuelve en **60 días hábiles** [F9].
-- → **ERA vs ARSH:** el **ERA** nace de la **LGEEPA** (arts. 30 y 147): va dentro de la MIA cuando hay AAR [F26]. El **ARSH** nace de la regulación **ASEA**: es la base del SASISOPA y se actualiza cada 5 años [F16][F27]. **Una instalación en operación suele necesitar ambos.**
-- → **SASISOPA:** se rige por dos juegos de DACG. Las **"industriales"** (DOF **13-05-2016**, última modificación DOF 04-05-2020) [F18] y las de **expendio/distribución** (DOF **16-06-2017**) para gasolineras, gas LP y gas natural [F19]. Son dos actos: **registro de la conformación** (por razón social y actividad) y **autorización de implementación** (por instalación) [F19][F20].
-- → **Guías vigentes localizadas:** Guía MIA-SH Particular y Regional (re-publicadas en gob.mx/asea, archivo "014_…") [F6][F7]; **Guía ARSH de agosto de 2020** [F16]; Guía de conformación del SASISOPA para expendio (archivo "003_…") [F19]. **No se encontró ninguna guía de 2025–2026 que las sustituya.** Fecha exacta de las re-publicaciones: POR CONFIRMAR.
-- → **Cambios 2024–2026 que importan:**
-  - **Ley del Sector Hidrocarburos** (DOF 18-03-2025) y su **Reglamento** (DOF 03-10-2025). Nacen la **CNE** y la SENER [F1][F2][F32]. La ASEA **conserva** su competencia en seguridad industrial y ambiental [F32].
-  - **Acuerdos de simplificación** de la ASEA: DOF 27-05-2025 y 05-11-2025 [F14][F15].
-  - **Acuerdo del 02-11-2026** que **elimina tres trámites de informes del SASISOPA** (ASEA-00-026, -028 y -029) [F21, POR CONFIRMAR].
-  - **NOM-023-ASEA-2026** (DOF 25-11-2026). **Cancela la NOM-005-ASEA-2016** de gasolineras tras un periodo de transición [F22].
-  - **Iniciativa de nueva LGEEPA** (26-08-2026). Elimina la afirmativa ficta. **No es ley vigente** al corte [F23].
+- → **Nombre legal:** la ASEA es la **Agencia Nacional de Seguridad Industrial y de Protección al Medio Ambiente del Sector Hidrocarburos**.
+  - Es un **órgano desconcentrado de SEMARNAT**, con autonomía técnica y de gestión. Nació del **transitorio 19 de la reforma constitucional energética** (DOF 20-12-2013) [F2][V].
+  - "Agencia de Seguridad, Energía y Ambiente" es solo la etiqueta del portal gob.mx [F8][V]. **En documentos oficiales va el nombre legal.**
+- → **MIA:** la ASEA, no SEMARNAT, evalúa el impacto y el riesgo ambiental del sector hidrocarburos [F3][F1].
+  - Hay **4 homoclaves**: **ASEA-00-015-A** (particular, sin riesgo), **015-C** (particular, con riesgo), **015-B** (regional, con riesgo) y **ASEA-00-024** (regional, sin riesgo).
+  - **Plazo:** **82 días naturales** (antes 60 días hábiles), por el Acuerdo DOF 26-11-2020 [F9][V].
+  - El **Informe Preventivo** es el **ASEA-00-041**; la autoridad responde en **20 días** (LGEEPA art. 31; REIA art. 33) [F5][F6][V].
+- → **ERA vs ARSH:**
+  - El **ERA** sale de la **LGEEPA** (arts. 30 y 147). Va dentro de la MIA cuando hay actividad altamente riesgosa (AAR) y se acompaña de un Programa para la Prevención de Accidentes (PPA) [F5][V].
+  - El **ARSH** sale de la regulación **ASEA**. Su guía vigente es de **julio de 2020** y fija umbrales oficiales: **IDLH / TLV**, **5 / 1.4 kW/m²** y **1.0 / 0.5 psi** [F12][V].
+- → **SASISOPA:** son **18 elementos** [F17][V] y dos regímenes [F16][V]:
+  - **"Industrial"** (DACG DOF 13-05-2016): ASEA-00-021 (registro) y 00-022 (autorización) [F18][V].
+  - **"Comercial"** (DACG DOF 16-06-2017; gasolineras, gas LP y gas natural de expendio): ASEA-01-005 (expendio), 01-006 y 01-007 (distribución) [F19][V].
+- → **Guías vigentes** (página "Guías" de la ASEA, actualizada el **24-02-2026**): fueron **re-publicadas el 18-11-2025** con numeración nueva [F11][V]:
+  - **014** MIA Particular;
+  - **015** MIA Regional;
+  - **002** ARSH (contenido de julio de 2020);
+  - **003** SASISOPA Expendio;
+  - **011** PPA (contenido actualizado: ya cita la LSH 2025).
+- → **Cambios 2024–2026 confirmados en el DOF:**
+  - **Ley del Sector Hidrocarburos** (DOF 18-03-2025, sin reformas). Su art. 164 ratifica a la ASEA [F1][V]. Reglamento de la LSH: DOF 03-10-2025 [F1b][V].
+  - **Acuerdo DOF 02-11-2026**: elimina los trámites del SASISOPA **ASEA-00-026, -028 y -029** [F10][V].
+  - **NOM-023-ASEA-2026** (DOF 25-11-2026): **entra en vigor el 24-05-2027**, cancela la NOM-005-ASEA-2016 y exige **ARSH cada 5 años** [F14][V].
+  - **Delegación de firma** a las Direcciones de Área de la UGI (DOF 27-10-2026) [F15][V].
+  - Sin cambios: **Ley ASEA** (última reforma DOF 11-05-2022) [F3][V] y **REIA** (última reforma DOF 31-10-2014) [F6][V].
+  - La **nueva LGEEPA** sigue siendo **iniciativa** [F22][B].
 
 ---
 
-## 0. Marco de origen (común a los tres instrumentos)
+## 0. Marco de origen (común a los tres)
 
-- → **Reforma energética constitucional:** DOF 20-12-2013. Su transitorio 19 ordena crear una agencia de seguridad industrial y ambiental del sector hidrocarburos. **POR CONFIRMAR** (texto del transitorio no leído).
-- → **Ley de la ASEA:** DOF **11-08-2014**. **Última reforma localizada: DOF 20-05-2021** [F3]. No se encontró ninguna reforma de 2024–2026 a esta ley.
-  - Art. 5 fr. XVIII: la ASEA expide, suspende, revoca o niega licencias, autorizaciones, permisos y registros [F3].
-  - Art. 7 fr. I: autorizaciones en materia de **impacto y riesgo ambiental** del sector hidrocarburos [F3].
-  - Arts. 12–21: **Sistemas de Administración (SASISOPA)**. El sistema debe cubrir todo el ciclo de vida de la instalación, hasta el abandono [F3] (análisis secundario).
-- → **Reglamento Interior de la ASEA:** DOF 31-10-2014 [F4]. **Sigue citándose como fundamento en el DOF de noviembre de 2026** [F33]. **No se encontró un Reglamento Interior nuevo de 2025–2026.**
-  - Ojo con los acuerdos de **delegación de facultades**: hay uno del DOF 24-12-2025, abrogado por otro del 20-10-2026 [F33, POR CONFIRMAR]. **Esto afecta qué Dirección General firma la resolución.**
-- → **LGEEPA:** arts. 28–35 bis (evaluación de impacto ambiental), 30 (estudio de riesgo en AAR) y 145–147 (actividades altamente riesgosas). **Última reforma localizada: DOF 19-01-2026** [F5].
-- → **Reglamento de la LGEEPA en materia de EIA (REIA):** DOF 30-05-2000. Las reformas posteriores están **POR CONFIRMAR** en detalle. **Sigue siendo el reglamento aplicable a la ASEA.** El acuerdo de SEMARNAT del 01-04-2026 aplica a trámites de **SEMARNAT**, no de la ASEA [F24].
-- → **Ley del Sector Hidrocarburos (LSH):**
-  - DOF **18-03-2025**. Abroga la Ley de Hidrocarburos de 2014 [F1][F32].
-  - Su **Reglamento** (DOF **03-10-2025**) sustituye a los reglamentos de 2014 [F2].
-  - En el mismo paquete se expidió la **Ley de la Comisión Nacional de Energía** (la CNE otorga los permisos que antes daban la CRE y la CNH) [F32][F30].
-  - Transitorio Noveno: las solicitudes presentadas antes de la LSH se tramitan con las normas vigentes a su presentación [F32] (análisis secundario de Cuatrecasas).
-- → **DACG de la ASEA:** son disposiciones administrativas de carácter general que publica la ASEA en el DOF. Las del SASISOPA son las de 2016 y 2017 [F18][F19].
+- → **Reforma constitucional energética** (DOF 20-12-2013), **transitorio 19**: manda crear la ASEA como desconcentrado de SEMARNAT, con autonomía técnica y de gestión. Así lo transcriben los considerandos de los acuerdos de la ASEA en el DOF de 2026 [F15][V].
+- → **Ley de la ASEA** (DOF **11-08-2014**). Reformas: DOF 20-05-2021 y **11-05-2022**. **Ninguna en 2024–2026** [F3][V].
+  - Art. 5: fr. VII (lineamientos del Sistema de Administración), fr. XVII (autorizar los SASISOPA), fr. XVIII (licencias y autorizaciones).
+  - Art. 7 fr. I: autorizaciones en materia de impacto y riesgo ambiental [F3][B].
+  - Arts. 12 y 13: los Sistemas de Administración deben cubrir todo el ciclo de vida, incluido el abandono [F17][V].
+- → **Reglamento Interior de la ASEA:** DOF 31-10-2014, **sigue vigente**.
+  - Su art. 18 da a la UGI las facultades de gestión, ahora delegables a las Direcciones de Área (Acuerdo DOF 27-10-2026) [F15][V].
+  - La delegación a la DG de Gestión de Operación Integral **fue abrogada** (DOF 20-10-2026) [F15b][V].
+- → **LGEEPA:** última reforma DOF **19-01-2026**, que expide la Ley General de Economía Circular; **no toca la EIA** [F5][V].
+  - Art. 28: obras que requieren evaluación de impacto ambiental.
+  - Art. 30: con AAR, la MIA "deberá incluir el estudio de riesgo correspondiente".
+  - Art. 31: supuestos del Informe Preventivo.
+  - Art. 35: causales de negativa.
+  - Art. 35 bis: plazos.
+  - Art. 35 bis 1: responsabilidad de quien elabora los estudios.
+  - Art. 147: ERA y PPA.
+- → **REIA** (Reglamento de la LGEEPA en materia de Evaluación del Impacto Ambiental): DOF 30-05-2000; reformas 26-04-2012 y **31-10-2014** (última) [F6][V].
+- → **Ley del Sector Hidrocarburos (LSH):** DOF **18-03-2025**, "Sin reforma" al corte [F1][V].
+  - Abroga la Ley de Hidrocarburos de 2014.
+  - **Art. 164:** "Corresponde a la Agencia emitir la regulación y la normatividad aplicable en materia de seguridad industrial y operativa, así como de protección al medio ambiente… La Agencia se rige por lo dispuesto en su propia ley".
+  - **Art. 166:** reparte la interpretación entre SENER, SHCP, SE, la **Comisión Nacional de Energía** y la ASEA.
+  - Crea la **Manifestación de Impacto Social del Sector Energético**, que se presenta a **SENER** y **no es trámite de la ASEA** (art. 3 fr. XXIX).
+  - **Reglamento de la LSH:** DOF 03-10-2025 [F1b][V].
+- → **Ley Nacional para Eliminar Trámites Burocráticos** (DOF 16-07-2025): es el fundamento de las eliminaciones de trámites de 2026 [F10][V].
 
 ---
 
-## 1. MIA · Manifestación de Impacto Ambiental (y el Informe Preventivo)
+## 1. MIA · Manifestación de Impacto Ambiental (e Informe Preventivo)
 
 ### Qué es
-- → Es el **documento con el que el promovente da a conocer**, con base en estudios, el **impacto ambiental significativo y potencial** de una obra o actividad, y la forma de evitarlo o atenuarlo (LGEEPA art. 3). Texto literal: **POR CONFIRMAR** [F5].
-- → **Modalidades:** se presenta en dos modalidades (REIA arts. 10–14).
-  - **Particular (MIA-P):** caso general. Contenido conforme al **art. 12 REIA**: descripción del proyecto, vinculación con instrumentos de planeación, sistema ambiental, identificación de impactos, medidas preventivas y de mitigación, pronósticos [F6].
-  - **Regional (MIA-R):** para parques, conjuntos de proyectos, planes o programas en una región, proyectos de impacto acumulativo o sinérgico, o actividades que alteren ecosistemas (REIA art. 11; **POR CONFIRMAR** el texto literal). Contenido según el art. 13 REIA [F7].
-  - **Con o sin riesgo:** si la obra implica una **actividad altamente riesgosa** (por cantidades de reporte de los **Listados de AAR de 1990 y 1992**), la MIA **debe incluir un Estudio de Riesgo** (LGEEPA art. 30) [F26].
-- → **Informe Preventivo (IP):** es un documento más ligero que sustituye a la MIA en los supuestos del **art. 31 LGEEPA**:
-  - I. Existen NOM u otras disposiciones que regulan las emisiones, descargas, aprovechamiento de recursos y demás impactos relevantes.
-  - II. Las obras están previstas en un plan parcial de desarrollo urbano o de ordenamiento ecológico evaluado previamente.
-  - III. Se trata de parques industriales autorizados.
-  - Fuente: [F12].
-  - **Caso típico en hidrocarburos:** **estaciones de servicio** de gasolina y diésel en zonas urbanas, suburbanas e industriales, autopistas y carreteras. Lo establece el **Acuerdo DOF 17-10-2017**, que se apoya en la **NOM-005-ASEA-2016** [F13].
-  - También aplica a **estaciones de gas LP para carburación** (comunicado ASEA: costo de alrededor de $11,000 y respuesta de hasta 20 días hábiles) [F28b].
+- → Es el documento con el que se obtiene la autorización del art. 28 LGEEPA. Debe describir los posibles efectos en los ecosistemas y las **medidas preventivas y de mitigación**. Las modalidades y contenidos los fija el REIA (LGEEPA art. 30) [F5][V].
+- → **Modalidad regional** (REIA art. 11) [F6][V]:
+  - I. parques industriales, carreteras, presas y proyectos que alteren cuencas hidrológicas;
+  - II. un conjunto de obras incluidas en un plan o programa parcial de desarrollo urbano o de ordenamiento ecológico;
+  - III. un conjunto de proyectos en una región ecológica determinada;
+  - IV. impactos acumulativos, sinérgicos o residuales que puedan destruir o aislar ecosistemas.
+  - **Particular:** todos los demás casos.
+- → **Con o sin riesgo:** si la actividad es **altamente riesgosa** (Primer y Segundo Listados de AAR, DOF 1990 y 1992), "la manifestación deberá incluir el estudio de riesgo correspondiente" (LGEEPA art. 30) [F5][V].
+  - En la terminología ASEA, este documento es el **ER**: "Se incorpora a la Manifestación de Impacto Ambiental" [F12][V].
+- → **Informe Preventivo (IP)** (LGEEPA art. 31) [F5][V]. Sustituye a la MIA cuando:
+  - I. hay NOM u otras disposiciones que regulan todos los impactos relevantes;
+  - II. la obra está prevista en un plan parcial o de ordenamiento ecológico ya evaluado;
+  - III. se ubica en un parque industrial autorizado.
+  - **Acuerdos de la ASEA que aplican la fr. I** [F13][V]:
+    - **estaciones de servicio** de gasolina y diésel (Acuerdo DOF **17-10-2017**);
+    - **estaciones de gas LP para carburación** (Acuerdo DOF **24-01-2017**).
+- → **Exención de MIA:** ASEA-00-038. **Aviso de no requerimiento:** FF-SEMARNAT-085 [F7][V].
 
-### Cuándo aplica en el sector hidrocarburos
-- → Aplica a **cualquier obra o actividad del sector hidrocarburos** de la Ley ASEA [F3][F10]:
-  - reconocimiento y exploración superficial; exploración y extracción;
-  - tratamiento y refinación; procesamiento de gas;
-  - transporte y almacenamiento (incluidos ductos); distribución y expendio;
-  - descompresión, licuefacción y regasificación.
-- → El **ciclo de vida** completo (preparación del sitio, construcción, operación, abandono) se evalúa en la misma MIA [F6].
+### Cuándo aplica en hidrocarburos
+- → Aplica a toda obra o actividad del sector hidrocarburos de competencia de la ASEA: exploración y extracción, tratamiento y refinación, procesamiento, transporte, almacenamiento, distribución, expendio, licuefacción, regasificación, etc. [F7][V].
+- → **Línea de corte:** si la obra es del sector hidrocarburos → ASEA. Si es otra obra del art. 28 LGEEPA → **SEMARNAT (DGIRA)**. Si no está en el art. 28 → **estados y municipios** (LGEEPA art. 35 bis 2) [F5][V].
+- → Los acuerdos de SEMARNAT de 2026 (simplificación DOF 01-04-2026; Ventanilla Electrónica Ambiental del 11-09-2026) **solo aplican a trámites de SEMARNAT** [F21][B].
 
-### ASEA vs SEMARNAT (quién resuelve)
-- → **ASEA:** obras y actividades **del sector hidrocarburos**, incluido su componente forestal, de humedales o costero asociado. El art. 7 fr. I de la Ley ASEA le da también **carboductos**, residuos del sector y aprovechamientos forestales o en humedales vinculados [F3].
-- → **SEMARNAT (DGIRA):** todo lo demás de competencia federal del art. 28 LGEEPA (minería, electricidad, vías generales, etc.) [F5]. Sus trámites se rigen por **sus propios** acuerdos:
-  - simplificación DOF 01-04-2026;
-  - **Ventanilla Electrónica Ambiental** (acuerdo 11-09-2026, en vigor 120 días naturales después).
-  - **Estos acuerdos no son de la ASEA** [F24].
-- → **Estados/municipios:** obras de competencia local. La competencia sobre gasolineras ha sido materia de controversia entre la ASEA y los estados. **POR CONFIRMAR** la postura vigente y la jurisprudencia.
+### Homoclaves y plazos [V]
+Fuente: listado oficial de trámites de la ASEA [F7] y Acuerdo DOF 26-11-2020 [F9].
 
-### Autoridad, trámites y plazos
-| Homoclave | Trámite | Plazo | Fuente |
-|---|---|---|---|
-| **ASEA-00-015-A** | MIA **Particular**, **sin** AAR | 60 días hábiles (82 naturales) | [F9] |
-| **ASEA-00-015-C** | MIA **Particular**, **con** AAR | 60 días hábiles (82 naturales) | [F9][F10] |
-| **ASEA-00-015-B** | MIA **Regional** (la ficha de CONAMER dice "incluye AAR") | 60 días hábiles (82 naturales) | [F9][F10] |
-| ASEA-00-024 | MIA Regional (aparece en el Manual de Procedimientos de 2020) | — | [F9b] **POR CONFIRMAR** (posible homoclave histórica o sin AAR) |
-| **ASEA-00-041** | Informe Preventivo del sector hidrocarburos | **20 días hábiles** (REIA art. 33) | [F11][F12] |
+| Homoclave | Trámite | Plazo vigente (Acuerdo 2020) |
+|---|---|---|
+| **ASEA-00-015-A** | MIA **Particular**, **no incluye** AAR | **82 días naturales** (antes 60 hábiles) |
+| **ASEA-00-015-C** | MIA **Particular**, **incluye** AAR | **82 días naturales** |
+| **ASEA-00-015-B** | MIA **Regional**, **incluye** AAR | **82 días naturales** |
+| **ASEA-00-024** | MIA **Regional**, **no incluye** AAR | **82 días naturales** |
+| **ASEA-00-041** | Informe Preventivo | **20 días** (LGEEPA art. 31; REIA art. 33) [F5][F6] |
+| ASEA-00-017 | Aviso de cambio de titularidad de la autorización | — |
+| ASEA-00-038 | Exención de presentar MIA | — |
 
-- → **Ampliación:** por la complejidad del proyecto, el plazo de la MIA puede ampliarse **hasta 60 días hábiles más** (LGEEPA art. 35 bis). **POR CONFIRMAR** el texto literal [F5].
-- → **Información adicional:** la autoridad puede pedirla una sola vez y **suspende el plazo** (REIA art. 22) [F27, secundaria].
-- → **Afirmativa ficta en el IP:**
-  - Un despacho reporta criterio del **TFJA (oct-2026)**: si la ASEA no resuelve el IP en 20 días hábiles, la obra **se tiene por procedente** [F25, secundaria].
-  - **La propia ASEA advierte** que en el IP presentado por las fracciones **II o III** del art. 31 el silencio **no** equivale a resolución favorable. Para la fracción I sugiere pedir **constancia** [F12].
-- → **Derechos:** se pagan conforme a la **LFD art. 194-H** [F10]. Un portal de la SE reporta **$48,338.98** para la MIA-P (dato antiguo) [F29]. **POR CONFIRMAR** la cuota 2026.
-- → **Unidad que resuelve:** la ASEA, a través de la Unidad de Gestión Industrial (UGI) y su Dirección General competente, según el Reglamento Interior [F4] y los acuerdos de delegación vigentes [F33]. **POR CONFIRMAR** qué DG firma hoy.
-- → **Simplificación de 2025:**
-  - El **Acuerdo DOF 27-05-2025** sustituye el escrito libre por el formato **FF-ASEA-061** y fusiona homoclaves; da 180 días hábiles para adecuar instrumentos [F14].
-  - El **Acuerdo DOF 05-11-2025** modifica ese formato (por ejemplo, ya no se pide croquis) [F15].
-  - **POR CONFIRMAR** si alguna homoclave de impacto ambiental cambió con estos acuerdos.
+**Reglas de plazo (LGEEPA y REIA):**
+- → **Ampliación excepcional:** hasta **60 días adicionales** por la complejidad y dimensiones de la obra (LGEEPA art. 35 bis) [F5][V].
+- → **Información adicional:** la ASEA la pide **por única vez**, dentro de los **40 días** siguientes a integrar el expediente. Esto **suspende** el plazo; la suspensión no puede exceder 60 días. Si el promovente no entrega, procede la **caducidad** (REIA art. 22; LFPA art. 60) [F6][V].
+- → **Transitorio del Acuerdo 2020:** los asuntos en trámite siguen con el plazo vigente cuando se presentaron [F9][V].
+- → **Silencio en el IP:**
+  - Para las fracciones II y III del art. 31, la ASEA advierte que el silencio **no** equivale a resolución favorable [F23][B].
+  - Hay un criterio del TFJA (2026) que reconoce afirmativa ficta [F24][B]. **POR CONFIRMAR** la tesis.
+- → **Derechos:** se pagan conforme a la LFD art. 194-H [B]. **POR CONFIRMAR** la cuota 2026.
+- → **Firma de la resolución:** la UGI y sus Direcciones Generales. Desde el 28-10-2026 también **las Direcciones de Área** pueden firmar, por delegación del art. 18 del Reglamento Interior [F15][V].
 
-### Guía vigente (la que respalda el procedimiento)
+### Guía vigente
 - → **"Guía para la presentación de la Manifestación de Impacto Ambiental del Sector Hidrocarburos, Modalidad Particular"** (ASEA).
-  - Archivo actual en gob.mx: `014_GU_A_MIA_SH_PARTICULAR.pdf` → https://www.gob.mx/cms/uploads/attachment/file/1059319/014_GU_A_MIA_SH_PARTICULAR.pdf
-  - Versión anterior: `Gu_a_MIA-P.pdf` (attachment 789436).
-  - Fuente: [F6].
-- → **"Guía para la presentación de la Manifestación de Impacto Ambiental del Sector Hidrocarburos, Modalidad Regional"** → https://www.gob.mx/cms/uploads/attachment/file/789437/Gu_a_MIA-R.pdf [F7]
-- → **Listado oficial de guías:** https://www.gob.mx/asea/acciones-y-programas/guias-420185 [F8]
-- → **Manual de Procedimientos de Evaluación del IP:** primera versión 17-07-2023; re-publicado como archivo "089_…" [F11]. **Manual de Procedimientos de EIA:** 15-12-2020 [F9b].
-- → **Fecha de emisión de la guía MIA-P "014":** **POR CONFIRMAR**. El número de archivo sugiere una re-publicación en lote en 2025–2026, no necesariamente una versión nueva. **No se encontró ninguna guía MIA de 2025–2026 con contenido nuevo.**
+  - Archivo vigente: `014_GU_A_MIA_SH_PARTICULAR.pdf`, de 73 páginas, generado el **18-11-2025**.
+  - Liga: https://www.gob.mx/cms/uploads/attachment/file/1059319/014_GU_A_MIA_SH_PARTICULAR.pdf [F11][V]
+- → **"…Modalidad Regional"**: `015_GU_A_MIA_SH_REGIONAL.pdf` (72 páginas, 18-11-2025) → https://www.gob.mx/cms/uploads/attachment/file/1059321/015_GU_A_MIA_SH_REGIONAL.pdf [F11][V]
+- → Ambas guías se listan en https://www.gob.mx/asea/acciones-y-programas/guias-420185 (página actualizada el **24-02-2026**) [F11][V].
+- → **Ojo:** la propia guía declara que **"no funge como un instrumento normativo"**. Es una recomendación; **lo exigible es la LGEEPA, el REIA y la ficha del trámite** [F11][V].
+  - La guía **no trae fecha de versión**. Sigue citando las NOM-ASEA anteriores, incluida la NOM-005-ASEA-2016, que **será cancelada el 24-05-2027**.
+- → **Manual de Procedimientos del IP (ASEA-00-041):** 17-07-2023 → https://www.gob.mx/cms/uploads/attachment/file/850042/MP_IP_VF_17.07.23.pdf [B]
 
-### Causas comunes de prevención, información adicional o negativa
-- → **Prevención por expediente incompleto:**
-  - falta de pago de derechos, firma, acreditación de personalidad, resumen ejecutivo o formato vigente (FF-ASEA-061 tras 2025) [F14];
-  - la ASEA exige **documentación completa** para resolver [F10].
-- → **Negativa (LGEEPA art. 35, último párrafo):**
-  - a) la obra contraviene leyes, reglamentos o NOM;
-  - b) puede propiciar que una especie sea declarada amenazada o en peligro de extinción;
+### Causas de prevención, información adicional o negativa
+- → **Negativa** (LGEEPA art. 35) [F5][V]:
+  - a) la obra contraviene la ley, sus reglamentos, las NOM u otras disposiciones;
+  - b) puede propiciar que especies sean declaradas amenazadas o en peligro de extinción, o afecta a una de ellas;
   - c) hay **falsedad** en la información.
-  - **POR CONFIRMAR** el texto literal [F5].
-- → **Fallas técnicas recurrentes** (fuentes secundarias, **POR CONFIRMAR**):
+  - Quien elabora el estudio **responde y declara bajo protesta** (art. 35 bis 1).
+- → **Información adicional** por insuficiencias que impiden evaluar; si no se entrega, procede la **caducidad** (REIA art. 22) [F6][V].
+- → **Errores prácticos frecuentes** (secundarias; **POR CONFIRMAR**):
   - vinculación incompleta con el POET o POEL, ANP, PDU y NOM;
   - sistema ambiental mal delimitado;
-  - medidas de mitigación genéricas, sin indicador;
-  - riesgo no evaluado pese a superar la cantidad de reporte;
-  - incongruencia entre los planos y la descripción.
-- → **Error de modalidad:** usar IP cuando no se cumple el art. 31 (por ejemplo, ubicación no urbana, o fuera del supuesto del Acuerdo 2017) [F13].
-  - **Ojo:** la **NOM-005-ASEA-2016**, base del acuerdo de 2017, será **cancelada por la NOM-023-ASEA-2026** [F22]. **Hay que vigilar si la ASEA actualiza ese acuerdo.**
+  - medidas sin indicador ni presupuesto (la guía pide presupuesto por etapa [F11][V]);
+  - ER omitido pese a superar la cantidad de reporte;
+  - modalidad equivocada (IP fuera del supuesto del Acuerdo 2017).
 
 ---
 
 ## 2. ARSH y ERA · Análisis de riesgo
 
-### Qué es cada uno
-- → **ERA · Estudio de Riesgo Ambiental:**
-  - **Origen LGEEPA.** Lo exige el art. 30 (dentro de la MIA cuando hay AAR) y el art. 147 (quien realiza AAR debe presentar un ERA y un **Programa para la Prevención de Accidentes**) [F26].
-  - Las AAR se definen por los **Primer y Segundo Listados de Actividades Altamente Riesgosas** (DOF 28-03-1990, sustancias tóxicas; DOF 04-05-1992, inflamables y explosivas) [F26].
-  - Según la guía de la ASEA, es el documento con los **escenarios de riesgo y sus posibles afectaciones al medio ambiente** [F16].
-- → **ARSH · Análisis de Riesgo para el Sector Hidrocarburos:**
-  - **Origen ASEA.** Es el análisis de riesgo de proceso que piden las DACG del SASISOPA (elemento de identificación de peligros y análisis de riesgo) y las NOM-ASEA [F16][F18].
-  - Se aplica en todas las etapas, con criterio **ALARP** [F16].
-  - Es el **insumo** del SASISOPA, del Protocolo/Plan de Respuesta a Emergencias y del Programa de Prevención de Accidentes [F27, secundaria].
-- → **ER · Estudio de Riesgo** (el capítulo de riesgo de una MIA de proyecto): la guía ARSH 2020 trae una **matriz comparativa ARSH / ER / ERA** [F16].
-  - **Diferencia clave según fuentes secundarias:** el ER evalúa un **proyecto**; el ERA evalúa una **instalación en operación** [F27].
+### Definiciones oficiales (Guía ARSH, numeral 3) [F12][V]
+- → **ER · Estudio de Riesgo:** documento con los escenarios de riesgo y sus posibles afectaciones al ambiente **"donde se pretende desarrollar un Proyecto"**. Determina las **zonas de alto riesgo y de amortiguamiento**. **"Se incorpora a la MIA"**.
+- → **ERA · Estudio de Riesgo Ambiental:** lo mismo, pero para **"un Proyecto en Operación"**.
+- → **ARSH · Análisis de Riesgo para el Sector Hidrocarburos:** análisis de riesgo de proceso de la regulación ASEA, aplicable en todo el ciclo de vida (diseño, construcción, operación, cierre, desmantelamiento y abandono), con criterio **ALARP** [F12][V].
+  - Es requisito de trámites concretos. Por ejemplo, el Acuerdo DOF 02-11-2026 pide el **número de autorización del ARSH** de la ingeniería de detalle en el aviso de inicio de construcción de pozo (ASEA-2024-005-003-A) [F10][V].
+  - Las NOM-ASEA piden actualizarlo: la NOM-023-ASEA-2026, num. 8.11.1, exige actualizarlo **"cada cinco años o en caso de haber realizado una modificación del diseño"** [F14][V].
+- → **Zonas** [F12][V]:
+  - **zona de alto riesgo** = "área de restricción total en la que no se deben permitir actividades distintas a las del Proyecto";
+  - **zona de amortiguamiento** = "área donde pueden permitirse determinadas actividades productivas que sean compatibles".
 
-### Diferencias prácticas
-| | ERA (LGEEPA) | ARSH (ASEA) |
+### Fundamento y cuándo se exige
+| | ER / ERA (LGEEPA) | ARSH (ASEA) |
 |---|---|---|
-| Fundamento | LGEEPA 30 y 147; Listados AAR | Ley ASEA y DACG SASISOPA; NOM-ASEA [F3][F18] |
-| Enfoque | Afectación **al ambiente** y a la población por liberación de sustancias | **Seguridad de proceso** de personas, instalación y ambiente |
-| Cuándo | MIA con AAR (015-B y 015-C); instalaciones con AAR | Diseño, construcción, operación y abandono; como parte del SASISOPA |
-| Actualización | Sin plazo fijo en la LGEEPA [F27] | **Cada 5 años** o al haber cambios, según fuente secundaria [F27]. La NOM-023-ASEA-2026 lo pide cada 5 años, al cambiar el diseño o al pasar a autoservicio [F22] |
-| Relación con la MIA | **Va dentro** de la MIA con AAR | Se presenta aparte o se integra al SASISOPA; puede sustentar el capítulo de riesgo |
+| Fundamento | LGEEPA art. 30 (ER en la MIA) y art. 147 (ERA + PPA a quien realiza AAR) [F5][V] | Ley ASEA; DACG del SASISOPA (elemento de identificación de riesgos); NOM-ASEA; DACG sectoriales [F16][F14][V] |
+| Cuándo | Proyecto nuevo con AAR → ER dentro de la MIA (015-B o 015-C). Instalación en operación con AAR → ERA | En cada etapa del proyecto; antes de construir o arrancar; al modificar; con periodicidad según la NOM |
+| Producto ligado | **PPA** (trámite **ASEA-00-030**): uno por proyecto autorizado en impacto y riesgo; se actualiza con modificaciones, eventos tipo 2 o 3, o actualización del ERA [F20][V] | Recomendaciones que alimentan el SASISOPA, la RSPA y el protocolo de emergencias |
 
-### Metodologías (según la Guía ARSH 2020 y la práctica)
-- → **Identificación de peligros:**
-  - **HAZOP** (proceso continuo, ductos y plantas);
-  - **What-if** y What-if/Checklist (instalaciones sencillas, como estaciones de servicio);
-  - FMEA y listas de verificación.
-  - La metodología se elige **según las características del sistema** [F16] (citado en análisis secundario).
-- → **Frecuencia y probabilidad:**
-  - **árbol de fallas (FTA)** para el evento tope;
-  - **árbol de eventos (ETA)** para la secuencia de consecuencias (jet fire, pool fire, flash fire, BLEVE, VCE, nube tóxica);
-  - LOPA, como práctica común (**POR CONFIRMAR** si la guía lo exige).
-- → **Jerarquización:** matriz de riesgo frecuencia × consecuencia y reposicionamiento de escenarios tras salvaguardas [F16].
+### Metodologías (Guía ARSH 2020) [F12][V]
+- → **Identificación de peligros** (Tabla 26). La metodología se elige "acorde a la Etapa de desarrollo del Proyecto… y tipo de Proyecto".
+  - Cualitativas: **¿Qué pasa si? (What-if)**, What-if/Lista de verificación, **HAZOP**, Método Muhlbauer (ductos), FMEA y FMEAC, Análisis de Confiabilidad Humana.
+  - Semicuantitativas: **LOPA**, Bow-Tie, Índices Dow y Mond.
+- → **Frecuencia:** **árbol de fallas** o **árbol de eventos** para los escenarios en la región no tolerable o ALARP.
+- → **Jerarquización:** matriz de riesgo (tolerable / ALARP / no tolerable). **LOPA** con formato propio en el Anexo 6. Existe además una **guía específica de capas de protección** (archivo 006) [F11][V].
 - → **Modelado de consecuencias:**
-  - **ALOHA** (EPA/NOAA, gratuito; dispersión tóxica e inflamable, radiación, sobrepresión);
-  - **PHAST** (DNV, comercial; el más usado en expedientes de la ASEA).
-  - La herramienta **no está prescrita** por la guía, **POR CONFIRMAR**. Lo indispensable es declarar supuestos, condiciones meteorológicas (estabilidad, viento) e inventario liberado.
-- → **Zonas de alto riesgo y de amortiguamiento:**
-  - Se trazan con **umbrales por efecto**. Valores **habituales** en las guías mexicanas de ERA:
-    - toxicidad: alto riesgo = **IDLH**, amortiguamiento = **TLV8/TLV15**;
-    - radiación térmica: **5 kW/m²** y **1.4 kW/m²**;
-    - sobrepresión: **1.0 psi** y **0.5 psi**.
-  - **POR CONFIRMAR** contra la guía oficial vigente. Ninguna fuente primaria se leyó.
-  - Los radios se plasman en planos sobre el uso de suelo circundante (vulnerabilidad).
+  - la guía **no prescribe un software**; exige presentar "las hojas de trabajo del simulador" con entradas y resultados;
+  - el personal debe tener experiencia en el software.
+  - **ALOHA** (EPA/NOAA) y **PHAST** (DNV) son las herramientas usuales en la práctica [B].
+- → **Parámetros obligatorios de simulación:**
+  - viento de **1.5 m/s**;
+  - estabilidad Pasquill **A-B (día) y F (noche)**, salvo que 10 años de datos meteorológicos justifiquen otros valores;
+  - sobrepresión con equivalente TNT al **10 %** de la energía liberada;
+  - mezclas con su composición;
+  - sustancias que son a la vez tóxicas e inflamables: simular los tres efectos.
+
+**Tabla 31 (umbrales oficiales de las zonas) [F12][V]**
+
+| Efecto | Alto riesgo (daño a equipos) | **Zona de alto riesgo** | **Zona de amortiguamiento** |
+|---|---|---|---|
+| Toxicidad | — | **IDLH** (ppm) | **TLV 8 h TWA o TLV 15 min STEL** (ppm) |
+| Radiación térmica | 12.5 a 37.5 kW/m² | **5.0 kW/m²** | **1.4 kW/m²** |
+| Sobrepresión | 3 a 10 psi | **1.0 psi** (0.070 kg/cm²) | **0.5 psi** (0.035 kg/cm²) |
 
 ### Autoridad y plazos
-- → **ERA dentro de la MIA:** lo resuelve la **ASEA** en el mismo plazo de la MIA (**60 días hábiles**, 015-B y 015-C) [F9].
-- → **ARSH:** no tiene trámite propio de resolución localizado. Se integra al SASISOPA, a las NOM-ASEA y a la supervisión. **POR CONFIRMAR** si existe homoclave de entrega del ARSH tras las simplificaciones de 2025.
+- → **ER:** lo resuelve la ASEA junto con la MIA (82 días naturales) [F9][V].
+- → **ERA y PPA:** se presentan ante la ASEA (PPA = ASEA-00-030) [F20][V]. **POR CONFIRMAR** el plazo del ASEA-00-030.
+- → **ARSH:** lo evalúa la ASEA dentro del trámite que lo exige (pozos, SASISOPA, NOM). No hay un trámite genérico del ARSH localizado.
 
 ### Guía vigente
 - → **"Guía para la elaboración del Análisis de Riesgo para el Sector Hidrocarburos"** (ASEA).
-  - Actualizada en **agosto de 2020** (archivo `V.Web_GUIA_ARSH_10.08.2020.pdf`; fuentes secundarias fechan su publicación el 20-08-2020).
-  - Liga: https://www.gob.mx/cms/uploads/attachment/file/569599/V.Web_GUIA_ARSH_10.08.2020.pdf [F16]
-  - Complemento oficial: "Conoce el contenido mínimo recomendado para la elaboración del Análisis de Riesgo para Proyectos del Sector Hidrocarburos" → https://www.gob.mx/asea/articulos/99040 [F17]
-  - **No se encontró una versión posterior a 2020.**
-- → **Guía oficial del ERA para el sector hidrocarburos (ASEA):** **POR CONFIRMAR**. Las guías de ERA localizadas son de SEMARNAT o estatales, con niveles 0–3.
+  - Contenido fechado **julio de 2020** (portada).
+  - Re-publicada como `002_GU_A_ARSH.pdf` (49 páginas, generado el 18-11-2025).
+  - Liga: https://www.gob.mx/cms/uploads/attachment/file/1059308/002_GU_A_ARSH.pdf [F12][V]
+  - Versión anterior: https://www.gob.mx/cms/uploads/attachment/file/569599/V.Web_GUIA_ARSH_10.08.2020.pdf
+- → **"Guía para la Elaboración del Programa para la Prevención de Accidentes del Sector Hidrocarburos"**:
+  - archivo `011_GU_A_PPA_SH.pdf`, generado el 18-11-2025;
+  - el contenido **sí está actualizado**: cita la LSH 2025.
+  - Liga: https://www.gob.mx/cms/uploads/attachment/file/1059317/011_GU_A_PPA_SH.pdf [F20][V]
 
-### Causas comunes de observación (secundarias, POR CONFIRMAR)
-- → Escenarios que no cubren el peor caso creíble ni el caso más probable.
-- → Falta de justificación de frecuencias.
-- → Modelado sin condiciones meteorológicas locales.
+### Observaciones típicas (secundarias; POR CONFIRMAR)
+- → Escenarios sin peor caso ni caso más probable.
+- → Meteorología distinta de 1.5 m/s con A-B/F sin justificarla con 10 años de datos.
+- → Faltan las hojas del simulador.
 - → Radios no llevados a un plano de vulnerabilidad.
 - → Recomendaciones sin responsable ni fecha.
-- → Inventario inconsistente con la ingeniería.
 
 ---
 
-## 3. SASISOPA · Sistema de Administración de Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente
+## 3. SASISOPA
 
-### Qué es
-- → Es el **sistema de gestión obligatorio** que todo regulado del sector hidrocarburos debe **conformar, implementar y mantener** durante el ciclo de vida de sus instalaciones (Ley ASEA arts. 12–21) [F3][F18].
-- → Tiene **18 elementos**. Lista conforme a las DACG; **cotejar la literalidad** en [F18], que no se leyó completo. Un manual publicado confirma la numeración romana (V = funciones; VI = competencia) [F18b]:
-  1. Política
-  2. Identificación de peligros y aspectos ambientales, análisis de riesgo y evaluación de impactos
-  3. Requisitos legales
-  4. Objetivos, metas e indicadores
-  5. Funciones, responsabilidades y autoridad
-  6. Competencia del personal, capacitación y entrenamiento
-  7. Comunicación, participación y consulta
-  8. Control de documentos y registros
-  9. Mejores prácticas y estándares
-  10. Control de actividades y procesos
-  11. Integridad mecánica y aseguramiento de la calidad
-  12. Seguridad de contratistas
-  13. Preparación y respuesta a emergencias
-  14. Monitoreo, verificación y evaluación
-  15. Auditorías
-  16. Investigación de incidentes y accidentes
-  17. Revisión de resultados
-  18. Informes de desempeño
+### Qué es y sus 18 elementos
+- → Según la ASEA, es "el conjunto integral de elementos interrelacionados y documentados cuyo propósito es la prevención, control y mejora del desempeño de una instalación o conjunto de ellas, en materia de Seguridad Industrial, Seguridad Operativa y de Protección al Medio Ambiente" [F17][V].
+- → **Los 18 elementos**, según la lista oficial de la ASEA [F17][V]:
+  1. Política de SI, SO y protección al medio ambiente.
+  2. Evaluación de la **integridad física y operativa** de las instalaciones.
+  3. Identificación de riesgos, análisis, evaluación, prevención, monitoreo, mitigación y valuación de incidentes, accidentes y pérdidas esperadas en los escenarios de riesgo.
+  4. Mejores prácticas y estándares nacionales e internacionales.
+  5. Objetivos, metas e indicadores de desempeño.
+  6. Funciones y responsabilidades.
+  7. Plan general de capacitación y entrenamiento.
+  8. Control de actividades y procesos.
+  9. Comunicación, difusión y consulta interna y externa.
+  10. Control de documentos.
+  11. Disposiciones para **contratistas**.
+  12. Prevención de accidentes y **atención de emergencias**.
+  13. Registro, investigación y análisis de incidentes y accidentes.
+  14. Monitoreo, verificación y evaluación de la implementación y el desempeño.
+  15. Auditorías internas y externas, y seguimiento de incumplimientos.
+  16. Aspectos legales y normativos internos y externos.
+  17. Revisión de resultados de la verificación.
+  18. Informe periódico del desempeño.
 
-### Tipos de acto (conformación y autorización)
-- → **Registro de la Conformación:** se otorga **por persona, razón o denominación social y por tipo de actividad**. La ASEA asigna una **CURR** [F19][F20].
-- → **Autorización del Sistema de Administración a Implementar:** se otorga **por cada instalación o proyecto** [F19][F20].
-- → **Seguimiento:**
-  - informes de implementación, de desempeño anual y de auditoría externa;
-  - para expendio: informe anual en el **primer trimestre** [F19].
-  - **Cambio de 2026:** el **Acuerdo DOF 02-11-2026** elimina los trámites **ASEA-00-026** (informes semestrales del programa de implementación), **ASEA-00-028** y **ASEA-00-029** (informe de auditoría externa). **Se mantiene ASEA-00-027** (informe anual de desempeño). **Sigue la obligación de generar y conservar la evidencia**, y no aplica a instalaciones con procedimientos de impacto ambiental abiertos [F21, **POR CONFIRMAR**: solo fuentes secundarias].
+### Dos regímenes y quién lo necesita [F16][F17][V]
+| Régimen | DACG | Sujetos | Homoclaves |
+|---|---|---|---|
+| **Industrial** | DOF **13-05-2016**; última modificación DOF **04-05-2020** | Reconocimiento y exploración, extracción, tratamiento y refinación, procesamiento, transporte, almacenamiento (ductos y terminales), etc. | **ASEA-00-021** Registro (Constancia de Conformación + **CURR**). **ASEA-00-022** Autorización (por proyecto). 00-025 Aviso de modificación. **00-027** Informe anual de desempeño. ASEA-2020-005-003-A y 004-A [F18][V] |
+| **Comercial** (expendio y distribución) | DOF **16-06-2017** (vigor 14-10-2017); última modificación DOF **02-08-2018** | **Expendio al público** de gas natural, gas LP y petrolíferos (**gasolineras**, carburación, GNC). **Distribución** de gas LP y petrolíferos | **ASEA-01-005** Registro y autorización (expendio). **ASEA-01-006** Constancia de conformación + CURR (distribución). **ASEA-01-007** Autorización por proyecto (distribución) [F19][V] |
 
-### Quién lo necesita
-- → **DACG industriales** (DOF 13-05-2016, última modificación DOF 04-05-2020): exploración y extracción, tratamiento y refinación, procesamiento de gas, transporte por ducto, almacenamiento, etc. [F18]
-- → **DACG de expendio y distribución** (DOF 16-06-2017):
-  - **expendio al público** de **gas natural**, **gas LP** y **petrolíferos** (**gasolineras**, estaciones de gas LP para carburación, GNC);
-  - **distribución** de gas LP y petrolíferos (incluidos autotanques y bodegas).
-  - Fuente: [F19].
-- → **Gas natural por ductos de distribución y transporte:** DACG industriales. **POR CONFIRMAR** cuál aplica a la distribución de gas natural por ducto.
+- → **Lógica común:** **registro de la conformación** por persona o razón social, y **autorización** por cada instalación o proyecto. En el comercial, la autorización se requiere **antes de iniciar la construcción** (DACG Comercial art. 8) [F19][V].
+- → **Distribución de gas natural por ducto:** **POR CONFIRMAR** qué DACG aplica (la página comercial no la incluye en sus sujetos obligados).
 
-### Autoridad y plazos
-- → Lo resuelve la **ASEA** (UGI y la Dirección General correspondiente). Se presenta en la **Oficialía de Partes Electrónica** [F20].
-- → **Plazo del registro de conformación:** **40 días hábiles** desde la admisión, según el Manual de evaluación [F20].
-- → **Plazo de autorización:** **POR CONFIRMAR**.
-- → **Homoclaves** (no son uniformes entre fuentes):
-  - industriales: serie **ASEA-00-021 a 029** (ASEA-00-021 = Registro del Sistema de Administración) [F20];
-  - expendio: **ASEA-01-005**; distribución: **ASEA-01-006**, según guías de terceros [F20b].
-  - **POR CONFIRMAR** en catalogonacional.gob.mx tras los acuerdos de 2025 y 2026.
+### Plazos [V]
+- → **Industrial** [F18][F9]:
+  - **Registro** (ASEA-00-021): **15 días hábiles**; prevención en 10 días (DACG art. 11).
+  - **Autorización** (ASEA-00-022):
+    - prevención: 20 días hábiles; el regulado desahoga en 15;
+    - admisión: 20 días hábiles;
+    - observaciones: dentro de 50 días hábiles; el regulado responde en 30, con suspensión del plazo;
+    - resolución: **90 días hábiles**, convertidos a **124 días naturales** por el Acuerdo DOF 26-11-2020.
+- → **Comercial** [F19][F9]:
+  - prevención en 10 días hábiles; el regulado subsana en 10;
+  - observaciones dentro de 40 días hábiles; el regulado responde en 30;
+  - resolución en **60 días hábiles** (DACG art. 11), convertidos a **82 días naturales** para ASEA-01-005 y 01-007.
+- → **Seguimiento tras el Acuerdo DOF 02-11-2026** [F10][V]:
+  - **Se eliminan** los trámites:
+    - **ASEA-00-026**: informes semestrales del Programa de Implementación;
+    - **ASEA-00-028**: informe semestral del plan de atención de hallazgos de la auditoría externa;
+    - **ASEA-00-029**: informe de resultados de la auditoría externa.
+  - **Subsisten**: el **ASEA-00-027** (Informe anual de desempeño), con el formato **FF-ASEA-061** (Anexo 4 del Acuerdo DOF 05-11-2025), y la entrega de la prueba del SRV (ASEA-2025-005-002-A).
+  - Vigencia: desde el día hábil siguiente a su publicación. Los trámites ya ingresados se resuelven con la norma anterior.
+  - El texto **no exime** de auditar ni de conservar la evidencia; solo elimina la **presentación** de esos informes.
+  - El dato secundario sobre "excepciones por procedimientos de impacto ambiental abiertos" **no aparece en el texto oficial**.
 
 ### Guía vigente
-- → **"Guía para la conformación del Sistema de Administración de Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente"** para **expendio al público**.
-  - Archivo: `003_GU_A_CONFORMACI_N_SASISOPA_EXPENDIO_SH.PDF` → https://www.gob.mx/cms/uploads/attachment/file/1059309/003_GU_A_CONFORMACI_N_SASISOPA_EXPENDIO_SH.PDF [F19]
-  - Versión original: `Gu_a_SASISOPA_VALIDADA_FINAL.pdf` (attachment 264154).
-  - **Fecha de emisión:** **POR CONFIRMAR**.
-- → **DACG industriales (texto vigente):** https://www.gob.mx/cms/uploads/attachment/file/552807/DACG_s_SASISOPA_Insdutrial_Texto_Vigente.pdf [F18]
-- → **Manuales de procedimientos internos de la ASEA:**
-  - "Conformación y Autorización de SASISOPA Industrial", 2024 y re-publicado como archivo "076_…";
-  - "Evaluación de SASISOPA Comercial", **12-09-2025**.
-  - Fuente: [F20].
-- → Página temática: https://www.gob.mx/asea/acciones-y-programas/sasisopa-para-actividades-de-expendio-y-distribucion-al-publico [F19]
+- → **"Guía para la conformación del Sistema de Administración de Seguridad Industrial, Seguridad Operativa y Protección al Medio Ambiente aplicable a las actividades de Expendio al Público de Gas Natural, Gas Licuado de Petróleo y Petrolíferos"**.
+  - Archivo: `003_GU_A_CONFORMACI_N_SASISOPA_EXPENDIO_SH.PDF` (81 páginas, generado el 18-11-2025). Su base son las DACG del 16-06-2017.
+  - Liga: https://www.gob.mx/cms/uploads/attachment/file/1059309/003_GU_A_CONFORMACI_N_SASISOPA_EXPENDIO_SH.PDF [F11][V]
+- → **Industrial:** no hay guía equivalente en la lista oficial. Lo aplicable es:
+  - **DACG, texto vigente** → https://www.gob.mx/cms/uploads/attachment/file/552807/DACG_s_SASISOPA_Insdutrial_Texto_Vigente.pdf [F18][V]
+  - **Manual de Procedimientos SASISOPA Industrial** (04-11-2024; archivo 076) → https://www.gob.mx/cms/uploads/attachment/file/1059382/076_Manual_de_Procedimientos_de_Conformaci_n_y_Autorizaci_n_de_SASISOPA_Industrial..pdf [F18][V]
+- → **Manual de Procedimientos SASISOPA Comercial** (12-09-2025) → https://www.gob.mx/cms/uploads/attachment/file/1022149/2025_09_12_MP_SASISOPA_Comercial.pdf [F19][V]
+- → Guía complementaria de **indicadores** de desempeño del SASISOPA (archivo 005) [F11][V].
 
-### Causas comunes de rechazo o prevención (secundarias, POR CONFIRMAR)
-- → Manual genérico que no refleja la instalación real.
-- → Política sin firma de la alta dirección.
-- → Falta de ARSH o análisis de riesgo que no corresponde a la instalación.
-- → Matriz de requisitos legales desactualizada: debe reflejar la NOM-023-ASEA-2026, la LSH 2025 y su Reglamento.
-- → Representante técnico sin evidencia de competencia.
-- → Programa de implementación sin fechas.
-- → Pedir la autorización sin tener el registro de conformación.
-- → Formato no vigente (FF-ASEA-061 tras 2025).
+### Causas de prevención o negativa
+- → **Desechamiento:** si no se desahoga la prevención en plazo, **se desecha el trámite** (Manual Comercial, conforme a la LFPA art. 17-A) [F19][V].
+- → **Tras una negativa** de registro o de autorización, se puede presentar una nueva solicitud [B].
+- → **Errores frecuentes** (secundarias; **POR CONFIRMAR**):
+  - manual genérico que no corresponde a la instalación;
+  - análisis de riesgo que no es de la instalación;
+  - matriz legal sin la LSH 2025 ni la NOM-023-ASEA-2026;
+  - pedir la autorización sin tener el registro;
+  - usar un formato no vigente.
 
 ---
 
-## 4. Cambios 2024–2026 (verificación solicitada)
+## 4. Cambios 2024–2026 (verificados)
 
-| Fecha DOF | Instrumento | Efecto en MIA/ARSH/SASISOPA | Fuente |
+| Fecha DOF | Instrumento | Efecto | Fuente |
 |---|---|---|---|
-| 18-03-2025 | **Ley del Sector Hidrocarburos** + Ley de la **CNE** (abroga la LH de 2014) | Permisos en manos de la CNE y la SENER; la ASEA **conserva** seguridad industrial y ambiental | [F1][F32] |
-| 03-10-2025 | **Reglamento de la LSH** | Sustituye los reglamentos de 2014; reparte facultades entre SENER y ASEA | [F2] |
-| 27-05-2025 | Acuerdo de **simplificación** de trámites de la ASEA | Formato FF-ASEA-061; fusiona homoclaves; 180 días hábiles para adecuar instrumentos | [F14] |
-| 05-11-2025 | Acuerdo que modifica el anterior | Nuevo FF-ASEA-061 (por ejemplo, sin croquis) | [F15] |
-| 24-12-2025 / 20-10-2026 | Delegación de facultades a la DGGOI y su abrogación | Cambia quién firma ciertos actos | [F33] **POR CONFIRMAR** |
-| 19-01-2026 | Reforma a la LGEEPA (Ley General de Economía Circular) | Sin cambio localizado a la EIA | [F5] |
-| 01-04-2026 / 11-09-2026 | Acuerdos de **SEMARNAT** (simplificación de EIA; Ventanilla Electrónica Ambiental) | **Solo SEMARNAT**, no la ASEA | [F24] |
-| 06-2026 | La ASEA abroga el acuerdo de monitoreo de emisiones de estaciones de servicio (DOF 17-07-2025) | Menos reportes para gasolineras | [F28] |
-| 26-08-2026 | **Iniciativa de nueva LGEEPA** (en Diputados) | Propone eliminar la afirmativa ficta y crear el Estudio de Daño Ambiental; **no vigente** | [F23] |
-| 02-11-2026 | Acuerdo de la ASEA que elimina los trámites ASEA-00-026, -028 y -029 | Menos informes del SASISOPA | [F21] **POR CONFIRMAR** |
-| 25-11-2026 | **NOM-023-ASEA-2026** (estaciones de servicio de gasolina y diésel) | Cancela la NOM-005-ASEA-2016 tras transición; ARSH cada 5 años; vigencia prevista 2027 | [F22] |
-| — | Reglamento Interior de la ASEA nuevo | **No localizado**; sigue el de 2014 | [F4][F33] |
-| — | Reforma a la Ley de la ASEA | **No localizada**; última de 20-05-2021 | [F3] |
-| — | DACG nuevas de SASISOPA | **No localizadas**. Solo hay una consulta pública de DACG de **seguros** (sep-2026) | [F34] |
+| 20-12-2024 | DACG de Construcción y Mantenimiento de Pozos | Exigen ARSH de la ingeniería de detalle del pozo | [F16][V] |
+| 18-03-2025 | **LSH** + Ley de la CNE (abrogan la LH de 2014) | ASEA ratificada (art. 164); permisos a la CNE y la SENER; MIS ante SENER | [F1][V] |
+| 06-05-2025 / 21-05-2025 | Modificaciones a las DACG de ductos, expendio simultáneo y licuefacción | Sectoriales | [F16][V] |
+| 27-05-2025 | Acuerdo de simplificación (formato FF-ASEA-061; fusiones) | **No toca** las homoclaves de MIA, IP ni SASISOPA | [F10b][V] |
+| 16-07-2025 | Ley Nacional para Eliminar Trámites Burocráticos | Base de las eliminaciones de trámites | [F10][V] |
+| 03-10-2025 | **Reglamento de la LSH** | Sustituye los reglamentos de 2014 | [F1b][V] |
+| 05-11-2025 | Acuerdo que modifica formatos (incluido FF-ASEA-061, Anexo 4) | Formato del informe anual ASEA-00-027 | [F10b][V] |
+| 18-11-2025 / 24-02-2026 | **Re-publicación de las 18 guías ASEA** con numeración 001–018 | Ligas nuevas; ARSH sin cambio de contenido; PPA actualizada | [F11][V] |
+| 19-01-2026 | Reforma a la LGEEPA (Economía Circular) | Sin cambios en la EIA | [F5][V] |
+| 20-10-2026 | Abroga la delegación a la DGGOI | Cambia la firma de ciertos actos | [F15b][V] |
+| 27-10-2026 | Delegación a las Direcciones de Área de la UGI y la USIVI | Pueden firmar las resoluciones de gestión | [F15][V] |
+| 02-11-2026 | **Acuerdo que elimina ASEA-00-026, 028 y 029** | Menos informes del SASISOPA | [F10][V] |
+| 25-11-2026 | **NOM-023-ASEA-2026** | Vigor **24-05-2027**; cancela la NOM-005; ARSH cada 5 años | [F14][V] |
+| — | Reforma a la Ley ASEA, al Reglamento Interior o al REIA en 2024–2026 | **No hay** | [F3][F6][V] |
+| 26-08-2026 | Iniciativa de **nueva LGEEPA** (eliminaría la afirmativa ficta) | En Diputados; **no vigente** | [F22][B] |
 
 ---
 
 ## Tabla de fuentes
 
-**Tipo:** P = fuente primaria; S = fuente secundaria. Todas las URL se localizaron con buscador web. **No se abrió el texto completo de ninguna.**
-
-| # | Emisor | Documento | Fecha DOF / publicación | Artículo o sección | URL | Tipo |
+| # | Emisor | Documento | Fecha DOF / publicación | Artículo o sección | URL | Nivel |
 |---|---|---|---|---|---|---|
-| F1 | Cámara de Diputados | Ley del Sector Hidrocarburos (historial de reformas) | DOF 18-03-2025 | Completa; transitorios | https://www.diputados.gob.mx/LeyesBiblio/ref/lsh.htm · https://www.diputados.gob.mx/LeyesBiblio/pdf/LSH.pdf | P |
-| F2 | DOF / SENER | Reglamento de la LSH | DOF 03-10-2025 | Completo | https://dof.gob.mx/nota_detalle.php?codigo=5769158&fecha=03/10/2025 | P |
-| F3 | Congreso / SCJN | Ley de la ASEA (texto vigente; última reforma 20-05-2021) | DOF 11-08-2014 | Arts. 1, 3 fr. XI, 5 fr. XVIII, 7, 12–21 | https://legislacion.scjn.gob.mx (Ley ASEA) · https://www.gob.mx/cms/uploads/attachment/file/656649/LASEA_200521.pdf | P |
-| F4 | DOF / SEMARNAT | Reglamento Interior de la ASEA | DOF 31-10-2014 | Unidades administrativas | https://dof.gob.mx/nota_detalle.php?codigo=5366654&fecha=31/10/2014 | P |
-| F5 | Cámara de Diputados | LGEEPA (última reforma localizada 19-01-2026) | DOF 28-01-1988 | Arts. 3, 28, 30, 31, 33, 35, 35 bis, 145–147 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LGEEPA.pdf · https://www.diputados.gob.mx/LeyesBiblio/ref/lgeepa.htm | P |
-| F6 | ASEA | Guía MIA Sector Hidrocarburos, Modalidad Particular | s/f (archivo 014; **fecha POR CONFIRMAR**) | REIA art. 12 | https://www.gob.mx/cms/uploads/attachment/file/1059319/014_GU_A_MIA_SH_PARTICULAR.pdf · https://www.gob.mx/cms/uploads/attachment/file/789436/Gu_a_MIA-P.pdf | P |
-| F7 | ASEA | Guía MIA Sector Hidrocarburos, Modalidad Regional | s/f (**POR CONFIRMAR**) | REIA art. 13 | https://www.gob.mx/cms/uploads/attachment/file/789437/Gu_a_MIA-R.pdf | P |
-| F8 | ASEA | Página "Guías" | s/f | Listado | https://www.gob.mx/asea/acciones-y-programas/guias-420185 | P |
-| F9 | DOF / ASEA | Acuerdo que simplifica tiempos de respuesta de trámites de la ASEA | DOF 26-11-2020 | Tabla de plazos (015-A, 015-B, 015-C) | https://www.dof.gob.mx/nota_detalle.php?codigo=5605872&fecha=26/11/2020 | P |
-| F9b | ASEA | Manual de Procedimientos de la Evaluación de Impacto Ambiental | 15-12-2020 | Homoclaves (incl. ASEA-00-024) | https://www.gob.mx/cms/uploads/attachment/file/621408/Manual_de_procedimientos_Impacto_Ambiental_20201215_VF.pdf | P |
-| F10 | CONAMER | Fichas ASEA-00-015-B y ASEA-00-015-C | vigente s/f | Fundamento (LFD 194-H; Ley ASEA art. 5) | https://catalogonacional.gob.mx/FichaTramite?traHomoclave=ASEA-00-015-B · https://catalogonacional.gob.mx/FichaTramite/ASEA-00-015-C.html | P |
-| F11 | ASEA | Manual de Procedimientos de la Evaluación del Informe Preventivo (ASEA-00-041) | 17-07-2023 (re-publicado como archivo 089) | Plazo de 20 días hábiles | https://www.gob.mx/cms/uploads/attachment/file/850042/MP_IP_VF_17.07.23.pdf · https://www.gob.mx/cms/uploads/attachment/file/1059393/089_Manual_de_Procedimientos_de_la_Evaluaci_n_del_Informe_Preventivo..pdf | P |
-| F12 | ASEA | Blog: Informe Preventivo para proyectos de Exploración y Extracción | s/f | LGEEPA 31; REIA 33; silencio | https://www.gob.mx/asea/articulos/blog-informe-preventivo-para-proyectos-de-exploracion-y-extraccion | P |
-| F13 | DOF / ASEA | Acuerdo: casos de Informe Preventivo para estaciones de servicio | DOF 17-10-2017 | Supuestos de ubicación | https://www.dof.gob.mx/nota_detalle.php?codigo=5501451&fecha=17/10/2017 | P |
-| F14 | DOF / ASEA | Acuerdo de acciones de simplificación de trámites | DOF 27-05-2025 | Anexo 1 (FF-ASEA-061); transitorio de 180 días | https://dof.gob.mx/nota_detalle.php?codigo=5758327&fecha=27/05/2025 · https://www.gob.mx/cms/uploads/attachment/file/999801/Acuerdo_de_simplificaci_n_27.05.2025.pdf | P |
-| F15 | DOF / ASEA | Acuerdo que modifica el de 27-05-2025 | DOF 05-11-2025 | Anexo 4 | https://dof.gob.mx/nota_detalle.php?codigo=5771951&fecha=05/11/2025 | P |
-| F16 | ASEA | Guía para la elaboración del Análisis de Riesgo para el Sector Hidrocarburos | ago-2020 | Matriz ARSH/ER/ERA; metodologías; ALARP | https://www.gob.mx/cms/uploads/attachment/file/569599/V.Web_GUIA_ARSH_10.08.2020.pdf | P |
-| F17 | ASEA | Contenido mínimo recomendado del AR para proyectos | s/f | — | https://www.gob.mx/asea/articulos/99040 | P |
-| F18 | ASEA | DACG SASISOPA "industriales" (texto vigente) | DOF 13-05-2016; última modificación DOF 04-05-2020 | Elementos; registro y autorización | https://www.gob.mx/cms/uploads/attachment/file/552807/DACG_s_SASISOPA_Insdutrial_Texto_Vigente.pdf | P |
-| F18b | Empresa (UN Global Compact) | Manual SASISOPA de un regulado | 2023 | Numeración de elementos | https://cop.unglobalcompact.org/2023/files/12725_MAN-SST-010%20Manual%20SASISOPA.pdf | S |
-| F19 | ASEA | Página SASISOPA expendio y distribución; Guía de conformación (archivo 003) | DACG DOF 16-06-2017 | Registro, autorización, informe anual | https://www.gob.mx/asea/acciones-y-programas/sasisopa-para-actividades-de-expendio-y-distribucion-al-publico · https://www.gob.mx/cms/uploads/attachment/file/1059309/003_GU_A_CONFORMACI_N_SASISOPA_EXPENDIO_SH.PDF | P |
-| F20 | ASEA | Manuales de Procedimientos SASISOPA Industrial (2024 / archivo 076) y Comercial (12-09-2025) | 2024; 12-09-2025 | 40 días hábiles; CURR; ASEA-00-021 | https://www.gob.mx/cms/uploads/attachment/file/1059382/076_Manual_de_Procedimientos_de_Conformaci_n_y_Autorizaci_n_de_SASISOPA_Industrial..pdf · https://www.gob.mx/cms/uploads/attachment/file/1022149/2025_09_12_MP_SASISOPA_Comercial.pdf | P |
-| F20b | Terceros | Manuales SASISOPA comerciales (homoclaves ASEA-01-005 y 01-006) | s/f | — | https://bsgundanibox.blob.core.windows.net/manuales-sasisopa/manual%20_expendio%20_sasisopa%20_comercial_v1.pdf | S |
-| F21 | Medios y blogs | Acuerdo del DOF 02-11-2026 que elimina los trámites ASEA-00-026, -028 y -029 | 02-11-2026 (DOF **POR CONFIRMAR**) | Art. 2.º | https://emprefinanzas.com.mx/2026/11/21/pronagas-y-sasisopa-exigen-revisar-obligaciones-en-el-sector-hidrocarburos/ · https://www.help-ai.mx/blog-ia-legal-fiscal/abrogacion-monitoreo-emisiones-asea-2026 | S |
-| F22 | DOF / ASEA; Lexology | NOM-023-ASEA-2026, estaciones de servicio de gasolina y diésel | DOF 25-11-2026 | Cancela la NOM-005-ASEA-2016; AR cada 5 años | https://dof.gob.mx/2026/SEMARNAT/SEMARNAT_251126.pdf · https://www.lexology.com/library/detail.aspx?g=7d9d47a6-b576-4861-93ae-80d2921cf0f6 | P/S |
-| F23 | Medios y despachos | Iniciativa de nueva LGEEPA | presentada 26-08-2026 | Arts. 45–51 propuestos | https://bmasf.mx/nueva-lgeepa-2026-iniciativa-cambios-proyectos-empresas/ · https://diario.mx/nacional/2026/aug/28/turnan-a-diputados-nueva-ley-ambiental-de-sheinbaum-1135632.html | S |
-| F24 | DOF / SEMARNAT; Lexology | Acuerdo de simplificación de EIA de SEMARNAT; Ventanilla Electrónica Ambiental | DOF 01-04-2026; 11-09-2026 | — | https://dof.gob.mx/nota_detalle.php?codigo=5783845&fecha=01/04/2026 · https://www.lexology.com/library/detail.aspx?g=441d086f-a2d0-453f-80af-924e53e21c34 | P/S |
-| F25 | Despacho Pérez Martínez | Afirmativa ficta del IP ante la ASEA (criterio del TFJA) | 19-10-2026 | — | https://perezmartinez.mx/2026/10/19/la-asea-no-resolvio-tu-informe-preventivo-a-tiempo-asi-opera-la-afirmativa-ficta-segun-el-tfja/ | S |
-| F26 | SEMARNAT / DOF | Primer y Segundo Listados de AAR; compendio sobre riesgo ambiental (LGEEPA 30, 146 y 147) | DOF 28-03-1990; 04-05-1992 | — | https://sidof.segob.gob.mx/notas/docFuente/4650309 · https://apps1.semarnat.gob.mx:8443/dgeia/compendio_2021/archivos/01_riesgoambiental/d3_residuop02_07.pdf | P |
-| F27 | Consultoras | Diferencias ARSH/ER/ERA; plazos | s/f | — | https://consultinghme.com/estudios-de-riesgo-asea-arsh-era-er-pre/ · https://www.manglesv.com/post/diferencias-entre-un-estudio-de-riesgo-ambiental-y-un-an%C3%A1lisis-de-riesgo-para-el-sector-hidrocarburo | S |
-| F28 | ASEA | Acuerdo que abroga el de monitoreo de emisiones de estaciones de servicio | 2026 (efectos 23-06-2026) | — | https://www.gob.mx/asea/articulos/acuerdo-por-el-cual-se-abroga-el-diverso-para-el-control-y-monitoreo-de-emisiones-de-contaminantes-a-la-atmosfera | P |
-| F28b | ASEA | Comunicado: simplificación para estaciones de gas LP para carburación | s/f (**POR CONFIRMAR**) | — | https://www.gob.mx/asea/prensa/simplifica-asea-tramites-para-estaciones-de-gas-lp-para-carburacion | P |
-| F29 | SE | Ventanilla Única para Inversionistas (cuota de la MIA-P) | dato antiguo | — | https://ventanillaunica.economia.gob.mx/procedure/633/step/925?l=es | P (desactualizado) |
-| F30 | CNE | Guías de obligaciones para permisionarios (gas natural, petrolíferos) | mar-2026 | — | https://www.cne.gob.mx/DOCUMENTOS%20CNE/Guias%20de%20Obligaciones%20para%20Personas%20Permisionarias/ | P |
-| F31 | gob.mx | Ficha del trámite ASEA-00-034 (etiqueta "Agencia de Seguridad, Energía y Ambiente") | s/f | — | https://www.gob.mx/public/tramites/detalleTramite.xhtml?homoclave=ASEA-00-034 | P |
-| F32 | Lexology; Pérez Llorca; Cuatrecasas; GT Law | Análisis de la LSH, la Ley de la CNE y el Reglamento de la LSH | 2025 | Papel de la ASEA; transitorio Noveno | https://www.lexology.com/library/detail.aspx?g=e3febe87-c051-4762-9418-87a39abae834 · https://www.perezllorca.com/wp-content/uploads/2025/03/Nota-Juridica-Aprobacion-de-Nuevo-Marco-Legislativo-para-el-Sector-Hidrocarburos-en-Mexico.pdf | S |
-| F33 | DOF (índices) | Acuerdo de delegación a la DGGOI (24-12-2025) y su abrogación (20-10-2026); citas al Reglamento Interior | 2025–2026 | — | https://www.dof.gob.mx/nota_detalle.php?codigo=5777045&fecha=24/12/2025 | P (solo índice) |
-| F34 | ASEA (X) | Consulta pública del proyecto de DACG de seguros | sep-2026 | — | https://x.com/agencia_asea/status/2104742466855297288 | P (red social) |
+| F1 | Cámara de Diputados | Ley del Sector Hidrocarburos (texto e historial: "Sin reforma") | DOF 18-03-2025 | Arts. 3 fr. XXIX, 164–166; transitorios | https://www.diputados.gob.mx/LeyesBiblio/pdf/LSH.pdf · https://www.diputados.gob.mx/LeyesBiblio/ref/lsh.htm | V |
+| F1b | Cámara de Diputados | Reglamento de la LSH | DOF 03-10-2025 | — | https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LSH.pdf | V (existencia y fecha) |
+| F2 | DOF (considerandos) | Decreto de reforma constitucional energética | DOF 20-12-2013 | Transitorio 19 | Transcrito en F15 | V (vía F15) |
+| F3 | Cámara de Diputados | Ley de la ASEA (reformas 20-05-2021 y 11-05-2022) | DOF 11-08-2014 | Arts. 5, 7, 12, 13 | https://www.diputados.gob.mx/LeyesBiblio/ref/lansi.htm · https://www.diputados.gob.mx/LeyesBiblio/pdf/LANSI.pdf | V (historial); art. 7 = B |
+| F5 | Cámara de Diputados | LGEEPA (última reforma 19-01-2026) | DOF 28-01-1988 | Arts. 28, 30, 31, 35, 35 bis, 35 bis 1, 35 bis 2, 147 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LGEEPA.pdf | V |
+| F6 | Cámara de Diputados | REIA (última reforma 31-10-2014) | DOF 30-05-2000 | Arts. 11, 22, 33 | https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LGEEPA_MEIA_311014.pdf | V |
+| F7 | ASEA | "Trámites en materia de impacto ambiental" (listado de homoclaves) | página de 07-09-2017, vigente | 015-A/B/C, 024, 017, 038, 041 | https://www.gob.mx/asea/documentos/tramites-en-materia-de-impacto-ambiental | V |
+| F8 | gob.mx | Etiqueta institucional "Agencia de Seguridad, Energía y Ambiente" | — | Encabezados de página | (F7, F11, F17) | V |
+| F9 | DOF / ASEA | Acuerdo que simplifica tiempos de respuesta de trámites de la ASEA | DOF 26-11-2020 (vigor +10 días hábiles) | Art. 1.º, tablas c) y f); transitorio 2.º | https://dof.gob.mx/nota_detalle.php?codigo=5605872&fecha=26/11/2020 | V |
+| F10 | DOF / ASEA | Acuerdo de simplificación: elimina ASEA-00-026, -028 y -029 (firmado 16-10-2026) | **DOF 02-11-2026** | Arts. 1.º–5.º; transitorios | https://dof.gob.mx/nota_detalle.php?codigo=5802719&fecha=02/11/2026 | V |
+| F10b | DOF / ASEA | Acuerdos de simplificación | DOF 27-05-2025; 05-11-2025 | Homoclaves afectadas | https://dof.gob.mx/nota_detalle.php?codigo=5758327&fecha=27/05/2025 · https://dof.gob.mx/nota_detalle.php?codigo=5771951&fecha=05/11/2025 | V |
+| F11 | ASEA | Página "Guías" (actualizada el 24-02-2026) y PDF de guías 014, 015, 003, 005, 006 | PDF del 18-11-2025 | Objeto de la guía MIA ("no funge como instrumento normativo") | https://www.gob.mx/asea/acciones-y-programas/guias-420185 | V |
+| F12 | ASEA | Guía para la elaboración del ARSH | jul-2020 (re-publicada el 18-11-2025) | Num. 3 (definiciones), Tablas 26, 30 y 31, Anexo 6 (LOPA) | https://www.gob.mx/cms/uploads/attachment/file/1059308/002_GU_A_ARSH.pdf | V |
+| F13 | ASEA / DOF | Acuerdos de IP: estaciones de servicio (DOF 17-10-2017) y gas LP para carburación (DOF 24-01-2017) | 2017 | — | https://www.gob.mx/asea/acciones-y-programas/acuerdos-420143 · https://www.gob.mx/cms/uploads/attachment/file/1059235/240_ACUERDOS_-_ES_Exp.Publ._IP.pdf | V (listado) |
+| F14 | DOF / ASEA | NOM-023-ASEA-2026, estaciones de servicio de gasolina y diésel | **DOF 25-11-2026** | Num. 8.11.1; transitorios 1.º–8.º | https://dof.gob.mx/nota_detalle.php?codigo=5805253&fecha=25/11/2026 | V |
+| F15 | DOF / ASEA | Acuerdo de delegación a las Direcciones de Área de la UGI y la USIVI | **DOF 27-10-2026** | Puntos 5.º–8.º; considerandos | https://dof.gob.mx/nota_detalle.php?codigo=5802182&fecha=27/10/2026 | V |
+| F15b | DOF / ASEA | Abrogación de la delegación a la DGGOI | DOF 20-10-2026 | — | https://dof.gob.mx/nota_detalle.php?codigo=5801542&fecha=20/10/2026 | V (título) |
+| F16 | ASEA | Listado de DACG (fechas y últimas modificaciones) | página actualizada el 24-02-2026 | — | https://www.gob.mx/asea/acciones-y-programas/disposiciones-administrativas-de-caracter-general-420140 | V |
+| F17 | ASEA | "SASISOPA para actividades de expendio y distribución al público" (18 elementos; sujetos) | 10-08-2018 | Marco regulatorio y elementos | https://www.gob.mx/asea/acciones-y-programas/sasisopa-para-actividades-de-expendio-y-distribucion-al-publico | V |
+| F18 | ASEA | DACG SASISOPA Industrial (texto vigente) + Manual de Procedimientos Industrial | DOF 13-05-2016 / mod. 04-05-2020; manual 04-11-2024 | Arts. 11, 18–21; listado de homoclaves | https://www.gob.mx/cms/uploads/attachment/file/552807/DACG_s_SASISOPA_Insdutrial_Texto_Vigente.pdf · https://www.gob.mx/cms/uploads/attachment/file/1059382/076_Manual_de_Procedimientos_de_Conformaci_n_y_Autorizaci_n_de_SASISOPA_Industrial..pdf | V |
+| F19 | ASEA | Manual de Procedimientos SASISOPA Comercial (cita las DACG del 16-06-2017, arts. 8–12) + Guía 003 | 12-09-2025; guía del 18-11-2025 | Homoclaves 01-005, 006 y 007; plazos | https://www.gob.mx/cms/uploads/attachment/file/1022149/2025_09_12_MP_SASISOPA_Comercial.pdf · https://www.gob.mx/cms/uploads/attachment/file/1059309/003_GU_A_CONFORMACI_N_SASISOPA_EXPENDIO_SH.PDF | V |
+| F20 | ASEA | Guía para el Programa para la Prevención de Accidentes | PDF del 18-11-2025 | Num. 4.1–4.5 (ASEA-00-030) | https://www.gob.mx/cms/uploads/attachment/file/1059317/011_GU_A_PPA_SH.pdf | V |
+| F21 | DOF / SEMARNAT; Lexology | Simplificación de EIA de SEMARNAT; Ventanilla Electrónica Ambiental | DOF 01-04-2026; 11-09-2026 | — | https://dof.gob.mx/nota_detalle.php?codigo=5783845&fecha=01/04/2026 | B |
+| F22 | Medios y despachos | Iniciativa de nueva LGEEPA | 26-08-2026 | — | https://bmasf.mx/nueva-lgeepa-2026-iniciativa-cambios-proyectos-empresas/ | B (secundaria) |
+| F23 | ASEA | Blog: Informe Preventivo para Exploración y Extracción | s/f | Silencio en las fr. II y III | https://www.gob.mx/asea/articulos/blog-informe-preventivo-para-proyectos-de-exploracion-y-extraccion | B |
+| F24 | Despacho Pérez Martínez | Afirmativa ficta del IP (TFJA) | 19-10-2026 | — | https://perezmartinez.mx/2026/10/19/la-asea-no-resolvio-tu-informe-preventivo-a-tiempo-asi-opera-la-afirmativa-ficta-segun-el-tfja/ | B (secundaria) |
 
 ---
 
-## POR CONFIRMAR (pendientes antes de usar en un expediente)
+## POR CONFIRMAR
 
-1. **Acuerdo del DOF 02-11-2026** (eliminación de ASEA-00-026, -028 y -029): número de nota DOF, texto del art. 2.º, excepciones y transitorios. Solo hay fuentes secundarias.
-2. **Mapa exacto de homoclaves de la MIA:**
-   - si 015-B es Regional con AAR y si existe una Regional sin AAR (¿ASEA-00-024 vigente o histórica?);
-   - si los acuerdos de 2025 fusionaron o renombraron alguna. Revisar en catalogonacional.gob.mx.
-3. **Homoclaves vigentes del SASISOPA:** industrial (ASEA-00-021…029) y expendio/distribución (¿ASEA-01-005 y 01-006?), y el plazo de la **autorización**.
-4. **Fechas de emisión** de las guías re-publicadas "014" (MIA-P), "003" (SASISOPA expendio) y de la guía MIA-R. ¿Son versiones nuevas o solo re-publicaciones?
-5. **Guía oficial del ERA de la ASEA** (si existe) y **umbrales** de las zonas de alto riesgo y amortiguamiento (IDLH/TLV; 5 y 1.4 kW/m²; 1.0 y 0.5 psi).
-6. Si el **Acuerdo de IP para estaciones de servicio (DOF 17-10-2017)** se actualizará al cancelarse la NOM-005-ASEA-2016 por la NOM-023-ASEA-2026. Fecha exacta de entrada en vigor de la NOM-023 y su régimen de transición.
-7. **Delegación de facultades** vigente tras la abrogación del 20-10-2026: qué Dirección General firma las resoluciones de MIA, IP y SASISOPA.
-8. **Transitorio 19 de la reforma constitucional de 2013** y el articulado de la **LSH 2025** que remite a la ASEA (requisitos ASEA para obtener o mantener permisos de la CNE).
-9. Texto literal de la **LGEEPA**, arts. 3, 31, 35 y 35 bis, y del **REIA**, arts. 11, 12, 13, 22 y 33 (versión vigente al 09-12-2026).
-10. **Cuota 2026 de derechos** (LFD art. 194-H) para MIA-P, MIA-R e IP.
-11. **Competencia ASEA vs estados** en el impacto ambiental de las estaciones de servicio.
-12. Estatus legislativo de la **nueva LGEEPA** (dictamen o votación posterior a noviembre de 2026).
-13. **Alcance de este reporte:** fue imposible leer dof.gob.mx, gob.mx, diputados.gob.mx y catalogonacional.gob.mx porque esta sesión no tiene acceso a esos dominios. **Habilitarlos y re-verificar todo.**
+1. **Fichas de catalogonacional.gob.mx (CONAMER):** requisitos, costos y plazos "oficiales" de 015-A/B/C, 024, 041, 00-021/022 y 01-005/006/007. El sitio bloquea las descargas automáticas ("Access Denied"); **hay que revisarlas en un navegador**.
+2. **Cuota 2026 de derechos** (LFD art. 194-H y relativos) para MIA, IP y SASISOPA.
+3. **Plazo del ASEA-01-006** (conformación en distribución) y del **ASEA-00-030** (PPA).
+4. Si la ASEA **actualizará los Acuerdos de IP de 2017** al cancelarse la NOM-005-ASEA-2016 el 24-05-2027.
+5. **DACG aplicable al SASISOPA de distribución de gas natural por ducto.**
+6. Texto exacto de la **Ley ASEA, art. 7 fr. I** (solo verificado por buscador).
+7. **Afirmativa ficta del IP:** número de tesis o precedente del TFJA; postura escrita de la ASEA.
+8. Estatus de la **nueva LGEEPA** (dictamen y votación) y, si se aprueba, del nuevo reglamento de EIA.
+9. Competencia **ASEA vs. estados** en el impacto ambiental de las estaciones de servicio.
+10. **Causas reales de rechazo:** conviene obtener resolutivos y oficios de prevención de la ASEA (Gaceta Ecológica o transparencia) para tipificarlas. Hoy son solo secundarias.
 
 ---
 
 ## Versión para escuchar
 
-La ASEA es la Agencia Nacional de Seguridad Industrial y de Protección al Medio Ambiente del Sector Hidrocarburos. Nació con la reforma energética de 2013 y su ley de 2014, y depende de SEMARNAT. Para cualquier obra petrolera, de gas o de combustibles, la ASEA y no SEMARNAT evalúa el impacto ambiental.
+La ASEA es la Agencia Nacional de Seguridad Industrial y de Protección al Medio Ambiente del Sector Hidrocarburos. La creó la reforma energética de 2013, su ley es de 2014 y depende de SEMARNAT. La nueva Ley del Sector Hidrocarburos de marzo de 2025 confirmó que la ASEA sigue regulando la seguridad y el medio ambiente del sector.
 
-La Manifestación de Impacto Ambiental tiene dos modalidades. La particular es el caso normal. La regional es para proyectos grandes, conjuntos de obras o impactos acumulativos. Si el proyecto maneja sustancias por encima de los listados de actividades altamente riesgosas, la manifestación debe incluir un estudio de riesgo. La ASEA tiene sesenta días hábiles para resolver y puede ampliarlos. Cuando ya existen normas que regulan todos los impactos, como en las gasolineras urbanas, basta un Informe Preventivo, que se resuelve en veinte días hábiles.
+Para cualquier obra petrolera, de gas o de combustibles, la ASEA y no SEMARNAT evalúa el impacto ambiental. Hay cuatro trámites de manifestación: particular o regional, cada uno con o sin actividad altamente riesgosa. Todos se resuelven en ochenta y dos días naturales, con posibilidad de ampliación. Si hay actividad altamente riesgosa, la manifestación debe incluir un estudio de riesgo. Cuando ya hay normas que cubren todos los impactos, como en gasolineras y estaciones de carburación, basta un Informe Preventivo, que se responde en veinte días.
 
-Hay dos análisis de riesgo distintos. El Estudio de Riesgo Ambiental viene de la ley ambiental general y va dentro de la manifestación. El Análisis de Riesgo para el Sector Hidrocarburos viene de la ASEA, es la base del sistema de seguridad y se actualiza cada cinco años. Ambos usan HAZOP o "qué pasa si" para encontrar peligros, árboles de falla para estimar frecuencias, y programas como ALOHA o PHAST para trazar las zonas de alto riesgo y de amortiguamiento. La guía oficial vigente del análisis de riesgo es la de agosto de 2020.
+El estudio de riesgo nace de la ley ambiental. El Análisis de Riesgo para el Sector Hidrocarburos nace de la ASEA y la nueva norma de gasolineras pide actualizarlo cada cinco años. Su guía oficial, de julio de 2020, admite HAZOP, "qué pasa si", árboles de falla y LOPA. Fija viento de uno punto cinco metros por segundo, y umbrales de cinco y uno punto cuatro kilovatios por metro cuadrado, y de uno y medio psi, para las zonas de alto riesgo y amortiguamiento.
 
-El SASISOPA es el sistema de gestión obligatorio de dieciocho elementos, desde la política hasta los informes de desempeño. Primero se registra su conformación por empresa y luego se autoriza su implementación por instalación. Las gasolineras, el gas LP y el gas natural de expendio siguen las disposiciones de 2017. Las actividades industriales siguen las de 2016.
+El SASISOPA es el sistema de gestión obligatorio de dieciocho elementos. Primero se registra la conformación por empresa y luego se autoriza la implementación por instalación. Las gasolineras y el gas de expendio siguen las reglas de 2017; la industria pesada, las de 2016.
 
-Lo nuevo es esto. En 2025 llegaron la Ley del Sector Hidrocarburos, la Comisión Nacional de Energía y dos acuerdos de simplificación de la ASEA. En noviembre de 2026 se publicó la nueva norma de gasolineras, que sustituye a la de 2016. También se reporta que se eliminaron tres informes del SASISOPA, dato aún por confirmar en el Diario Oficial. La nueva ley ambiental sigue siendo solo una iniciativa.
+Lo más nuevo: el 2 de noviembre de 2026 la ASEA eliminó tres informes del SASISOPA, pero el informe anual sigue. El 25 de noviembre salió la NOM-023 de gasolineras, que entra en vigor en mayo de 2027. Además, todas las guías se re-publicaron con ligas nuevas.
