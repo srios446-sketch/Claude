@@ -8,7 +8,8 @@ import sinteticos as S
 from omega.cli import main
 from omega.expediente.modelo import Expediente
 from omega.validador import REGISTRO, compuerta
-from omega.validador.calendario import primer_tercio, sumar_dias
+from omega.validador.calendario import avisos_calendario, dias_inhabiles_por_defecto, primer_tercio, sumar_dias
+from omega.validador.reglas_verificadas import nivel_lfd
 from omega.validador.tramite import Tramite
 
 NOMBRE = S.NOMBRE
@@ -62,8 +63,11 @@ SIM = {"escenarios": [{"tipo": "peor_caso"}, {"tipo": "mas_probable", "porcentaj
        "toxico_umbrales": ["IDLH", "TLV8h"], "viento_ms": 1.5, "estabilidad": "F", "tnt_porcentaje": 10}
 
 
+LFD_MIN = {"lfd_anp": False, "lfd_custf": False, "lfd_sustancia_altamente_riesgosa": False}
+
+
 def hacer_tr(**kw) -> Tramite:
-    base = {"homoclave": "ASEA-00-015-A", "modalidad": "particular", "con_aar": False, "fecha_ingreso": ING,
+    base = {"homoclave": "ASEA-00-015-A", "modalidad": "particular", "con_aar": False, "fecha_ingreso": ING, **LFD_MIN,
             "pago": {"comprobante": "pago-ficticio", "ejercicio": 2027, "nivel": 1, "monto": 1.0,
                      "modalidad": "particular", "fuente_cuota": "Anexo 19 RMF 2027 (ficticio)"},
             "firmas": FIRMAS,
@@ -308,3 +312,47 @@ def test_cli_validar(tmp_path, capsys):
     (carpeta / "memoria.md").write_text(DOC + "{{ x }}\n", encoding="utf-8")
     assert main(["validar", "--instrumento", "MIA", "--carpeta", str(carpeta), "--json"]) == 1
     assert main(["validar", "--instrumento", "MIA", "--carpeta", str(tmp_path / "no")]) == 2
+
+
+def test_dias_habiles_saltan_inhabiles():
+    # 2026-04-01 (mié) + 1 día hábil: jue 2 y vie 3 son inhábiles (Semana Santa), sáb/dom → lun 6
+    assert sumar_dias(date(2026, 4, 1), 1, "habiles", dias_inhabiles_por_defecto()) == date(2026, 4, 6)
+    assert sumar_dias(date(2026, 4, 1), 1, "habiles", set()) == date(2026, 4, 2)
+
+
+def test_calendario_avisa_anio_sin_datos_y_por_confirmar():
+    assert any("sin datos" in a and "2028" in a for a in avisos_calendario(date(2028, 1, 3), date(2028, 2, 1)))
+    assert any("POR CONFIRMAR" in a and "2026-04-02" in a for a in avisos_calendario(date(2026, 4, 1), date(2026, 4, 10)))
+    assert not any("sin datos" in a for a in avisos_calendario(date(2026, 5, 6), date(2026, 5, 8)))
+
+
+@pytest.mark.parametrize("crit,nivel", [((False, False, False), 1), ((True, False, False), 2),
+                                        ((True, True, False), 2), ((True, True, True), 3)])
+def test_nivel_lfd_tablas_a_b(crit, nivel):
+    assert nivel_lfd(*crit) == nivel
+
+
+def test_nivel_lfd_faltante_no_se_asume():
+    assert nivel_lfd(True, None, False) is None
+
+
+def test_r16_nivel_declarado_distinto_falla(tmp_path):
+    pago = {"comprobante": "p", "ejercicio": 2027, "nivel": 1, "monto": 1.0, "modalidad": "particular", "fuente_cuota": "x"}
+    crit = {"lfd_anp": True, "lfd_custf": False, "lfd_sustancia_altamente_riesgosa": True}  # 3+1+3=7 → 2
+    r = evaluar("R16", tr=hacer_tr(pago=pago, **crit), tmp=tmp_path)
+    assert r.estado == "FALLA" and "calculado 2" in r.evidencia
+    r = evaluar("R16", tr=hacer_tr(pago={**pago, "nivel": 2}, **crit), tmp=tmp_path)
+    assert r.estado == "PASA"
+    r = evaluar("R16", tr=hacer_tr(pago={**pago, "nivel": 2}, lfd_custf=None), tmp=tmp_path)
+    assert r.estado == "FALLA" and "faltan criterios" in r.evidencia
+
+
+def test_plazo_del_promovente_no_se_alarga_con_inhabil_dudoso():
+    """Un inhábil POR CONFIRMAR (2-abr-2026) alarga el plazo de la autoridad, pero no el del promovente."""
+    from omega.validador.calendario import calcular_calendario, dias_inhabiles_por_defecto
+    from datetime import date
+    tr = hacer_tr(fecha_ingreso=date(2026, 3, 30), fecha_notificacion_prevencion=date(2026, 3, 30))
+    hitos = {h.nombre: h.limite for h in calcular_calendario("MIA", tr, dias_inhabiles_por_defecto())}
+    assert date(2026, 4, 2) in dias_inhabiles_por_defecto()
+    subsanar = hitos["Fecha límite para subsanar la prevención"]
+    assert subsanar == date(2026, 4, 6)  # 31-mar, 1, 2, 3, 6-abr: los días dudosos cuentan como hábiles

@@ -70,6 +70,10 @@ class Tramite(B):
     homoclave: str | None = None
     modalidad: Literal["particular", "regional"] | None = None
     con_aar: bool | None = None            # actividad altamente riesgosa
+    # criterios LFD 194-H Tabla A (None = no está en el expediente; no se asume)
+    lfd_anp: bool | None = None            # obras o actividades en ANP federal
+    lfd_custf: bool | None = None          # requiere autorización de cambio de uso de suelo forestal
+    lfd_sustancia_altamente_riesgosa: bool | None = None
     regimen_sasisopa: Literal["industrial_registro", "industrial_autorizacion", "comercial"] | None = None
     # fechas del procedimiento
     fecha_ingreso: date | None = None

@@ -2,17 +2,51 @@
 
 from __future__ import annotations
 
+import json
 import math
 from dataclasses import dataclass
 from datetime import date, timedelta
+from functools import cache
+from pathlib import Path
 from typing import Literal
 
 Tipo = Literal["habiles", "naturales"]
 
 
+@cache
+def _datos() -> dict:
+    return json.loads((Path(__file__).with_name("dias_inhabiles.json")).read_text(encoding="utf-8"))
+
+
+def _fechas(anio: int) -> list[dict]:
+    return _datos().get(str(anio), [])
+
+
 def dias_inhabiles_por_defecto() -> set[date]:
-    """Los inhábiles oficiales del año son configuración del trámite (Tramite.dias_inhabiles): POR CONFIRMAR."""
-    return set()
+    """Inhábiles de dias_inhabiles.json (incluye los marcados POR CONFIRMAR; ver `avisos_calendario`)."""
+    return {date.fromisoformat(x["fecha"]) for k in _datos() if k.isdigit() for x in _fechas(int(k))}
+
+
+def dias_inhabiles_firmes() -> set[date]:
+    """Solo inhábiles con fuente firme. Para plazos que corren contra el promovente: un día dudoso cuenta como
+    hábil, así la fecha límite sale antes y nunca después de la real."""
+    return {date.fromisoformat(x["fecha"]) for k in _datos() if k.isdigit() for x in _fechas(int(k))
+            if "POR CONFIRMAR" not in x["motivo"]}
+
+
+def avisos_calendario(inicio: date, fin: date) -> list[str]:
+    """Qué parte del cómputo inicio→fin no es firme: año sin datos, inhábiles POR CONFIRMAR, pendientes del año."""
+    out = []
+    for a in range(inicio.year, fin.year + 1):
+        if not _fechas(a):
+            out.append(f"sin datos de días inhábiles para {a}: solo se excluyen sábados y domingos")
+        elif f"pendiente_{a}" in _datos():
+            out.append(f"{a}: {_datos()[f'pendiente_{a}']}")
+        dud = [x["fecha"] for x in _fechas(a) if "POR CONFIRMAR" in x["motivo"]
+               and inicio < date.fromisoformat(x["fecha"]) <= fin and date.fromisoformat(x["fecha"]).weekday() < 5]
+        if dud:
+            out.append("cómputo depende de inhábiles POR CONFIRMAR: " + ", ".join(dud))
+    return out
 
 
 def es_habil(d: date, inhabiles: set[date]) -> bool:
@@ -108,6 +142,15 @@ def calcular_calendario(instrumento: str, tramite, inhabiles: set[date] | None =
     if not t.fecha_ingreso:
         return out
     ing = t.fecha_ingreso
+
+    def H(nombre, inicio, n, tp, fund, nota="", promovente=False):
+        # plazo del promovente con calendario por defecto: días dudosos cuentan como hábiles (fecha más temprana)
+        # atajo: si el trámite declara a mano un día dudoso, aquí también se quita; mejorar si pasa en la práctica
+        dudosos = dias_inhabiles_por_defecto() - dias_inhabiles_firmes()
+        lim = sumar_dias(inicio, n, tp, (inhabiles or set()) - dudosos if promovente else inhabiles)
+        av = avisos_calendario(inicio, lim) if tp == "habiles" else []
+        return Hito(nombre, lim, tp, fund, nota + (" — AVISO: " + "; ".join(av) if av else ""))
+
     reg = regimen_de(instrumento, hc, t.regimen_sasisopa)
 
     plazo = PLAZO_RESOLUCION_HOMOCLAVE.get(hc or "")
@@ -115,43 +158,36 @@ def calcular_calendario(instrumento: str, tramite, inhabiles: set[date] | None =
         plazo = PLAZO_RESOLUCION_REGIMEN[reg]
     if plazo:
         n, tp, fund = plazo
-        out.append(Hito("Fecha límite de resolución", sumar_dias(ing, n, tp, inhabiles), tp, fund,
-                        f"{n} días {tp}; sin resolución → negativa ficta (LFPA 17)"))
-    # prevención
+        out.append(H("Fecha límite de resolución", ing, n, tp, fund,
+                     f"{n} días {tp}; sin resolución → negativa ficta (LFPA 17)"))
     if reg:
         n = PREVENCION_EMITIR[reg]
-        out.append(Hito("Fecha límite para que la autoridad prevenga", sumar_dias(ing, n, "habiles", inhabiles),
-                        "habiles", "DACG art. 9/18", f"{n} días hábiles (unidad 'días' = hábiles, LFPA 28)"))
+        out.append(H("Fecha límite para que la autoridad prevenga", ing, n, "habiles", "DACG art. 9/18",
+                     f"{n} días hábiles (unidad 'días' = hábiles, LFPA 28)"))
     elif plazo and plazo[1] == "naturales":
         n = primer_tercio(plazo[0])
-        out.append(Hito("Fecha límite para que la autoridad prevenga (primer tercio)",
-                        sumar_dias(ing, n, "naturales", inhabiles), "naturales", "LFPA 17-A párr. 2",
-                        f"primer tercio de {plazo[0]} naturales = {n}; base del cómputo POR CONFIRMAR (ficha CNARTyS)"))
+        out.append(H("Fecha límite para que la autoridad prevenga (primer tercio)", ing, n, "naturales",
+                     "LFPA 17-A párr. 2",
+                     f"primer tercio de {plazo[0]} naturales = {n}; base del cómputo POR CONFIRMAR (ficha CNARTyS)"))
     if t.fecha_notificacion_prevencion:
         n = max(t.plazo_subsanar_otorgado_dias or 0, PREVENCION_SUBSANAR.get(reg or "", LFPA_MIN_SUBSANAR),
                 LFPA_MIN_SUBSANAR)
-        out.append(Hito("Fecha límite para subsanar la prevención",
-                        sumar_dias(t.fecha_notificacion_prevencion, n, "habiles", inhabiles), "habiles",
-                        "LFPA 17-A / DACG", f"{n} días hábiles desde la notificación; si no, desechamiento"))
-    # información adicional (MIA)
+        out.append(H("Fecha límite para subsanar la prevención", t.fecha_notificacion_prevencion, n, "habiles",
+                     "LFPA 17-A / DACG", f"{n} días hábiles desde la notificación; si no, desechamiento", promovente=True))
     if instrumento == "MIA":
         base = t.fecha_integracion or ing
-        out.append(Hito("Integración del expediente", sumar_dias(ing, MIA_INTEGRACION, "habiles", inhabiles),
-                        "habiles", "REIA 21; LGEEPA 35", "≤ 10 días"))
-        out.append(Hito("Fecha límite para solicitar información adicional",
-                        sumar_dias(base, MIA_INFO_ADICIONAL, "habiles", inhabiles), "habiles", "REIA 22",
-                        "una sola vez, ≤ 40 días de integrado"))
+        out.append(H("Integración del expediente", ing, MIA_INTEGRACION, "habiles", "REIA 21; LGEEPA 35", "≤ 10 días"))
+        out.append(H("Fecha límite para solicitar información adicional", base, MIA_INFO_ADICIONAL, "habiles",
+                     "REIA 22", "una sola vez, ≤ 40 días de integrado"))
         if t.fecha_solicitud_info_adicional:
-            s = t.fecha_solicitud_info_adicional
+            s_ = t.fecha_solicitud_info_adicional
             for k in (30, 45, 55):
-                out.append(Hito(f"Alerta {k} días de información adicional", sumar_dias(s, k, "habiles", inhabiles),
-                                "habiles", "REIA 22; LFPA 60", "caducidad a los 60"))
-            out.append(Hito("Caducidad por no entregar información adicional",
-                            sumar_dias(s, MIA_SUSPENSION_MAX, "habiles", inhabiles), "habiles",
-                            "REIA 22; LFPA 60", "60 días"))
+                out.append(H(f"Alerta {k} días de información adicional", s_, k, "habiles", "REIA 22; LFPA 60",
+                             "caducidad a los 60", promovente=True))
+            out.append(H("Caducidad por no entregar información adicional", s_, MIA_SUSPENSION_MAX, "habiles",
+                         "REIA 22; LFPA 60", "60 días", promovente=True))
     if t.fecha_observaciones and reg in OBSERVACIONES:
         _, resp = OBSERVACIONES[reg]
-        out.append(Hito("Fecha límite para responder observaciones",
-                        sumar_dias(t.fecha_observaciones, resp, "habiles", inhabiles), "habiles",
-                        "DACG Ind. 20 / Com. 11", f"{resp} días hábiles; si no, negativa"))
+        out.append(H("Fecha límite para responder observaciones", t.fecha_observaciones, resp, "habiles",
+                     "DACG Ind. 20 / Com. 11", f"{resp} días hábiles; si no, negativa", promovente=True))
     return sorted(out, key=lambda h: h.limite)

@@ -7,7 +7,7 @@ from datetime import date
 
 from . import catalogo as cat
 from .base import (Contexto, Estado, Resultado, Severidad as S, TODOS, falla, no_aplica, pasa, regla)
-from .calendario import (LFPA_MIN_SUBSANAR, MIA_INFO_ADICIONAL, MIA_INTEGRACION, MIA_PRORROGA_MAX,
+from .calendario import (avisos_calendario, LFPA_MIN_SUBSANAR, MIA_INFO_ADICIONAL, MIA_INTEGRACION, MIA_PRORROGA_MAX,
                          MIA_SUSPENSION_MAX, OBSERVACIONES, PLAZO_RESOLUCION_HOMOCLAVE,
                          PLAZO_RESOLUCION_REGIMEN, PREVENCION_EMITIR, PREVENCION_SUBSANAR,
                          calcular_calendario, dias_entre, primer_tercio, regimen_de, sumar_dias)
@@ -83,7 +83,9 @@ def r03(ctx: Contexto) -> Resultado:
         return no_aplica("sin plazo declarado ni fecha de ingreso para verificar")
     if t.fecha_ingreso:
         lim = sumar_dias(t.fecha_ingreso, n, tipo, ctx.inhabiles)
-        return pasa(f"{n} días {tipo} ({fund}); límite de resolución {_fmt(lim)}")
+        av = avisos_calendario(t.fecha_ingreso, lim) if tipo == "habiles" else []
+        return pasa(f"{n} días {tipo} ({fund}); límite de resolución {_fmt(lim)}"
+                    + (f" (AVISO calendario: {'; '.join(av)})" if av else ""))
     return pasa(f"{n} días {tipo} ({fund}) coincide con lo declarado")
 
 
@@ -369,15 +371,30 @@ def r15(ctx: Contexto) -> Resultado:
 
 
 # ------------------------------------------------------------------ R16 pago LFD
-@regla("R16", "Pago LFD 194-H con comprobante, nivel, modalidad y cuota del año de ingreso", {"MIA"}, S.P1,
-       "LFD art. 194-H (H1 reglas 16); la lógica de puntaje de Tablas A/B no está en la base: nivel NO recalculado")
+def nivel_lfd(anp: bool | None, custf: bool | None, sar: bool | None) -> int | None:
+    """LFD 194-H Tablas A y B: No=1, Sí=3, se suman; 3 → 1 (a), 5-7 → 2 (b), 9 → 3 (c). None si falta un criterio."""
+    if None in (anp, custf, sar):
+        return None
+    suma = sum(3 if x else 1 for x in (anp, custf, sar))
+    return 1 if suma == 3 else 3 if suma == 9 else 2
+
+
+@regla("R16", "Pago LFD 194-H con comprobante, nivel (Tablas A/B), modalidad y cuota del año de ingreso", {"MIA"}, S.P1,
+       "LFD art. 194-H, Tablas A y B (lfd_194H_tablas.md); cuota: Anexo 19 RMF vigente al pagar, POR CONFIRMAR")
 def r16(ctx: Contexto) -> Resultado:
     p, t = ctx.tramite.pago, ctx.tramite
     prob: list[str] = []
     if not p.comprobante:
         prob.append("falta comprobante de pago")
+    faltan = [n for n, v in (("lfd_anp", t.lfd_anp), ("lfd_custf", t.lfd_custf),
+                             ("lfd_sustancia_altamente_riesgosa", t.lfd_sustancia_altamente_riesgosa)) if v is None]
+    calc = nivel_lfd(t.lfd_anp, t.lfd_custf, t.lfd_sustancia_altamente_riesgosa)
+    if faltan:
+        prob.append("nivel no calculable, faltan criterios de la Tabla A: " + ", ".join(faltan))
     if p.nivel is None:
         prob.append("falta nivel (1-3) de la Tabla A/B")
+    elif calc is not None and p.nivel != calc:
+        prob.append(f"nivel declarado {p.nivel} ≠ nivel calculado {calc} (Tablas A/B)")
     if p.modalidad is None:
         prob.append("falta modalidad (particular/regional) del pago")
     elif t.modalidad and p.modalidad != t.modalidad:
@@ -390,7 +407,8 @@ def r16(ctx: Contexto) -> Resultado:
     if not p.fuente_cuota:
         prob.append("falta la fuente de la cuota (Anexo 19 RMF vigente al día de pago)")
     return falla("; ".join(prob)) if prob else pasa(
-        f"pago nivel {p.nivel} {p.modalidad} ejercicio {p.ejercicio} con fuente {p.fuente_cuota}; nivel no recalculado")
+        f"pago nivel {p.nivel} = calculado; {p.modalidad} ejercicio {p.ejercicio} con fuente {p.fuente_cuota}; "
+        "monto/cuota del año POR CONFIRMAR contra el Anexo 19 RMF")
 
 
 # ------------------------------------------------------------------ R17 entregables Guía MIA-P

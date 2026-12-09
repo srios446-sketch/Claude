@@ -162,8 +162,9 @@ def t08(ctx: Contexto) -> Resultado:
     h = calcular_calendario(ctx.instrumento, ctx.tramite, ctx.inhabiles)
     if not any(x.nombre.startswith("Fecha límite de resolución") for x in h):
         return Resultado(Estado.ADVERTENCIA, "no hay plazo de resolución verificado para esta homoclave/régimen")
-    return pasa(f"{len(h)} hito(s); resolución el " +
-                next(x.limite.isoformat() for x in h if x.nombre.startswith("Fecha límite de resolución")))
+    res = next(x for x in h if x.nombre.startswith("Fecha límite de resolución"))
+    av = res.nota.partition(" — AVISO: ")[2]
+    return pasa(f"{len(h)} hito(s); resolución el {res.limite.isoformat()}" + (f" (AVISO calendario: {av})" if av else ""))
 
 
 @regla("T09", "Expediente completo (campos obligatorios del instrumento)", TODOS, S.P1,
