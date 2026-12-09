@@ -1,0 +1,45 @@
+{
+  "nota": "Acuerdo propio de ASEA con sus dias inhabiles NO localizado (2026 ni 2027). Las fechas 2026 de SEMARNAT [S3] aplican a 'organos administrativos desconcentrados' sin nombrar a ASEA: su aplicacion a ASEA es POR CONFIRMAR. Sabados y domingos son siempre inhabiles (LFPA 28 [S1]) y no se listan. 2027: no existe acuerdo ASEA ni SEMARNAT para 2027 salvo 1-6 enero 2027 del acuerdo SEMARNAT 2026; solo se da lo legal fijo. LFPA 28 (5-feb, 21-mar, 20-nov) y LFT 74 (lunes movidos) difieren: se listan ambos, la practica SEMARNAT usa el lunes LFT.",
+  "2026": [
+    {"fecha": "2026-01-01", "motivo": "Año Nuevo (LFPA 28; LFT 74 fr. I)", "fuente": "S1; S2"},
+    {"fecha": "2026-02-02", "motivo": "Primer lunes de febrero, conmemoracion 5 feb (LFT 74 fr. II); SEMARNAT lo declara inhabil", "fuente": "S2; S3"},
+    {"fecha": "2026-02-05", "motivo": "5 de febrero literal (LFPA 28). Contradice LFT 74 (lunes 2-feb): POR CONFIRMAR para ASEA", "fuente": "S1"},
+    {"fecha": "2026-03-16", "motivo": "Tercer lunes de marzo, conmemoracion 21 mar (LFT 74 fr. III); SEMARNAT lo declara inhabil", "fuente": "S2; S3"},
+    {"fecha": "2026-04-02", "motivo": "Jueves Santo - solo acuerdo SEMARNAT, aplicacion a ASEA POR CONFIRMAR", "fuente": "S3"},
+    {"fecha": "2026-04-03", "motivo": "Viernes Santo - solo acuerdo SEMARNAT, aplicacion a ASEA POR CONFIRMAR", "fuente": "S3"},
+    {"fecha": "2026-05-01", "motivo": "Dia del Trabajo (LFPA 28; LFT 74 fr. IV)", "fuente": "S1; S2"},
+    {"fecha": "2026-05-05", "motivo": "5 de mayo (LFPA 28; no esta en LFT 74; SEMARNAT lo declara inhabil)", "fuente": "S1; S3"},
+    {"fecha": "2026-09-16", "motivo": "Independencia (LFPA 28; LFT 74 fr. V)", "fuente": "S1; S2"},
+    {"fecha": "2026-11-02", "motivo": "Dia de Muertos - solo acuerdo SEMARNAT, aplicacion a ASEA POR CONFIRMAR", "fuente": "S3"},
+    {"fecha": "2026-11-16", "motivo": "Tercer lunes de noviembre, conmemoracion 20 nov (LFT 74 fr. VI); SEMARNAT lo declara inhabil", "fuente": "S2; S3"},
+    {"fecha": "2026-11-20", "motivo": "20 de noviembre literal (LFPA 28). Contradice LFT 74 (lunes 16-nov): POR CONFIRMAR para ASEA", "fuente": "S1"},
+    {"fecha": "2026-12-21", "motivo": "Periodo vacacional SEMARNAT 21-dic-2026 a 06-ene-2027 (aplicacion a ASEA POR CONFIRMAR)", "fuente": "S3"},
+    {"fecha": "2026-12-22", "motivo": "Periodo vacacional SEMARNAT", "fuente": "S3"},
+    {"fecha": "2026-12-23", "motivo": "Periodo vacacional SEMARNAT", "fuente": "S3"},
+    {"fecha": "2026-12-24", "motivo": "Periodo vacacional SEMARNAT", "fuente": "S3"},
+    {"fecha": "2026-12-25", "motivo": "Navidad (LFPA 28; LFT 74 fr. VIII); tambien en SEMARNAT", "fuente": "S1; S2; S3"},
+    {"fecha": "2026-12-28", "motivo": "Periodo vacacional SEMARNAT", "fuente": "S3"},
+    {"fecha": "2026-12-29", "motivo": "Periodo vacacional SEMARNAT", "fuente": "S3"},
+    {"fecha": "2026-12-30", "motivo": "Periodo vacacional SEMARNAT", "fuente": "S3"},
+    {"fecha": "2026-12-31", "motivo": "Periodo vacacional SEMARNAT", "fuente": "S3"}
+  ],
+  "2027": [
+    {"fecha": "2027-01-01", "motivo": "Año Nuevo (LFPA 28; LFT 74 fr. I; tambien SEMARNAT)", "fuente": "S1; S2; S3"},
+    {"fecha": "2027-01-04", "motivo": "Periodo vacacional SEMARNAT hasta 06-ene-2027 (aplicacion a ASEA POR CONFIRMAR)", "fuente": "S3"},
+    {"fecha": "2027-01-05", "motivo": "Periodo vacacional SEMARNAT", "fuente": "S3"},
+    {"fecha": "2027-01-06", "motivo": "Periodo vacacional SEMARNAT", "fuente": "S3"},
+    {"fecha": "2027-02-01", "motivo": "Primer lunes de febrero (LFT 74 fr. II) - calculado del calendario, sin acuerdo 2027 que lo confirme", "fuente": "S2"},
+    {"fecha": "2027-02-05", "motivo": "5 de febrero literal (LFPA 28); contradice LFT 74 (lunes 1-feb): POR CONFIRMAR", "fuente": "S1"},
+    {"fecha": "2027-03-15", "motivo": "Tercer lunes de marzo (LFT 74 fr. III) - calculado, sin acuerdo 2027", "fuente": "S2"},
+    {"fecha": "2027-05-05", "motivo": "5 de mayo (LFPA 28)", "fuente": "S1"},
+    {"fecha": "2027-09-16", "motivo": "Independencia (LFPA 28; LFT 74 fr. V)", "fuente": "S1; S2"},
+    {"fecha": "2027-11-15", "motivo": "Tercer lunes de noviembre (LFT 74 fr. VI) - calculado, sin acuerdo 2027", "fuente": "S2"}
+  ],
+  "no_laborables_fin_de_semana_2027": "1-may (sab), 21-mar (dom), 20-nov (sab), 25-dic (sab) caen en fin de semana: ya inhabiles; no se agregan dias.",
+  "pendiente_2027": "POR CONFIRMAR: acuerdo ASEA/SEMARNAT 2027 (Semana Santa 2027, 2-nov-2027, periodos vacacionales). Se publicara en DOF segun LFPA 28 (acuerdo del titular).",
+  "fuentes": [
+    {"id": "S1", "doc": "Ley Federal de Procedimiento Administrativo, art. 28 (ultima reforma DOF 14-11-2025)", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPA.pdf", "consultado": "2026-12-09"},
+    {"id": "S2", "doc": "Ley Federal del Trabajo, art. 74 (ultima reforma DOF 14-05-2026)", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf", "consultado": "2026-12-09"},
+    {"id": "S3", "doc": "Acuerdo SEMARNAT dias inhabiles 2026 y enero 2027 (organos desconcentrados, sin nombrar a ASEA), DOF 28-01-2026 (leido via resumen del WebFetch, no en texto integro)", "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778979&fecha=28%2F01%2F2026", "consultado": "2026-12-09"}
+  ]
+}
