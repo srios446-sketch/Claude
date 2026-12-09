@@ -8,7 +8,7 @@
 
 ## Reporte de auditoría
 ### Veredicto
-**A) Re-auditoría H1 — Estado:** FALLA · **Confianza:** alta · **Bloqueadores (P1):** 3 (uno por punto; los tres se corrigieron solo en parte)
+**A) Re-auditoría H1 — Estado:** FALLA · **Confianza:** alta · **Bloqueadores (P1):** 3 (uno por punto; los tres se corrigieron solo en parte). **Superado por la "Verificación final A" al final de este reporte: PASA.**
 **B) Estructura MIA — Estado:** FALLA · **Confianza:** alta · **Bloqueadores (P1):** 2
 
 ### A. Estado de los 3 P1
@@ -97,3 +97,30 @@ Revisadas 9; fallidas 2.
 
 ### Recomendación
 **PEDIR CAMBIOS.** A: tres correcciones puntuales (admision:41, admision:61, pipeline_MIA:13/179 + resumen:5) cierran los P1. B: renumerar `estructura.json` a la numeración de la guía 014, agregar los subapartados faltantes y quitar el POR CONFIRMAR.
+
+---
+
+## Verificación final A (09-12-2026, después de las correcciones del orquestador)
+
+**Estado:** PASA · **Confianza:** alta · **Bloqueadores (P0/P1 abiertos):** 0
+**Alcance:** solo los residuales A-1 a A-3 y A-4, más un grep en `omega-asea/` (excluida `cero_rechazos/`) de "ficta", "primer tercio", "reportaría", "requerirse resolución", "plazo de resolución", "Derechos 202x", "cuota 202x" y "RMF Anexo". La parte B no se tocó.
+
+| Residual | Ubicación | Estado | Texto actual (resumen) |
+|---|---|---|---|
+| A-1 ficta | `admision_y_rechazo.md:10` | CERRADO | Negativa ficta en los tres + excepción IP 00-041 totalmente regulado por NOM: 20 días, efecto positivo (REIA 33). Coincide con REIA.txt l.1095 y l.1117-1121 |
+| A-1 ficta | `admision_y_rechazo.md:61` | CERRADO | Misma excepción en la sección 1 (que incluye 00-041) |
+| A-1 ficta | `admision_y_rechazo.md:153` | CERRADO | La versión para escuchar incluye la excepción |
+| A-2 prevención | `admision_y_rechazo.md:41` | CERRADO | Primer tercio del plazo de resolución; 10 días hábiles "solo de no requerirse resolución alguna". Se eliminó "reportaría" |
+| A-4 paráfrasis | `matriz_legal.md:38` | CERRADO | "solo de no requerirse resolución alguna" (LFPA_vig.txt l.362-363) + regla por homoclave |
+| A-4 paráfrasis | `02_cursos/cursos_e_instructivos.md:45`, `:124` | CERRADO | "solo de no requerirse resolución alguna" |
+| A-3 cuotas | `pipeline_MIA.md:13` | CERRADO | "Derechos (LFD 194-H)", sin año; cuota del año POR CONFIRMAR en el Anexo 19 RMF |
+| A-3 cuotas | `pipeline_MIA.md:179` | CERRADO | F9: "cuotas según Anexo 19 de la RMF vigente al pagar". Desapareció la contradicción con el "Anexo 4" |
+| A-3 cuotas | `03_pipelines/resumen.md:5` | CERRADO | "Derechos (texto LFD; cuota del año POR CONFIRMAR en Anexo 19 RMF vigente al pagar)" |
+
+**Grep de contradicciones residuales: ninguna contradice las reglas corregidas.** Restos no bloqueantes:
+- → **[P2]** `matriz_legal.md:38` y `admision_y_rechazo.md:41` todavía dicen "≈ 28 días". Por LFPA 17-A, la fracción se computa como día completo: escribir "28 días naturales (si la base es 82 naturales; base POR CONFIRMAR)". Los cursos `:45,124` no transcriben "Salvo que en una disposición de carácter general se disponga otro plazo"; remiten a 05_legal, que sí aplica la regla por homoclave.
+- → **[P2]** `fundamentos.md:117` y `:356` siguen fundando el IP en un criterio del TFJA [B] con POR CONFIRMAR, en lugar del REIA 33 [V]. No es contradictorio, pero su fundamento es más débil que el de matriz y admision.
+- → **[P3]** `fundamentos.md:118,351` e `insumos.md:364,474` dicen "cuota 2026 POR CONFIRMAR". Es coherente con la regla (no da montos como cuota del año); conviene cambiarlo a "cuota del año (Anexo 19 RMF)".
+- → **[P3]** `matriz_legal.md:161`: "en los tres trámites, negativa ficta" es correcto (el IP no es uno de los tres), pero falta mencionar la excepción del IP, como sí hace admision:153.
+
+**Veredicto A: PASA.** Los 3 P1 del H1 están cerrados con evidencia y no queda ninguna mención contradictoria. **Veredicto B: sin cambio (FALLA, pendiente del constructor).**

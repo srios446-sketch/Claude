@@ -47,10 +47,18 @@ def mia(tmp_path_factory):
 def test_estructura_ocho_capitulos():
     est = cargar_estructura()
     assert [c["numero"] for c in est["capitulos"]] == ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
+    ids = {s["id"]: s for c in est["capitulos"] for s in c["subapartados"]}
+    for i in ("II.5.2", "III.1", "III.11", "IV.3", "IV.4", "V.5", "VI.5", "VII.4", "VIII.1.1.VP", "VIII.1.6", "VIII.1.5.e"):
+        assert i in ids, i
+    assert ids["II.5.2"]["aplica_si"] and "VIII.1.5" in ids["VIII.1.5"]["fundamento"]
+    for i in ("III.5", "III.6", "III.8", "IV.1", "VIII.1.1", "VIII.1.2", "I.1.4"):  # mixtos o HITL, nunca solo expediente
+        assert "responsable" in ids[i], i
+    assert "POR CONFIRMAR" not in json.dumps(est)
     for c in est["capitulos"]:
         for s in c["subapartados"]:
             assert s["fuente"] in ("expediente", "capa oficial", "HITL") and s["fundamento"]
-            assert (s["fuente"] == "expediente") == ("responsable" not in s)
+            assert "responsable" in s or s["fuente"] == "expediente"
+            assert ("pendiente" in s) <= (s["fuente"] == "expediente")
 
 
 def test_genera_todo_y_nombre_identico(mia):
@@ -84,7 +92,7 @@ def test_hitl_marcadas_y_listadas_en_reporte(mia):
     assert len(mia["hitl"]) >= 20
     for h in mia["hitl"]:
         assert f"| {h['id']} |" in rep
-    assert not re.search(r"\| (I\.1|II\.4|VIII\.1) \|", rep)  # lo que sale del expediente no es HITL
+    assert not re.search(r"\| (I\.1\.1|I\.2\.2|II\.5\.1) \|", rep)  # lo que sale del expediente no es HITL
 
 
 def test_leopold_celdas_vacias(mia):

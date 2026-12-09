@@ -197,6 +197,10 @@ def test_cli_h3(exp, tmp_path, capsys):
     xl = str(tmp_path / "esc.xlsx")
     assert main(["--expediente", ruta, "escenarios", "exportar", "--salida", xl, "--diametro-mm", "TK-1=100", "--charco-m", "TG-1=15"]) == 0
     assert Path(xl).exists() and len(cargar(ruta).escenarios) == 8
+    e = cargar(ruta); e.escenarios[0].id = "HZ-N1-1"; guardar(e, ruta)  # escenario del HAZOP
+    assert main(["--expediente", ruta, "escenarios", "exportar", "--salida", xl, "--diametro-mm", "TK-1=100", "--charco-m", "TG-1=15"]) == 0
+    assert "HZ-N1-1" in [x.id for x in cargar(ruta).escenarios]  # regenerar no borra el HAZOP
+    e = cargar(ruta); e.escenarios = [x for x in e.escenarios if x.id != "HZ-N1-1"]; guardar(e, ruta)
     f = _csv(tmp_path / "r.csv", [["TK-1-PC", "m", 1000, "", "", "", "", ""]])
     assert main(["--expediente", ruta, "resultados", "importar", str(f), "--persona", "S"]) == 1  # sin confirmación
     assert main(["--expediente", ruta, "resultados", "importar", str(f), "--persona", "S", "--confirmo"]) == 0

@@ -38,7 +38,7 @@
 
 - → **Deficiencias formales:** se avisan al ingresar y se corrigen en el acto (**REIA 20**; LFPA 43).
 - → **Integración del expediente:** 10 días (**LGEEPA 35**; **REIA 21**).
-- → **Prevención por requisitos faltantes:** una sola vez, por escrito; plazo para subsanar **no menor de 5 días hábiles**; si no se atiende → **desechamiento** (**LFPA 17-A**). La prevención se emite dentro del **primer tercio del plazo de resolución** (en la MIA ≈ 28 días); 10 días hábiles solo de no requerirse resolución alguna (**LFPA 17-A**).
+- → **Prevención por requisitos faltantes:** una sola vez, por escrito; plazo para subsanar **no menor de 5 días hábiles**; si no se atiende → **desechamiento** (**LFPA 17-A**). La prevención se emite dentro del **primer tercio del plazo de resolución** (en la MIA 28 días); 10 días hábiles solo de no requerirse resolución alguna (**LFPA 17-A**).
 - → **Información adicional de fondo:** una sola vez, dentro de **40 días** de integrado el expediente; **suspende** el plazo; suspensión máxima **60 días** (**REIA 22**; **LGEEPA 35 BIS párr. 2**).
 - → **Caducidad:** si no se entrega la información adicional (**REIA 22**) o por 3 meses de paralización imputable al promovente (**LFPA 60**).
 

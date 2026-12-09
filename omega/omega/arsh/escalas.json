@@ -1,0 +1,20 @@
+{
+  "estado": "POR CONFIRMAR: la Guía ARSH 2020 (5.4.1.4) deja la matriz al regulado (p. ej. 6x6); esta 5x5 es una propuesta editable. Sebastian la confirma antes de ingresar.",
+  "frecuencia": {
+    "1": "Muy improbable (POR CONFIRMAR rango /año)",
+    "2": "Improbable (POR CONFIRMAR rango /año)",
+    "3": "Posible (POR CONFIRMAR rango /año)",
+    "4": "Probable (POR CONFIRMAR rango /año)",
+    "5": "Frecuente (POR CONFIRMAR rango /año)"
+  },
+  "severidad": {
+    "1": "Insignificante (POR CONFIRMAR criterio)",
+    "2": "Menor (POR CONFIRMAR criterio)",
+    "3": "Moderada (POR CONFIRMAR criterio)",
+    "4": "Mayor (POR CONFIRMAR criterio)",
+    "5": "Catastrófica (POR CONFIRMAR criterio)"
+  },
+  "niveles": {"bajo_max": 4, "medio_max": 9, "alto_max": 14},
+  "regiones": {"bajo": "C Tolerable", "medio": "B ALARP", "alto": "A No tolerable", "critico": "A No tolerable"},
+  "escenario_desde": ["alto", "critico"]
+}

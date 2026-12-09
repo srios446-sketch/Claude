@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-09T14:00",
+  "actualizado": "2026-12-09T10:00",
   "meta": "2026-12-22",
   "hitos": [
     {
       "id": "H1",
       "nombre": "Base de conocimiento auditada",
       "peso": 10,
-      "avance": 80,
+      "avance": 100,
       "meta": "2026-12-11",
-      "estado": "en_curso"
+      "estado": "hecho"
     },
     {
       "id": "H2",
@@ -30,9 +30,9 @@
       "id": "H4",
       "nombre": "Pilar A: ARSH/ERA + PPA",
       "peso": 15,
-      "avance": 0,
+      "avance": 50,
       "meta": "2026-12-16",
-      "estado": "pendiente"
+      "estado": "en_curso"
     },
     {
       "id": "H5",
@@ -82,6 +82,6 @@
     "Revisión técnica final",
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
-  "nota": "H6 ensamblador MIA y H8 app local construidos con pruebas sintéticas (128 passed). Falta piloto real.",
+  "nota": "H1 cerrado (reauditoría PASA). H4 ARSH/ERA+PPA+borrador HAZOP IA construido con datos sintéticos; PPA sin Guía 011 (POR CONFIRMAR). Estructura MIA corregida contra Guía 014 (80 subapartados). 139 pruebas pasan.",
   "plan": "v2"
 }

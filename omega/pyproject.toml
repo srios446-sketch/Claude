@@ -17,6 +17,7 @@ dependencies = [
     "shapely>=2.0",
     "pyshp>=2.3",
     "streamlit>=1.40",
+    "anthropic>=0.40",
 ]
 
 [project.optional-dependencies]

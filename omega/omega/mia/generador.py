@@ -78,8 +78,14 @@ def _hitl(doc, sub, responsable):
     _sombrear(c)
     c.text = f"SECCIÓN HITL: la redacta y firma {responsable}."
     c.paragraphs[0].runs[0].bold = True
-    extra = {"capa oficial": "Requiere cruce con capa oficial (no incorporada por O.M.E.G.A. en este hito). ",
-             "HITL": "Requiere trabajo de campo, vinculación jurídica o juicio experto. "}[sub["fuente"]]
+    if sub["fuente"] == "expediente":
+        extra = f"Complemento del apartado; los datos del expediente están arriba. Falta: {sub['pendiente']}. "
+    elif sub["fuente"] == "capa oficial":
+        extra = "Requiere cruce con capa oficial (no incorporada por O.M.E.G.A. en este hito) y vinculación. "
+    else:
+        extra = "Requiere trabajo de campo, vinculación jurídica o juicio experto. "
+    if sub.get("aplica_si"):
+        extra += f"Aplica solo si {sub['aplica_si']}. "
     c.add_paragraph(f"{extra}Fundamento: {sub['fundamento']}. Estado: pendiente.")
 
 
@@ -173,23 +179,17 @@ def _portada(doc, exp, d, fecha):
 
 def _bloque(doc, nombre, exp, d, extra):
     p, u = exp.proyecto, exp.ubicacion
-    if nombre == "proyecto":
-        doc.add_paragraph(f"Nombre del proyecto: {d.v(p.nombre, 'proyecto.nombre')}")
-        doc.add_paragraph(f"Naturaleza del proyecto (tipo de instalación): {d.v(p.tipo_instalacion, 'proyecto.tipo_instalacion')}")
-        doc.add_paragraph("Ubicación: " + ", ".join([d.v(u.direccion, "ubicacion.direccion"), d.v(u.municipio, "ubicacion.municipio"),
-                                                     d.v(u.estado, "ubicacion.estado")]))
-    elif nombre == "promovente":
-        rl = p.representante_legal
-        _tabla(doc, ["Dato", "Valor"], [
-            ("Razón social", d.v(p.promovente, "proyecto.promovente")), ("RFC", d.v(p.rfc, "proyecto.rfc")),
-            ("Domicilio", d.v(p.domicilio, "proyecto.domicilio")), ("Correo", d.v(p.correo, "proyecto.correo")),
-            ("Representante legal", d.v(rl.nombre, "proyecto.representante_legal.nombre")),
-            ("Poder notarial", d.v(rl.poder_notarial, "proyecto.representante_legal.poder_notarial"))])
-    elif nombre == "responsable":
-        rt = p.responsable_tecnico
-        _tabla(doc, ["Dato", "Valor"], [
-            ("Nombre", d.v(rt.nombre, "proyecto.responsable_tecnico.nombre")), ("RFC", d.v(rt.rfc, "proyecto.responsable_tecnico.rfc")),
-            ("Cédula profesional", d.v(rt.cedula, "proyecto.responsable_tecnico.cedula"))])
+    if nombre == "campos":
+        filas = []
+        for ruta in extra["campos"]:
+            obj = exp
+            for parte in ruta.split("."):
+                obj = getattr(obj, parte, None)
+            filas.append((ruta.split(".")[-1].replace("_", " ").capitalize(), d.v(obj, ruta)))
+        _tabla(doc, ["Dato", "Valor"], filas)
+    elif nombre == "coordenadas_superficies":
+        _bloque(doc, "coordenadas", exp, d, extra)
+        _bloque(doc, "superficies", exp, d, extra)
     elif nombre == "coordenadas":
         if u.poligono_utm:
             pu = u.poligono_utm
@@ -267,8 +267,8 @@ def generar_mia(expediente: Expediente, salida, *, fecha: date | None = None) ->
     resp = {k: v.format(rt=d.v(exp.proyecto.responsable_tecnico.nombre, "proyecto.responsable_tecnico.nombre"),
                         rl=d.v(exp.proyecto.representante_legal.nombre, "proyecto.representante_legal.nombre"))
             for k, v in est["responsables"].items()}
-    hitl = [{"id": s["id"], "titulo": s["titulo"], "fuente": s["fuente"], "responsable": resp[s["responsable"]]}
-            for c in est["capitulos"] for s in c["subapartados"] if s["fuente"] != "expediente"]
+    hitl = [{"id": s["id"], "titulo": s["titulo"], "fuente": s["fuente"] + (" + HITL" if s["fuente"] == "expediente" else ""), "responsable": resp[s["responsable"]]}
+            for c in est["capitulos"] for s in c["subapartados"] if "responsable" in s]
 
     slug = re.sub(r"[^\w]+", "_", exp.proyecto.nombre).strip("_")[:50] or "proyecto"
     extra = {"limite": est["limite_resumen_cuartillas"]}
@@ -289,7 +289,7 @@ def generar_mia(expediente: Expediente, salida, *, fecha: date | None = None) ->
     for c in est["capitulos"]:
         doc.add_paragraph(f"Capítulo {c['numero']}. {c['titulo']}").runs[0].bold = True
         for s in c["subapartados"]:
-            doc.add_paragraph(f"    {s['id']} {s['titulo']}" + ("  [HITL]" if s["fuente"] != "expediente" else ""))
+            doc.add_paragraph(f"    {s['id']} {s['titulo']}" + ("  [HITL]" if "responsable" in s else ""))
     doc.add_page_break()
     for c in est["capitulos"]:
         doc.add_heading(f"Capítulo {c['numero']}. {c['titulo']}", 1)
@@ -297,8 +297,8 @@ def generar_mia(expediente: Expediente, salida, *, fecha: date | None = None) ->
         for s in c["subapartados"]:
             doc.add_heading(f"{s['id']} {s['titulo']}", 2)
             if s["fuente"] == "expediente":
-                _bloque(doc, s["bloque"], exp, d, extra)
-            else:
+                _bloque(doc, s.get("bloque", "campos"), exp, d, {**extra, "campos": s["campos_expediente"]})
+            if "responsable" in s:
                 _hitl(doc, s, resp[s["responsable"]])
     ruta = salida / f"MIA_{slug}.docx"
     doc.save(ruta)

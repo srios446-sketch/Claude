@@ -237,6 +237,8 @@ def construir_parser() -> argparse.ArgumentParser:
     g.set_defaults(func=cmd_mia_generar)
     from omega.consecuencias.comandos import registrar as _h3
     _h3(sub)  # H3 consecuencias
+    from omega.arsh.comandos import registrar as _h4
+    _h4(sub)  # H4 ARSH/PPA
     return p
 
 

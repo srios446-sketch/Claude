@@ -18,7 +18,8 @@ def _pares(items: list[str] | None) -> dict[str, float]:
 def cmd_escenarios_exportar(args) -> int:
     from .escenarios import exportar_excel, generar_escenarios
     exp = cargar(args.expediente)
-    exp.escenarios = generar_escenarios(exp, _pares(args.diametro_mm), _pares(args.charco_m))
+    # conserva los escenarios del HAZOP (HZ-*): regenerar no debe borrar trabajo confirmado en HITL 2
+    exp.escenarios = [e for e in exp.escenarios if e.id.startswith("HZ-")] + generar_escenarios(exp, _pares(args.diametro_mm), _pares(args.charco_m))
     guardar(exp, args.expediente)
     ruta = exportar_excel(exp.escenarios, args.salida)
     print(f"{len(exp.escenarios)} escenarios → {ruta} (para captura en PHAST/EFFECTS; POR CONFIRMAR plantilla de importación)")

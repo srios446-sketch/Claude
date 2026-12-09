@@ -391,6 +391,23 @@ class ResultadoConsecuencia(Base):
     fecha_confirmacion: datetime | None = None
 
 
+class FilaHazop(Base):
+    """Desviación HAZOP confirmada en sesión (HITL 2). Frecuencia y severidad: índices de omega/arsh/escalas.json."""
+    nodo: str
+    desviacion: str
+    causa: str
+    consecuencia: str
+    salvaguardas: str | None = None
+    frecuencia: int = Field(ge=1)
+    severidad: int = Field(ge=1)
+    recomendacion: str | None = None
+    parametro: str | None = None
+    palabra_guia: str | None = None
+    origen: str | None = None              # "BORRADOR IA" si lo propuso Claude; sigue siendo HITL 2
+    confirmado_por: str | None = None
+    fecha_confirmacion: datetime | None = None
+
+
 # ---------------------------------------------------------------- expediente
 class Problema(BaseModel):
     ruta: str
@@ -418,6 +435,7 @@ class Expediente(Base):
     conflictos: list[Conflicto] = Field(default_factory=list)
     escenarios: list[EscenarioRiesgo] = Field(default_factory=list)
     resultados_consecuencias: list[ResultadoConsecuencia] = Field(default_factory=list)
+    hazop: list[FilaHazop] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _integridad(self):

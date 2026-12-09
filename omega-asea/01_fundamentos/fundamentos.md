@@ -114,8 +114,8 @@ Fuente: listado oficial de trámites de la ASEA [F7] y Acuerdo DOF 26-11-2020 [F
 - → **Transitorio del Acuerdo 2020:** los asuntos en trámite siguen con el plazo vigente cuando se presentaron [F9][V].
 - → **Silencio en el IP:**
   - Para las fracciones II y III del art. 31, la ASEA advierte que el silencio **no** equivale a resolución favorable [F23][B].
-  - Hay un criterio del TFJA (2026) que reconoce afirmativa ficta [F24][B]. **POR CONFIRMAR** la tesis.
-- → **Derechos:** se pagan conforme a la LFD art. 194-H [B]. **POR CONFIRMAR** la cuota 2026.
+  - El Informe Preventivo totalmente regulado por NOM se resuelve en 20 días con efecto positivo (**REIA 33**); el criterio del TFJA (2026) sobre afirmativa ficta [F24][B] es complementario, **POR CONFIRMAR** la tesis.
+- → **Derechos:** se pagan conforme a la LFD art. 194-H [B]. **POR CONFIRMAR** la cuota del año en el Anexo 19 de la RMF vigente al pagar.
 - → **Firma de la resolución:** la UGI y sus Direcciones Generales. Desde el 28-10-2026 también **las Direcciones de Área** pueden firmar, por delegación del art. 18 del Reglamento Interior [F15][V].
 
 ### Guía vigente
