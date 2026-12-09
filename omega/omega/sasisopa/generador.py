@@ -244,7 +244,25 @@ def generar_paquete(expediente: Expediente, carpeta_salida, regimen: str, *, log
     wb.save(matriz)
 
     zpath = salida / f"Paquete_SASISOPA_{regimen}.zip"
-    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-        for a in [*archivos, matriz]:
-            z.write(a, a.name)
+    _zip(zpath, [*archivos, matriz])
     return {"documentos": archivos, "matriz": matriz, "zip": zpath}
+
+
+def _zip(zpath: Path, archivos) -> None:
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for a in archivos:
+            z.write(a, a.name)
+
+
+def reempaquetar(carpeta) -> list[Path]:
+    """Rehace cada Paquete_SASISOPA_*.zip con los .docx/.xlsx actuales de la carpeta (tras completar a mano)."""
+    carpeta = Path(carpeta)
+    zips = sorted(carpeta.glob("Paquete_SASISOPA_*.zip"))
+    for zp in zips:
+        with zipfile.ZipFile(zp) as z:
+            nombres = z.namelist()
+        faltan = [n for n in nombres if not (carpeta / n).exists()]
+        if faltan:  # no perder documentos: si alguno ya no está en la carpeta, no se toca el zip
+            raise FileNotFoundError(f"{zp.name}: faltan en la carpeta {', '.join(faltan)}")
+        _zip(zp, [carpeta / n for n in nombres])
+    return zips

@@ -248,7 +248,7 @@ def test_t09_t10_t11_expediente(tmp_path):
 def test_bloqueadas_son_advertencia_nunca_pasa(tmp_path):
     (tmp_path / "m.md").write_text(DOC, encoding="utf-8")
     bloq = [r for r in REGISTRO if r.bloqueada]
-    assert len(bloq) == 7 and len(REGISTRO) - len(bloq) == 45
+    assert len(bloq) == 7 and len(REGISTRO) - len(bloq) == 48
     for inst in ("MIA", "ARSH", "SASISOPA"):
         rep = compuerta(hacer_exp(), tmp_path, inst, hacer_tr())
         for r in rep.resultados:
@@ -268,9 +268,9 @@ def test_calendario():
 def mia_completa(carpeta):
     """Entregables MIA generados, sin HITL pendiente y con versión pública (reglas M01-M06)."""
     from omega.mia import generar_mia
-    from test_validador_instrumentos import _limpiar_hitl
+    from test_validador_instrumentos import completar_mia
     r = generar_mia(hacer_exp(), carpeta)
-    _limpiar_hitl(r["docx"])
+    completar_mia(r)
     (carpeta / "MIA_version_publica.docx").write_bytes(r["docx"].read_bytes())
 
 

@@ -7,6 +7,9 @@ from dataclasses import dataclass
 
 from omega.expediente.modelo import normalizar_texto
 
+# TBD, lorem, "por definir" o una celda/línea que es solo N/A, "..." o "…"
+RELLENO = re.compile(r"\bTBD\b|lorem\s+ipsum|por\s+definir|(?:^|\|)\s*(?:N/?A|\.{3}|…)\s*(?:$|\|)", re.I | re.M)
+
 PATRONES = [
     ("POR CONFIRMAR", re.compile(r"POR\s+CONFIRMAR", re.I)),
     # el .docx del ARSH escribe "PENDIENTE DE CONFIRMAR" donde el dato interno dice POR CONFIRMAR
@@ -17,6 +20,14 @@ PATRONES = [
     ("HITL 4", re.compile(r"HITL\s*4", re.I)),
     ("Pendiente HITL", re.compile(r"Pendiente\s+HITL", re.I)),
     ("a revisar", re.compile(r"\ba\s+revisar\s+por\b", re.I)),
+    # etiquetas y marcas internas que no pueden llegar a ASEA; texto de relleno
+    ("[F#]", re.compile(r"\[F\d+\]")),
+    ("HITL", re.compile(r"\bHITL\b")),
+    ("Borrador ensamblado", re.compile(r"Borrador\s+ensamblado", re.I)),
+    ("por designar", re.compile(r"por\s+designar", re.I)),
+    ("Estado: pendiente", re.compile(r"Estado:\s*pendiente", re.I)),
+    ("pipeline_", re.compile(r"pipeline_", re.I)),
+    ("relleno", RELLENO),
     ("[PENDIENTE]", re.compile(r"\[\s*PENDIENTE[^\]]*\]|\bPENDIENTE\s+DE\s+LLENAR\b", re.I)),
 ]
 

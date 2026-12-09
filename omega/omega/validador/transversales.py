@@ -129,6 +129,21 @@ def t05(ctx: Contexto) -> Resultado:
     return pasa(f"{len(docs)} documento(s) sin marcadores")
 
 
+@regla("T12", "Ningún .docx destinado a ingresar con secciones vacías", TODOS, S.P1,
+       "causas_rechazo #1 (información incompleta); principio cero rechazos")
+def t10(ctx: Contexto) -> Resultado:
+    import docx
+    from .documentos import secciones
+    vacias = []
+    for d in ctx.documentos:
+        if d.error or not d.relativa.lower().endswith(".docx") or ".zip/" in d.relativa:
+            continue  # lo del .zip lo revisa T05 con el mismo texto
+        s = secciones(docx.Document(str(d.ruta)))
+        vacias += [f"{d.relativa}: «{t[:50]}»" for i, (t, n, tx, tab) in enumerate(s)
+                   if not tx.strip() and not tab and not (i + 1 < len(s) and s[i + 1][1] > n)]
+    return falla(f"{len(vacias)} sección(es) vacía(s): {'; '.join(vacias[:6])}") if vacias else pasa("sin secciones vacías")
+
+
 @regla("T06", "Pago de derechos presente", TODOS, S.P1, "causas_rechazo #1 y #5; LFPA 17-A; LFD 194-H")
 def t06(ctx: Contexto) -> Resultado:
     c = ctx.tramite.pago.comprobante

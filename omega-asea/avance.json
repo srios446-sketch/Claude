@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T19:00",
+  "actualizado": "2026-12-09T21:00",
   "meta": "2026-12-22",
   "hitos": [
     {
@@ -54,7 +54,7 @@
       "id": "H7",
       "nombre": "Validador cero rechazos",
       "peso": 10,
-      "avance": 60,
+      "avance": 70,
       "meta": "2026-12-19",
       "estado": "en_curso"
     },
@@ -82,7 +82,7 @@
     "Revisión técnica final",
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
-  "nota": "Ajustado según auditor externo 2026-12-09_1850 (EN RIESGO). SASISOPA: 5 P1 corregidos y verificados por el orquestador con ejecución (paquete comercial → NO_EXPORTAR por T05/S03); falta reauditoría con ejecución. 162 pruebas pasan.",
+  "nota": "Validador revisa contenido (secciones vacías, relleno, [F#], borrador, Leopold, zip). Calendario inhábiles y nivel LFD. sasisopa reempaquetar. 176 pruebas pasan. Nada a 100 sin piloto.",
   "plan": "v2",
   "pendientes_sebastian": [
     {

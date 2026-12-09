@@ -21,20 +21,39 @@ def estados(exp, carpeta, inst, prefijo):
     return {r.id: r.estado for r in rep.resultados if r.id[0] == prefijo}, rep
 
 
-def _limpiar_hitl(ruta):
-    d = Document(str(ruta))
+TEXTO45 = " ".join(f"palabra{i}" for i in range(45))
+
+
+def completar_mia(r):
+    """Simula a la persona que termina la MIA: redacta cajas HITL, portada, resumen y Leopold."""
+    from openpyxl import load_workbook
+    d = Document(str(r["docx"]))
     for t in d.tables:
         if t.rows[0].cells[0].text.startswith("SECCIÓN HITL"):
-            t._element.getparent().remove(t._element)
-    d.save(str(ruta))
+            t.rows[0].cells[0].text = TEXTO45
+    for p in d.paragraphs:
+        if "HITL" in p.text or "Borrador" in p.text:
+            p.text = p.text.replace("  [HITL]", "") if p.text.endswith("[HITL]") else "Estado del documento: final"
+    d.save(str(r["docx"]))
+    res = Document()
+    res.add_heading("Resumen ejecutivo", 0)
+    res.add_paragraph(TEXTO45)
+    res.save(str(r["resumen"]))
+    wb = load_workbook(r["leopold"])
+    del wb["Instrucciones"]
+    for h in ("Magnitud", "Importancia"):
+        wb[h]["A2"] = f"Matriz de Leopold - {h}"
+        for fila in wb[h].iter_rows(min_row=6, min_col=3):
+            fila[0].value = 5
+    wb.save(r["leopold"])
 
 
 def test_mia_pasa_y_falla(tmp_path):
     r = generar_mia(TM._exp(), tmp_path)
     e, rep = estados(TM._exp(), tmp_path, "MIA", "M")
     assert e["M02"] == "FALLA" and e["M06"] == "FALLA" and rep.resultado == "NO_EXPORTAR"  # HITL pendiente, sin versión pública
-    assert e["M01"] == e["M03"] == e["M04"] == e["M05"] == "PASA"
-    _limpiar_hitl(r["docx"])
+    assert e["M01"] == e["M04"] == "PASA" and e["M03"] == e["M05"] == e["M07"] == "FALLA"  # resumen, Leopold y secciones sin redactar
+    completar_mia(r)
     (tmp_path / "MIA_version_publica.docx").write_bytes(r["docx"].read_bytes())
     e, _ = estados(TM._exp(), tmp_path, "MIA", "M")
     assert set(e.values()) == {"PASA"}
@@ -100,3 +119,63 @@ def test_marcador_pendiente_de_confirmar():
     from omega.validador.marcadores import buscar_marcadores
     doc = SimpleNamespace(relativa="arsh.docx", texto="Fuente: [FUENTE PENDIENTE DE CONFIRMAR]")
     assert [h.marcador for h in buscar_marcadores([doc], [])] == ["PENDIENTE DE CONFIRMAR"]
+
+
+def _mia_completa(tmp_path):
+    r = generar_mia(TM._exp(), tmp_path)
+    completar_mia(r)
+    (tmp_path / "MIA_version_publica.docx").write_bytes(r["docx"].read_bytes())
+    return r
+
+
+def test_mia_compuerta_rechaza_vacio_relleno_y_etiquetas(tmp_path):
+    r = _mia_completa(tmp_path)
+    e, rep = estados(TM._exp(), tmp_path, "MIA", "M")
+    assert set(e.values()) == {"PASA"}, e
+    # secciones vacías o de relleno
+    d = Document(str(r["docx"]))
+    cajas = [t for t in d.tables if t.rows[0].cells[0].text.startswith("palabra0")]
+    for t in cajas:
+        t.rows[0].cells[0].text = "TBD"
+    d.save(str(r["docx"]))
+    e, rep = estados(TM._exp(), tmp_path, "MIA", "M")
+    assert e["M07"] == "FALLA" and rep.resultado == "NO_EXPORTAR"
+    for t in cajas:
+        t._element.getparent().remove(t._element)
+    d.save(str(r["docx"]))
+    assert estados(TM._exp(), tmp_path, "MIA", "M")[0]["M07"] == "FALLA"
+    # etiquetas [F#], HITL y borrador en documentos de ingreso
+    d = Document(str(r["docx"]))
+    d.add_paragraph("Fundamento [F4]. Borrador ensamblado; HITL pendiente.")
+    d.save(str(r["docx"]))
+    rep = estados(TM._exp(), tmp_path, "MIA", "T")[1]
+    assert any(h.startswith("T05") for h in rep.motivos) and rep.resultado == "NO_EXPORTAR"
+
+
+def test_mia_leopold_y_resumen(tmp_path):
+    from openpyxl import load_workbook
+    r = _mia_completa(tmp_path)
+    wb = load_workbook(r["leopold"])
+    for h in ("Magnitud", "Importancia"):
+        for fila in wb[h].iter_rows(min_row=6, min_col=3):
+            fila[0].value = None
+    wb.save(r["leopold"])
+    e, rep = estados(TM._exp(), tmp_path, "MIA", "M")
+    assert e["M05"] == "FALLA" and rep.resultado == "NO_EXPORTAR"
+    wb["Magnitud"]["C6"] = 5  # interacción a medias: falta la importancia
+    wb.save(r["leopold"])
+    assert estados(TM._exp(), tmp_path, "MIA", "M")[0]["M05"] == "FALLA"
+    # resumen con las secciones pendientes (o vacío) no pasa
+    res = Document()
+    res.add_heading("Secciones pendientes de la MIA", 2)
+    res.add_paragraph("I.1.1 Proyecto: el responsable técnico por designar (HITL)")
+    res.save(str(r["resumen"]))
+    assert estados(TM._exp(), tmp_path, "MIA", "M")[0]["M03"] == "FALLA"
+    Document().save(str(r["resumen"]))
+    assert estados(TM._exp(), tmp_path, "MIA", "M")[0]["M03"] == "FALLA"
+
+
+def test_mia_generador_sin_etiquetas_f(tmp_path):
+    r = generar_mia(TM._exp(), tmp_path)
+    from omega.sasisopa.generador import _texto_docx
+    assert "[F" not in _texto_docx(r["docx"]).replace("[FALTA", "")

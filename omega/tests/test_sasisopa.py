@@ -138,9 +138,75 @@ def test_compuerta_sasisopa(paquete, paquete_ind, tmp_path):
         r = compuerta(_exp(), c, "SASISOPA", Tramite(regimen_sasisopa=reg))
         est = {x.id: x.estado for x in r.resultados}
         assert r.resultado == "NO_EXPORTAR" and est["T05"] == "FALLA"  # HITL 4 sin redactar
-        assert est["S01"] == "PASA" and est["S03"] == "FALLA"          # sin dictamen del Tercero
+        assert est["S01"] == "FALLA" and est["S04"] == "FALLA"         # puente "p. Pendiente", sin desarrollo técnico
+        assert est["S03"] == "FALLA"                                   # sin dictamen del Tercero
         assert est["S02"] == ("PASA" if reg == "comercial" else "NO_APLICA")
         for f in c.glob("PI-00_*.docx"):
             f.unlink()
         est = {x.id: x.estado for x in compuerta(_exp(), c, "SASISOPA", Tramite(regimen_sasisopa=reg)).resultados}
         assert est["S02"] == ("FALLA" if reg == "comercial" else "NO_APLICA")
+
+
+def _estados(c, reg="comercial"):
+    from omega.validador import compuerta
+    from omega.validador.tramite import Tramite
+    return {x.id: x.estado for x in compuerta(_exp(), c, "SASISOPA", Tramite(regimen_sasisopa=reg)).resultados}
+
+
+def _redactar(c, texto):
+    for f in [*c.glob("E*.docx"), *c.glob("M-00*.docx")]:
+        d = Document(str(f))
+        for p in d.paragraphs:
+            if "Sección a revisar por el responsable" in p.text:
+                p.text = texto
+        d.save(str(f))
+
+
+def test_compuerta_sasisopa_relleno_puente_y_zip(paquete, tmp_path):
+    for i, relleno in enumerate(("", "TBD", "N/A", "Lorem ipsum")):
+        c = tmp_path / f"r{i}"
+        shutil.copytree(paquete["zip"].parent, c)
+        _redactar(c, relleno)
+        e = _estados(c)
+        assert e["S04"] == "FALLA" and (e["T12"] == "FALLA" if not relleno else e["T05"] == "FALLA"), relleno
+    c = tmp_path / "p"
+    shutil.copytree(paquete["zip"].parent, c)
+    _redactar(c, " ".join(f"palabra{i}" for i in range(45)))
+    assert _estados(c)["S04"] == "PASA"
+    # puente: "p. N/A" o archivo inexistente no pasan; "p. 3" con archivo real sí
+    wb = load_workbook(c / "Matriz_cumplimiento_SASISOPA.xlsx")
+    ws = wb["Documento puente"]
+    for fila in ws.iter_rows(min_row=2):
+        fila[-1].value = "E01-1 / sección «4. Desarrollo técnico» / p. N/A"
+    wb.save(c / "Matriz_cumplimiento_SASISOPA.xlsx")
+    assert _estados(c)["S01"] == "FALLA"
+    for fila in ws.iter_rows(min_row=2):
+        fila[-1].value = "E01-1 / sección «4. Desarrollo técnico» / p. 3"
+    wb.save(c / "Matriz_cumplimiento_SASISOPA.xlsx")
+    assert _estados(c)["S01"] == "PASA"
+    ws["F2"] = "no_existe.docx"
+    wb.save(c / "Matriz_cumplimiento_SASISOPA.xlsx")
+    assert _estados(c)["S01"] == "FALLA"
+    # el .zip se revisa: conserva los .docx esqueleto con HITL 4
+    z = tmp_path / "z"
+    z.mkdir()
+    shutil.copy(paquete["zip"], z)
+    from omega.validador import compuerta
+    from omega.validador.tramite import Tramite
+    rep = compuerta(_exp(), z, "SASISOPA", Tramite(regimen_sasisopa="comercial"))
+    assert rep.resultado == "NO_EXPORTAR" and any(".zip/" in d for d in rep.documentos)
+    assert any(h.startswith("T05") for h in rep.motivos)
+
+
+def test_reempaquetar_toma_documentos_completados(tmp_path):
+    from omega.sasisopa.generador import reempaquetar
+    r = generar_paquete(_exp(), tmp_path, "comercial")
+    doc = r["documentos"][0]
+    d = Document(doc); d.add_paragraph("TEXTO COMPLETADO A MANO"); d.save(doc)
+    assert reempaquetar(tmp_path) == [r["zip"]]
+    with zipfile.ZipFile(r["zip"]) as z:
+        z.extract(doc.name, tmp_path / "x")
+    assert "TEXTO COMPLETADO A MANO" in _texto_docx(tmp_path / "x" / doc.name)
+    doc.unlink()
+    with pytest.raises(FileNotFoundError):
+        reempaquetar(tmp_path)

@@ -26,6 +26,11 @@ def cargar_estructura() -> dict:
     return json.loads(Path(__file__).with_name("estructura.json").read_text(encoding="utf-8"))
 
 
+def _sf(texto: str) -> str:
+    """Quita las etiquetas internas [F#] de fuentes: no deben llegar a ASEA."""
+    return re.sub(r"\s*\[F\d+\]", "", texto)
+
+
 def cuartillas(texto: str, est: dict | None = None) -> int:
     """Cuartillas estimadas por caracteres con espacios (convención de O.M.E.G.A., no de la guía)."""
     est = est or cargar_estructura()
@@ -86,7 +91,7 @@ def _hitl(doc, sub, responsable):
         extra = "Requiere trabajo de campo, vinculación jurídica o juicio experto. "
     if sub.get("aplica_si"):
         extra += f"Aplica solo si {sub['aplica_si']}. "
-    c.add_paragraph(f"{extra}Fundamento: {sub['fundamento']}. Estado: pendiente.")
+    c.add_paragraph(f"{extra}Fundamento: {_sf(sub['fundamento'])}. Estado: pendiente.")
 
 
 def actividades(exp: Expediente) -> list[tuple[str, str]]:
@@ -112,7 +117,7 @@ def _leopold(exp: Expediente, est: dict, ruta: Path) -> Path:
                  ["Qué es", "Actividades del expediente (filas) por factores ambientales propuestos (columnas)."],
                  ["SECCIÓN HITL", "Las celdas de las hojas Magnitud e Importancia están vacías a propósito: "
                   "las llena y firma el evaluador. Los factores son una propuesta editable; la metodología se justifica en V.1."],
-                 ["Fundamento", "Guía ASEA MIA-P [F4] V.1.1; pipeline_MIA gate G5: matriz sin celdas vacías antes de ingresar."]):
+                 ["Fundamento", "Guía ASEA MIA-P V.1.1; la matriz no debe tener celdas vacías donde haya interacción antes de ingresar."]):
         ws.append(fila)
     ws.column_dimensions["A"].width = 16
     ws.column_dimensions["B"].width = 110
@@ -293,7 +298,7 @@ def generar_mia(expediente: Expediente, salida, *, fecha: date | None = None) ->
     doc.add_page_break()
     for c in est["capitulos"]:
         doc.add_heading(f"Capítulo {c['numero']}. {c['titulo']}", 1)
-        doc.add_paragraph(f"Fundamento: {c['fundamento']}")
+        doc.add_paragraph(f"Fundamento: {_sf(c['fundamento'])}")
         for s in c["subapartados"]:
             doc.add_heading(f"{s['id']} {s['titulo']}", 2)
             if s["fuente"] == "expediente":

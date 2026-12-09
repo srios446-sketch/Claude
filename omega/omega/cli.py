@@ -167,6 +167,18 @@ def cmd_sasisopa_generar(args) -> int:
     return 0
 
 
+def cmd_sasisopa_reempaquetar(args) -> int:
+    from omega.sasisopa.generador import reempaquetar
+
+    try:
+        zs = reempaquetar(args.salida)
+    except FileNotFoundError as e:
+        print(e, file=sys.stderr)
+        return 1
+    print(f"{len(zs)} zip rehecho(s) en {args.salida}" if zs else f"sin Paquete_SASISOPA_*.zip en {args.salida}")
+    return 0 if zs else 1
+
+
 def cmd_mia_generar(args) -> int:
     from omega.mia import DatosFaltantes, generar_mia
 
@@ -270,6 +282,9 @@ def construir_parser() -> argparse.ArgumentParser:
     g.add_argument("--salida", default="sasisopa_salida")
     g.add_argument("--logo")
     g.set_defaults(func=cmd_sasisopa_generar)
+    g = ss.add_parser("reempaquetar", help="rehace el .zip con los documentos ya completados a mano")
+    g.add_argument("--salida", default="sasisopa_salida")
+    g.set_defaults(func=cmd_sasisopa_reempaquetar)
     s = sub.add_parser("app", help="abre la app local (H8)")
     s.set_defaults(func=cmd_app)
     s = sub.add_parser("mia", help="MIA-P sector hidrocarburos (H6)")
