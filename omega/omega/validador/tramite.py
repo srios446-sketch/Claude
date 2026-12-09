@@ -33,6 +33,7 @@ class Pago(B):
     monto: float | None = None
     modalidad: Literal["particular", "regional"] | None = None
     fecha_pago: date | None = None
+    fuente_cuota: str | None = None    # p. ej. "Anexo 19 RMF 2027" (cuota del año de ingreso)
 
 
 class Entregables(B):
