@@ -50,6 +50,8 @@ UNIDADES: dict[str, tuple[Dimension, float, float]] = {
     "m": (Dimension.longitud, 1.0, 0.0),
     "km": (Dimension.longitud, 1000.0, 0.0),
     "in": (Dimension.longitud, 0.0254, 0.0),
+    "cm": (Dimension.longitud, 0.01, 0.0),
+    "mm": (Dimension.longitud, 0.001, 0.0),
 }
 
 CANONICA = {

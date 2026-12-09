@@ -288,6 +288,8 @@ def _mensaje(e: Exception) -> str:
 def resolver_conflicto(exp: Expediente, conflicto_id: str, persona: str, opcion: int | None = None,
                        valor: Any = None) -> Expediente:
     """HITL 1: una persona elige una opción (índice desde 0) o captura el valor correcto."""
+    if not persona or not persona.strip():
+        raise ValueError("indica la persona que resuelve (HITL 1)")
     datos = exp.model_dump(mode="json")
     c = next((c for c in datos["conflictos"] if c["id"] == conflicto_id), None)
     if c is None:
@@ -295,6 +297,8 @@ def resolver_conflicto(exp: Expediente, conflicto_id: str, persona: str, opcion:
     if c["resuelto"]:
         raise ValueError(f"el conflicto {conflicto_id} ya está resuelto")
     if opcion is not None:
+        if not 0 <= opcion < len(c["opciones"]):
+            raise ValueError(f"opción {opcion} fuera de rango (0 a {len(c['opciones']) - 1})")
         elegido = c["opciones"][opcion]["valor"]
         fuentes = c["opciones"][opcion]["fuentes"]
     elif valor is not None:

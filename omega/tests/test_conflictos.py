@@ -107,3 +107,13 @@ def test_alias_nombre_a_cas():
                                     cand("sustancias[Gasolina].inventario_maximo", {"valor": 5, "unidad": "m3"}, "b.pdf")])
     assert len(res.expediente.sustancias) == 1
     assert "sustancias[86290-81-5].inventario_maximo" in res.expediente.procedencia
+
+
+def test_resolver_rechaza_persona_vacia_y_opcion_fuera_de_rango():
+    campo = "proyecto.rfc"
+    e = consolidar(Expediente(), [cand(campo, "AAA010101AAA", "a.pdf")]).expediente
+    e = consolidar(e, [cand(campo, "BBB010101BBB", "b.pdf")]).expediente
+    c = e.conflictos_pendientes()[0]
+    for kw in ({"persona": " ", "opcion": 0}, {"persona": "x", "opcion": -1}, {"persona": "x", "opcion": len(c.opciones)}):
+        with pytest.raises(ValueError):
+            resolver_conflicto(e, c.id, **kw)

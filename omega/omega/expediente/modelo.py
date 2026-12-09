@@ -349,6 +349,7 @@ class Fechas(Base):
     inicio_construccion: date | None = None
     inicio_operacion: date | None = None
     abandono_estimado: date | None = None
+    fecha_arsh: date | None = None  # fecha del ARSH vigente de la instalación (SASISOPA elemento III, < 5 años)
 
     @model_validator(mode="after")
     def _orden(self):
@@ -378,6 +379,16 @@ class EscenarioRiesgo(Base):
     diametro_orificio_mm: float | None = None
     diametro_charco_m: float | None = None
     tiempo_fuga_min: float | None = None
+    # campos del Anexo 2 que el expediente aún no trae: se dejan vacíos y se reportan como faltantes
+    composicion: str | None = None
+    lfl_ufl: str | None = None
+    idlh_tlv: str | None = None
+    tipo_recipiente: str | None = None
+    tipo_fuga: str | None = None
+    direccion_fuga: str | None = None
+    tasa_fuga_kg_s: float | None = None
+    dique: str | None = None
+    presion_vapor_mmhg: float | None = None
 
 
 class ResultadoConsecuencia(Base):
@@ -389,6 +400,13 @@ class ResultadoConsecuencia(Base):
     sob_0_5_psi_m: float | None = None
     idlh_m: float | None = None
     tlv_m: float | None = None
+    modelo: str | None = None
+    rad_12_5_kw_m2_m: float | None = None
+    rad_37_5_kw_m2_m: float | None = None
+    sob_3_psi_m: float | None = None
+    sob_10_psi_m: float | None = None
+    tlv_15min_m: float | None = None
+    tlv_8h_m: float | None = None
     procedencia: str
     archivo: str | None = None
     confirmado_hitl3: bool = False

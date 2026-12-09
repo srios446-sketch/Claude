@@ -1,7 +1,7 @@
 """H5 · SASISOPA. Expediente sintético de PROYECTO FICTICIO."""
 import json
 import zipfile
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 from docx import Document
@@ -31,13 +31,14 @@ def _exp() -> Expediente:
                      "sustancia": "Gasolina"}],
         "permisos": [{"numero": S.PERMISO, "autoridad": "CNE", "actividad": "Expendio",
                       "vigencia": date(2036, 1, 1)}],
+        "fechas": {"fecha_arsh": date.today() - timedelta(days=365)},
         "receptores": [{"nombre": "Escuela ficticia", "tipo": "escuela", "distancia_m": 120}],
     })
 
 
 @pytest.fixture(scope="module")
 def paquete(tmp_path_factory):
-    return generar_paquete(_exp(), tmp_path_factory.mktemp("sas"), "comercial")
+    return generar_paquete(_exp(), tmp_path_factory.mktemp("sas"), "industrial")
 
 
 def test_genera_todos_los_documentos(paquete):
@@ -83,3 +84,19 @@ def test_industrial_y_cli(tmp_path):
                  "--regimen", "industrial", "--salida", str(tmp_path / "out")]) == 0
     ws = load_workbook(tmp_path / "out" / "Matriz_cumplimiento_SASISOPA.xlsx")["Matriz"]
     assert any("Anexo I" in str(f[7]) for f in ws.iter_rows(min_row=2, values_only=True))
+
+
+def test_arsh_vencido_o_ausente_y_comercial_bloqueado(tmp_path):
+    for fa in (date.today() - timedelta(days=2000), None):
+        e = _exp()
+        e.fechas.fecha_arsh = fa
+        with pytest.raises(DatosFaltantes, match="fecha_arsh"):
+            generar_paquete(e, tmp_path, "industrial")
+    with pytest.raises(DatosFaltantes, match="sin confirmar"):  # apartado F19 por elemento: POR CONFIRMAR
+        generar_paquete(_exp(), tmp_path, "comercial")
+
+
+def test_documento_puente_industrial(paquete):
+    ws = load_workbook(paquete["matriz"])["Documento puente"]
+    filas = list(ws.iter_rows(min_row=2, values_only=True))
+    assert {f[0].split(".")[0] for f in filas} == {str(n) for n in range(1, 19)} and all(f[1] and f[2] for f in filas)

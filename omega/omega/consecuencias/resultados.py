@@ -2,7 +2,7 @@
 
 Columnas obligatorias (todas deben estar, ni una más):
   escenario, unidad_distancia (m|ft|km), rad_5_kw_m2, rad_1_4_kw_m2, sob_1_psi, sob_0_5_psi, idlh, tlv
-Las distancias vacías = el software no alcanzó ese nivel / no aplica; al menos una por fila.
+Opcionales: modelo y los niveles de OPCIONALES. Las distancias vacías = el software no alcanzó ese nivel / no aplica; al menos una por fila.
 HITL 3: sin `confirmado=True` y nombre de la persona no se guarda nada.
 """
 from __future__ import annotations
@@ -18,6 +18,9 @@ from omega.expediente.modelo import Expediente, ResultadoConsecuencia
 COLUMNAS = ["escenario", "unidad_distancia", "rad_5_kw_m2", "rad_1_4_kw_m2", "sob_1_psi", "sob_0_5_psi", "idlh", "tlv"]
 _CAMPOS = {"rad_5_kw_m2": "rad_5_kw_m2_m", "rad_1_4_kw_m2": "rad_1_4_kw_m2_m", "sob_1_psi": "sob_1_psi_m",
            "sob_0_5_psi": "sob_0_5_psi_m", "idlh": "idlh_m", "tlv": "tlv_m"}
+# opcionales (Tabla 31: daño a equipos 12.5-37.5 kW/m² y 3-10 psi; TLV 15 min y 8 h) y modelo usado
+OPCIONALES = ["modelo", "rad_12_5_kw_m2", "rad_37_5_kw_m2", "sob_3_psi", "sob_10_psi", "tlv_15min", "tlv_8h"]
+_CAMPOS.update({c: c + "_m" for c in OPCIONALES[1:]})
 _FACTOR = {"m": 1.0, "ft": 0.3048, "km": 1000.0}
 _LONG = set(_FACTOR)
 
@@ -48,7 +51,7 @@ def validar(ruta: str | Path, exp: Expediente) -> list[ResultadoConsecuencia]:
         raise ErrorResultados("sin filas de resultados")
     cols = [str(c).strip() for c in filas[0].keys()]
     falta = [c for c in COLUMNAS if c not in cols]
-    sobra = [c for c in cols if c not in COLUMNAS]
+    sobra = [c for c in cols if c not in COLUMNAS + OPCIONALES]
     if falta or sobra:
         raise ErrorResultados(f"columnas inválidas. Faltan: {falta or '-'}; sobran: {sobra or '-'}. Esperadas: {COLUMNAS}")
     ids = {e.id for e in exp.escenarios}
@@ -67,7 +70,7 @@ def validar(ruta: str | Path, exp: Expediente) -> list[ResultadoConsecuencia]:
             continue
         vals = {}
         for col, campo in _CAMPOS.items():
-            v = r[col]
+            v = r.get(col)
             if v is None or str(v).strip() == "":
                 vals[campo] = None
                 continue
@@ -82,7 +85,8 @@ def validar(ruta: str | Path, exp: Expediente) -> list[ResultadoConsecuencia]:
             vals[campo] = x * _FACTOR[u]
         if all(v is None for v in vals.values()) and not any(f"fila {n}" in e for e in errs):
             errs.append(f"fila {n}: sin ninguna distancia")
-        out.append(ResultadoConsecuencia(escenario=esc, procedencia="PENDIENTE", archivo=ruta.name, **{
+        mod = str(r.get("modelo") or "").strip() or None
+        out.append(ResultadoConsecuencia(escenario=esc, procedencia="PENDIENTE", archivo=ruta.name, modelo=mod, **{
             k: v for k, v in vals.items()}))
     if errs:
         raise ErrorResultados("; ".join(errs))

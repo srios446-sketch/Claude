@@ -13,6 +13,7 @@ from pathlib import Path
 from openpyxl import Workbook, load_workbook
 
 from omega.expediente.modelo import EscenarioRiesgo, Expediente
+from omega.expediente.unidades import Cantidad
 
 PC = "POR CONFIRMAR"
 METEO = {"viento_m_s": 1.5, "estabilidad_dia": "A-B", "estabilidad_noche": "F",
@@ -20,18 +21,21 @@ METEO = {"viento_m_s": 1.5, "estabilidad_dia": "A-B", "estabilidad_noche": "F",
 UMBRALES = {"rad_kw_m2": (5.0, 1.4), "sobrepresion_psi": (1.0, 0.5), "toxico": ("IDLH", "TLV")}
 MODELOS = "dardo, BLEVE, charco, flamazo, CVCE/UVCE (TNT 10 %), explosión física, nube tóxica"
 
+# El modelo interno sigue en kPa, mm y min; solo se convierte al exportar e importar (unidades.py).
 COLUMNAS = [  # (clave, encabezado tipo Anexo 2 ASEA)
-    ("id", "ID escenario"), ("tipo", "Tipo de escenario"), ("tag", "Equipo (TAG)"),
-    ("sustancia", "Sustancia / mezcla (composición: POR CONFIRMAR)"), ("cas", "CAS"),
-    ("estado_fisico", "Estado físico"), ("presion_kpa", "Presión de operación (kPa)"),
-    ("temperatura_c", "Temperatura de operación (°C)"), ("inventario_kg", "Inventario liberable (kg)"),
-    ("diametro_equivalente_mm", "Diámetro equivalente (mm)"), ("orificio_pct", "Orificio (% diámetro; vacío = ruptura total)"),
-    ("diametro_orificio_mm", "Diámetro de fuga (mm)"), ("diametro_charco_m", "Diámetro de charco (m)"),
-    ("tiempo_fuga_min", "Tiempo de fuga (min)"),
+    ("id", "Clave"), ("tipo", "Tipo de escenario"), ("sustancia", "Sustancia / mezcla"),
+    ("estado_fisico", "Estado físico"), ("presion_kpa", "Presión de operación (bar)"),
+    ("temperatura_c", "Temperatura de operación (°C)"), ("inventario_kg", "Inventario fugado (kg)"),
+    ("diametro_orificio_mm", "Diámetro de fuga (cm)"), ("tiempo_fuga_min", "Tiempo de fuga (s)"),
+    ("composicion", "Composición"), ("lfl_ufl", "LFL / UFL"), ("idlh_tlv", "IDLH / TLV"),
+    ("tipo_recipiente", "Tipo de recipiente"), ("tipo_fuga", "Tipo de fuga"), ("direccion_fuga", "Dirección de la fuga"),
+    ("tasa_fuga_kg_s", "Tasa de fuga (kg/s)"), ("dique", "Dique"), ("presion_vapor_mmhg", "Presión de vapor (mmHg)"),
 ]
+AUX = [("id", "Clave"), ("tag", "Equipo (TAG)"), ("cas", "CAS"), ("diametro_equivalente_mm", "Diámetro equivalente (mm)"),
+       ("orificio_pct", "Orificio (% diámetro; vacío = ruptura total)"), ("diametro_charco_m", "Diámetro de charco (m)")]
 EXTRA = [("Altura y dirección de la descarga", PC), ("Software de Simulación", "PHAST o EFFECTS (lo captura una persona)"),
          ("Modelos a correr", MODELOS), ("Viento (m/s)", 1.5), ("Estabilidad día", "A-B"), ("Estabilidad noche", "F"),
-         ("T aire / HR / rugosidad / dique", PC),
+         ("T aire / HR / rugosidad", PC),
          ("Niveles de interés", "5 y 1.4 kW/m²; 1 y 0.5 psi; IDLH y TLV"),
          ("Formato de importación PHAST/EFFECTS", PC + " (plantilla instalada con el programa; captura manual)")]
 
@@ -81,23 +85,54 @@ def generar_escenarios(exp: Expediente, diametros_mm: dict[str, float] | None = 
     return out
 
 
-def _v(x):
-    return PC if x is None else x
+def _salida(k, v):
+    """Valor interno -> unidad de la guía (bar, cm, s); vacío si no hay dato."""
+    if v is None:
+        return None
+    if k == "presion_kpa":
+        return round(Cantidad(valor=v, unidad="kPa").a("bar"), 9)
+    if k == "diametro_orificio_mm":
+        return round(Cantidad(valor=v, unidad="mm").a("cm"), 9)
+    if k == "tiempo_fuga_min":
+        return round(v * 60, 9)
+    return v
+
+
+def _interno(k, v):
+    if v in (None, "", PC):
+        return None
+    if k == "presion_kpa":
+        return round(Cantidad(valor=v, unidad="bar").a("kPa"), 9)
+    if k == "diametro_orificio_mm":
+        return round(Cantidad(valor=v, unidad="cm").a("mm"), 9)
+    if k == "tiempo_fuga_min":
+        return round(v / 60, 9)
+    return v
+
+
+def faltantes_anexo2(escenarios: list[EscenarioRiesgo]) -> dict[str, list[str]]:
+    """Campo del Anexo 2 -> ids de escenario donde está vacío (no se inventa ningún valor)."""
+    out = {h: [sc.id for sc in escenarios if getattr(sc, k) is None] for k, h in COLUMNAS}
+    return {h: ids for h, ids in out.items() if ids}
 
 
 def exportar_excel(escenarios: list[EscenarioRiesgo], ruta: str | Path) -> Path:
-    """Hoja 'Resumen' (columnas tipo Anexo 2) y una hoja por escenario, para captura en PHAST/EFFECTS."""
+    """Hoja 'Resumen' (Anexo 2, unidades de la guía), hoja 'Auxiliar' (datos internos) y una hoja por escenario."""
     wb = Workbook()
     ws = wb.active
     ws.title = "Resumen"
     ws.append([h for _, h in COLUMNAS] + [h for h, _ in EXTRA])
     for sc in escenarios:
-        ws.append([_v(getattr(sc, k)) for k, _ in COLUMNAS] + [v for _, v in EXTRA])
+        ws.append([_salida(k, getattr(sc, k)) for k, _ in COLUMNAS] + [v for _, v in EXTRA])
+    aux = wb.create_sheet("Auxiliar")
+    aux.append([h for _, h in AUX])
+    for sc in escenarios:
+        aux.append([getattr(sc, k) for k, _ in AUX])
     for sc in escenarios:
         w = wb.create_sheet(sc.id[:31])
         w.append(["Campo (Anexo 2 ASEA)", "Valor"])
         for k, h in COLUMNAS:
-            w.append([h, _v(getattr(sc, k))])
+            w.append([h, _salida(k, getattr(sc, k))])
         for h, v in EXTRA:
             w.append([h, v])
     ruta = Path(ruta)
@@ -106,18 +141,20 @@ def exportar_excel(escenarios: list[EscenarioRiesgo], ruta: str | Path) -> Path:
 
 
 def leer_escenarios(ruta: str | Path) -> list[EscenarioRiesgo]:
-    """Lee la hoja Resumen de un Excel exportado (round-trip). 'POR CONFIRMAR' -> None."""
-    ws = load_workbook(ruta, read_only=True, data_only=True)["Resumen"]
-    filas = list(ws.iter_rows(values_only=True))
+    """Lee 'Resumen' y 'Auxiliar' de un Excel exportado (round-trip) y vuelve a las unidades internas."""
+    wb = load_workbook(ruta, read_only=True, data_only=True)
+    filas = list(wb["Resumen"].iter_rows(values_only=True))
     enc = {h: i for i, h in enumerate(filas[0])}
+    af = list(wb["Auxiliar"].iter_rows(values_only=True))
+    aenc = {h: i for i, h in enumerate(af[0])}
+    aux = {r[aenc["Clave"]]: {k: (None if r[aenc[h]] in (None, "", PC) else r[aenc[h]]) for k, h in AUX if k != "id"}
+           for r in af[1:] if r and r[0] is not None}
     out = []
     for f in filas[1:]:
         if not f or f[0] is None:
             continue
-        d = {}
-        for k, h in COLUMNAS:
-            v = f[enc[h]]
-            d[k] = None if v in (None, "", PC) else v
+        d = {k: _interno(k, f[enc[h]]) for k, h in COLUMNAS}
+        d.update(aux[d["id"]])
         d["tag"] = str(d["tag"])
         out.append(EscenarioRiesgo(**d))
     return out

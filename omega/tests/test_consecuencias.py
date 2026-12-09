@@ -106,7 +106,12 @@ def test_generar_y_roundtrip(exp, tmp_path):
     ruta = E.exportar_excel(esc, tmp_path / "e.xlsx")
     from openpyxl import load_workbook
     wb = load_workbook(ruta)
-    assert wb.sheetnames[0] == "Resumen" and len(wb.sheetnames) == 1 + len(esc)
+    assert wb.sheetnames[0] == "Resumen" and len(wb.sheetnames) == 2 + len(esc)
+    enc = [c.value for c in wb["Resumen"][1]]
+    assert "Clave" in enc and "Inventario fugado (kg)" in enc and not any("POR CONFIRMAR" in str(h) for h in enc)
+    r = next(x for x in wb["Resumen"].iter_rows(min_row=2, values_only=True) if x[0] == "TK-1-MP20")
+    assert r[enc.index("Diámetro de fuga (cm)")] == 2.0
+    assert [c.value for c in wb["Auxiliar"][1]][:2] == ["Clave", "Equipo (TAG)"] and "Composición" in E.faltantes_anexo2(esc)
     assert "POR CONFIRMAR" in str([c.value for r in wb["Resumen"].iter_rows() for c in r])
     assert E.leer_escenarios(ruta) == esc
 
@@ -206,3 +211,23 @@ def test_cli_h3(exp, tmp_path, capsys):
     assert main(["--expediente", ruta, "resultados", "importar", str(f), "--persona", "S", "--confirmo"]) == 0
     assert main(["--expediente", ruta, "verificar"]) == 1   # 1000 m vs bola de fuego -> REVISAR
     assert "REVISAR" in capsys.readouterr().out
+
+
+def test_exportar_invalida_resultado_de_escenario_cambiado(exp, tmp_path):
+    ruta = str(tmp_path / "expediente.json")
+    guardar(exp, ruta)
+    xl = str(tmp_path / "esc.xlsx")
+    arg = ["--expediente", ruta, "escenarios", "exportar", "--salida", xl, "--diametro-mm", "TK-1=100", "--charco-m", "TG-1=15"]
+    assert main(arg) == 0
+    f = _csv(tmp_path / "r.csv", [["TK-1-PC", "m", 1000, "", "", "", "", ""]])
+    assert main(["--expediente", ruta, "resultados", "importar", str(f), "--persona", "S", "--confirmo"]) == 0
+    assert main(arg) == 0 and cargar(ruta).resultados_consecuencias[0].confirmado_hitl3  # sin cambios: se conserva
+    assert main(arg[:-4] + ["--diametro-mm", "TK-1=50", "--charco-m", "TG-1=15"]) == 0
+    assert not cargar(ruta).resultados_consecuencias[0].confirmado_hitl3
+
+
+def test_resultados_opcionales_modelo_y_niveles(exp_esc, tmp_path):
+    cols = R.COLUMNAS + ["modelo", "rad_12_5_kw_m2", "sob_3_psi", "tlv_15min", "tlv_8h"]
+    f = _csv(tmp_path / "o.csv", [["TK-1-PC", "ft", 100, "", "", "", "", "", "dardo", 50, 10, "", 5]], cols)
+    r = R.validar(f, exp_esc)[0]
+    assert r.modelo == "dardo" and abs(r.rad_12_5_kw_m2_m - 15.24) < 1e-9 and r.tlv_15min_m is None and r.tlv_8h_m > 0

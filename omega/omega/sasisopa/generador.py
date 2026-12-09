@@ -19,7 +19,7 @@ from .plantillas import construir_plantilla
 
 REGIMENES = {"comercial": "DACG de expendio y distribución al público (F19)",
              "industrial": "DACG industrial (F18)"}
-PROHIBIDOS = ("{{", "}}", "{%", "%}", "POR CONFIRMAR", "XXXX")
+PROHIBIDOS = ("{{", "}}", "{%", "%}", "POR CONFIRMAR", "XXXX", "a verificar")
 
 
 class DatosFaltantes(ValueError):
@@ -37,9 +37,14 @@ def _slug(s: str) -> str:
     return s[:60]
 
 
-def _verificar(exp: Expediente) -> None:
+def _verificar(exp: Expediente, fecha: date) -> None:
     f = [f"{x.ruta}: {x.descripcion}" for x in exp.faltantes(Instrumento.SASISOPA)]
     f += [f"conflicto sin resolver: {c.id} ({c.campo})" for c in exp.conflictos_pendientes()]
+    a = exp.fechas.fecha_arsh
+    if a is None:
+        f.append("fechas.fecha_arsh (fecha del ARSH vigente, elemento III)")
+    elif (fecha - a).days >= 1826:  # atajo: 5 años = 1826 días, error de ±1 día en bisiestos
+        f.append(f"fechas.fecha_arsh: ARSH vencido ({a:%d/%m/%Y}), tiene 5 años o más; actualizarlo")
     for s in exp.sustancias:
         if s.estado_fisico is None:
             f.append(f"sustancias[{s.clave()}].estado_fisico")
@@ -119,8 +124,8 @@ def generar_paquete(expediente: Expediente, carpeta_salida, regimen: str, *, log
     """
     if regimen not in REGIMENES:
         raise ValueError(f"régimen inválido: {regimen!r} (comercial|industrial)")
-    _verificar(expediente)
     fecha = fecha or expediente.fechas.elaboracion or date.today()
+    _verificar(expediente, fecha)
     cat = cargar_catalogo()
     ctx = _contexto(expediente, regimen, organigrama, fecha)
     salida = Path(carpeta_salida)
@@ -147,6 +152,9 @@ def generar_paquete(expediente: Expediente, carpeta_salida, regimen: str, *, log
                       "fundamento": fund(el)} for el in cat["elementos"] for d in el["documentos"]]
     ctx["matriz"].insert(1, {"elemento": "Sistema (todos)", "documento": "M-00 Manual del sistema SASISOPA",
                              "fundamento": f"Ley ASEA art. 13 [F21]; {cat['fundamento_regimen'][clave]}"})
+    malos = [m for m in PROHIBIDOS if any(m in x["fundamento"] for x in ctx["matriz"])]
+    if malos:
+        raise DatosFaltantes([f"matriz: fundamento sin confirmar {malos} (régimen {regimen})"])
     archivos, filas = [], []
     for _, el, d in docs:
         nombre = f"{d['codigo']}_{_slug(d['titulo'])}.docx"
@@ -182,6 +190,15 @@ def generar_paquete(expediente: Expediente, carpeta_salida, regimen: str, *, log
         else:
             ws.append([el["numero"], el["fraccion_ley_art13"], el["nombre"], d["codigo"], d["titulo"], d["tipo"],
                        nombre, fund(el), ", ".join(el["campos_expediente"]), "Pendiente HITL 4"])
+    if regimen == "industrial":  # documento puente (Anexo II, F18 art. 8 fr. III): elemento -> Anexo I -> documento
+        wp = wb.create_sheet("Documento puente")
+        wp.append(["Elemento", "Requisito Anexo I (F18)", "Documento del regulado", "Archivo"])
+        for c in wp[1]:
+            c.font = Font(bold=True)
+        for el, d, nombre in filas:
+            if el is not None:
+                wp.append([f"{el['numero']}. {el['nombre']}", el["fundamento"]["industrial"],
+                           f"{d['codigo']} {d['titulo']}", nombre])
     for col, w in zip("ABCDEFGHIJ", (5, 10, 40, 9, 55, 12, 45, 70, 40, 18)):
         ws.column_dimensions[col].width = w
     wb.save(matriz)

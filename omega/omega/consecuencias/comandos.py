@@ -16,13 +16,21 @@ def _pares(items: list[str] | None) -> dict[str, float]:
 
 
 def cmd_escenarios_exportar(args) -> int:
-    from .escenarios import exportar_excel, generar_escenarios
+    from .escenarios import exportar_excel, faltantes_anexo2, generar_escenarios
     exp = cargar(args.expediente)
     # conserva los escenarios del HAZOP (HZ-*): regenerar no debe borrar trabajo confirmado en HITL 2
+    antes = {e.id: e for e in exp.escenarios}
     exp.escenarios = [e for e in exp.escenarios if e.id.startswith("HZ-")] + generar_escenarios(exp, _pares(args.diametro_mm), _pares(args.charco_m))
+    ahora = {e.id: e for e in exp.escenarios}
+    for r in exp.resultados_consecuencias:  # un radio confirmado de un escenario cambiado o ausente no se puede usar
+        if r.confirmado_hitl3 and ahora.get(r.escenario) != antes.get(r.escenario):
+            r.confirmado_hitl3 = False
+            print(f"AVISO: escenario {r.escenario} cambió o ya no existe; su resultado HITL 3 quedó invalidado (reimportar y reconfirmar).", file=sys.stderr)
     guardar(exp, args.expediente)
     ruta = exportar_excel(exp.escenarios, args.salida)
     print(f"{len(exp.escenarios)} escenarios → {ruta} (para captura en PHAST/EFFECTS; POR CONFIRMAR plantilla de importación)")
+    for campo, ids in faltantes_anexo2(exp.escenarios).items():
+        print(f"FALTANTE Anexo 2: {campo} ({len(ids)} de {len(exp.escenarios)} escenarios; celda vacía)", file=sys.stderr)
     return 0
 
 
