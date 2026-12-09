@@ -3,7 +3,7 @@
  "fuente": "omega-asea/03_pipelines/pipeline_SASISOPA.md §2.1",
  "fundamento_regimen": {
   "industrial": "DACG industrial (F18), Anexo I",
-  "comercial": "DACG expendio y distribución al público (F19), Anexo II columna A; apartado exacto por elemento: POR CONFIRMAR (leer F19 Anexo II)"
+  "comercial": "DACG expendio y distribución al público (F19, DOF 16-06-2017, mod. 02-08-2018), Anexo II columna A, apartados I-XVIII (ver omega-asea/05_legal/sasisopa_fundamento_por_elemento.md)"
  },
  "elementos": [
   {
@@ -12,8 +12,8 @@
    "nombre": "Política",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. I [F21]",
-    "industrial": "DACG industrial Anexo I, I Política [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. I Política (p. 16) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. I Política (p. 19) [F19]"
    },
    "evidencia_minima": "Firmada por la alta dirección [F18 Anexo I, I.1.1]",
    "documentos": [
@@ -38,8 +38,8 @@
    "nombre": "Integridad física y operativa",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. II [F21]",
-    "industrial": "DACG industrial Anexo I, XI Integridad mecánica y aseguramiento de la calidad [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. XI Integridad mecánica y aseguramiento de la calidad (p. 21) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. XI Integridad Mecánica y Aseguramiento de la Calidad (págs. 29-30) [F19]"
    },
    "evidencia_minima": "Programa de inspección y mantenimiento",
    "documentos": [
@@ -67,8 +67,8 @@
    "nombre": "Identificación de riesgos, análisis, evaluación y consecuencias",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. III [F21]",
-    "industrial": "DACG industrial Anexo I, II Identificación de peligros y análisis de riesgos [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. II Identificación de peligros y análisis de riesgos (págs. 16-17; num. 3.1: actualizar cada 5 años) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. II Identificación de Peligros y Aspectos Ambientales, Análisis de Riesgo y Evaluación de Impactos Ambientales (págs. 19-21) [F19]"
    },
    "evidencia_minima": "ARSH vigente (< 5 años) + aspectos ambientales",
    "documentos": [
@@ -95,8 +95,8 @@
    "nombre": "Mejores prácticas y estándares",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. IV [F21]",
-    "industrial": "DACG industrial Anexo I, IX Mejores prácticas y estándares internacionales [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. IX Mejores prácticas y estándares (p. 19) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. IX Mejores Prácticas y Estándares (págs. 26-27) [F19]"
    },
    "evidencia_minima": "Lista de estándares adoptados",
    "documentos": [
@@ -120,8 +120,8 @@
    "nombre": "Objetivos, metas e indicadores",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. V [F21]",
-    "industrial": "DACG industrial Anexo I, IV Objetivos, metas e indicadores [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. IV Metas, objetivos e indicadores (p. 18) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. IV Objetivos, Metas e Indicadores (p. 22) [F19]"
    },
    "evidencia_minima": "Tabla con línea base y meta",
    "documentos": [
@@ -144,8 +144,8 @@
    "nombre": "Funciones y responsabilidades",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. VI [F21]",
-    "industrial": "DACG industrial Anexo I, V Funciones, responsabilidades y autoridad [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. V Funciones, responsabilidades y autoridad (p. 18) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. V Funciones, Responsabilidades y Autoridad (págs. 22-23) [F19]"
    },
    "evidencia_minima": "Organigrama, descripciones de puesto",
    "documentos": [
@@ -169,8 +169,8 @@
    "nombre": "Plan de capacitación",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. VII [F21]",
-    "industrial": "DACG industrial Anexo I, VI Competencia, capacitación y entrenamiento [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. VI Competencia, capacitación y entrenamiento (págs. 18-19; num. 3.3: actualización cada 3 años) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. VI Competencia del Personal, Capacitación y Entrenamiento (págs. 23-24) [F19]"
    },
    "evidencia_minima": "Diagnóstico de necesidades, programa, constancias",
    "documentos": [
@@ -200,8 +200,8 @@
    "nombre": "Control de actividades y procesos",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. VIII [F21]",
-    "industrial": "DACG industrial Anexo I, X Control de actividades y procesos [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. X Control de actividades y procesos (págs. 20-21) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. X Control de Actividades y Procesos (págs. 27-29) [F19]"
    },
    "evidencia_minima": "Procedimientos, permisos de trabajo, administración del cambio",
    "documentos": [
@@ -227,8 +227,8 @@
    "nombre": "Comunicación, difusión y consulta",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. IX [F21]",
-    "industrial": "DACG industrial Anexo I, VII Comunicación, participación y consulta [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. VII Comunicación, participación y consulta (p. 19) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. VII Comunicación, Participación y Consulta (págs. 25-26) [F19]"
    },
    "evidencia_minima": "Procedimiento + registros",
    "documentos": [
@@ -252,8 +252,8 @@
    "nombre": "Control de documentos",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. X [F21]",
-    "industrial": "DACG industrial Anexo I, VIII Control de documentos y registros [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. VIII Control de documentos y registros (p. 19) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. VIII Control de Documentos y Registros (p. 26) [F19]"
    },
    "evidencia_minima": "Lista maestra",
    "documentos": [
@@ -276,8 +276,8 @@
    "nombre": "Contratistas",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. XI [F21]",
-    "industrial": "DACG industrial Anexo I, XII Seguridad de contratistas [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. XII Seguridad de contratistas (págs. 21-22) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. XII Seguridad de Contratistas (págs. 30-31) [F19]"
    },
    "evidencia_minima": "Criterios de selección y supervisión",
    "documentos": [
@@ -301,8 +301,8 @@
    "nombre": "Prevención de accidentes y atención de emergencias",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. XII [F21]",
-    "industrial": "DACG industrial Anexo I, XIII Preparación y respuesta a emergencias [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. XIII Preparación y respuesta a emergencias (págs. 22-23) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. XIII Preparación y Respuesta a Emergencias (págs. 31-33) [F19]"
    },
    "evidencia_minima": "Protocolo y simulacros",
    "documentos": [
@@ -334,8 +334,8 @@
    "nombre": "Registro e investigación de incidentes",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. XIII [F21]",
-    "industrial": "DACG industrial Anexo I, XVI Investigación de incidentes y accidentes [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. XVI Investigación de incidentes y accidentes (págs. 23-24) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. XVI Investigación de Incidentes y Accidentes (págs. 34-35) [F19]"
    },
    "evidencia_minima": "Procedimiento de causa raíz",
    "documentos": [
@@ -363,8 +363,8 @@
    "nombre": "Monitoreo, verificación y evaluación",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. XIV [F21]",
-    "industrial": "DACG industrial Anexo I, XIV Monitoreo, verificación y evaluación [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. XIV Monitoreo, verificación y evaluación (p. 23) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. XIV Monitoreo, Verificación y Evaluación (p. 33) [F19]"
    },
    "evidencia_minima": "Indicadores, inspecciones",
    "documentos": [
@@ -388,8 +388,8 @@
    "nombre": "Auditorías internas y externas",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. XV [F21]",
-    "industrial": "DACG industrial Anexo I, XV Auditorías [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. XV Auditorías (p. 23; num. 4 externa por Auditores Externos) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. XV Auditorías (p. 34) [F19]"
    },
    "evidencia_minima": "Programa de auditoría",
    "documentos": [
@@ -412,8 +412,8 @@
    "nombre": "Aspectos legales y normativos",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. XVI [F21]",
-    "industrial": "DACG industrial Anexo I, III Requisitos legales [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. III Requisitos legales (p. 17) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. III Requisitos Legales (págs. 21-22) [F19]"
    },
    "evidencia_minima": "Matriz legal con evaluación de cumplimiento",
    "documentos": [
@@ -437,8 +437,8 @@
    "nombre": "Revisión de resultados",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. XVII [F21]",
-    "industrial": "DACG industrial Anexo I, XVII Revisión de resultados [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+    "industrial": "DACG industrial Anexo I, ap. XVII Revisión de resultados (p. 24) [F18]",
+    "comercial": "DACG expendio Anexo II, ap. XVII Revisión de Resultados (págs. 35-36) [F19]"
    },
    "evidencia_minima": "Minuta de revisión por la dirección",
    "documentos": [
@@ -461,8 +461,8 @@
    "nombre": "Informe periódico de desempeño",
    "fundamento": {
     "ley": "Ley ASEA art. 13 fr. XVIII [F21]",
-    "industrial": "DACG industrial art. 29 BIS y Anexo V (informe anual, primer trimestre) [F18]",
-    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II] y art. 37"
+    "industrial": "DACG industrial Anexo I, ap. XVIII Informes de desempeño [F18]",
+    "comercial": "DACG expendio Anexo II, ap. XVIII Informes de Desempeño (p. 36) [F19]"
    },
    "evidencia_minima": "Informe anual",
    "documentos": [

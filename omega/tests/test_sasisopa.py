@@ -86,14 +86,14 @@ def test_industrial_y_cli(tmp_path):
     assert any("Anexo I" in str(f[7]) for f in ws.iter_rows(min_row=2, values_only=True))
 
 
-def test_arsh_vencido_o_ausente_y_comercial_bloqueado(tmp_path):
+def test_arsh_vencido_o_ausente_y_comercial_con_fundamento(tmp_path):
     for fa in (date.today() - timedelta(days=2000), None):
         e = _exp()
         e.fechas.fecha_arsh = fa
         with pytest.raises(DatosFaltantes, match="fecha_arsh"):
             generar_paquete(e, tmp_path, "industrial")
-    with pytest.raises(DatosFaltantes, match="sin confirmar"):  # apartado F19 por elemento: POR CONFIRMAR
-        generar_paquete(_exp(), tmp_path, "comercial")
+    # F19 Anexo II ap. I-XVIII confirmado (05_legal/sasisopa_fundamento_por_elemento.md): comercial ya genera
+    generar_paquete(_exp(), tmp_path / "com", "comercial")
 
 
 def test_documento_puente_industrial(paquete):
