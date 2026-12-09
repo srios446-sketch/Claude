@@ -7,7 +7,7 @@
 - **MIA:** se previene una sola vez por requisitos (**LFPA 17-A**) y se pide información de fondo una sola vez en **40 días** (**REIA 22**); resolución en **60 días** (**LGEEPA 35 BIS**, REIA 46) = **82 días naturales** en la ASEA; se **niega** solo por las 3 causas de **LGEEPA 35 fr. III** (ilegalidad, especies en riesgo, falsedad).
 - **ARSH/Estudio de riesgo:** si va dentro de la MIA sigue su mismo procedimiento (**LGEEPA 30**, **REIA 17–18**); el Estudio de Riesgo Ambiental de instalación en operación y el PPA son trámites aparte (**LGEEPA 147**; 88 días naturales).
 - **SASISOPA:** Industrial → Registro en **15 días hábiles** y Autorización en **90 días hábiles** (DACG Ind. 11 y 19); Comercial → **60 días hábiles** (DACG Com. 11 y 31). Se niega por no cumplir requisitos o no atender observaciones.
-- **Silencio = negativa ficta** en los tres (**LFPA 17**).
+- **Silencio = negativa ficta** en los tres (**LFPA 17**). Excepción: el Informe Preventivo (00-041) totalmente regulado por NOM se resuelve en 20 días y el silencio tiene efecto positivo (**REIA 33**).
 - **Regla de oro anti-rechazo:** si la autoridad no previene dentro de su plazo, **ya no puede desechar por incompleto** (LFPA 17-A párr. 3).
 
 ---
@@ -38,7 +38,7 @@
 
 - → **Deficiencias formales:** se avisan al ingresar y se corrigen en el acto (**REIA 20**; LFPA 43).
 - → **Integración del expediente:** 10 días (**LGEEPA 35**; **REIA 21**).
-- → **Prevención por requisitos faltantes:** una sola vez, por escrito; plazo para subsanar **no menor de 5 días hábiles**; si no se atiende → **desechamiento** (**LFPA 17-A**). La ficha CNARTyS reportaría 10 días hábiles para prevenir (POR CONFIRMAR).
+- → **Prevención por requisitos faltantes:** una sola vez, por escrito; plazo para subsanar **no menor de 5 días hábiles**; si no se atiende → **desechamiento** (**LFPA 17-A**). La prevención se emite dentro del **primer tercio del plazo de resolución** (en la MIA ≈ 28 días); 10 días hábiles solo de no requerirse resolución alguna (**LFPA 17-A**).
 - → **Información adicional de fondo:** una sola vez, dentro de **40 días** de integrado el expediente; **suspende** el plazo; suspensión máxima **60 días** (**REIA 22**; **LGEEPA 35 BIS párr. 2**).
 - → **Caducidad:** si no se entrega la información adicional (**REIA 22**) o por 3 meses de paralización imputable al promovente (**LFPA 60**).
 
@@ -58,7 +58,7 @@
 
 - → **Consulta pública** (si alguien la pide): extracto en periódico en 5 días; solicitud ciudadana en 10 días; observaciones en 20 días (**LGEEPA 34**; REIA 40–43).
 - → **Resolutivos posibles:** autorizar, autorizar condicionado (total o parcial), negar (**LGEEPA 35**; **REIA 45**).
-- → **Silencio:** **negativa ficta** (**LFPA 17**).
+- → **Silencio:** **negativa ficta** (**LFPA 17**). Excepción: el Informe Preventivo (00-041) totalmente regulado por NOM se resuelve en 20 días y el silencio tiene efecto positivo (**REIA 33**).
 - → **Medio de defensa:** recurso de revisión o juicio de nulidad (**LANSI 24**).
 
 ---
@@ -150,4 +150,4 @@ El análisis de riesgo, cuando va dentro de la manifestación, sigue ese mismo c
 
 Para el sistema de administración industrial, primero se registra la conformación, que se resuelve en quince días hábiles, y luego se autoriza la implementación, en noventa días hábiles. Para el sistema comercial, registro y autorización se resuelven en sesenta días hábiles. En ambos casos la negativa procede por no cumplir requisitos o no atender observaciones. Desde noviembre de dos mil veintiséis ya no se entregan informes semestrales.
 
-En los tres trámites, si la autoridad no contesta a tiempo, la respuesta se entiende negativa.
+En los tres trámites, si la autoridad no contesta a tiempo, la respuesta se entiende negativa. La excepción es el informe preventivo totalmente regulado por una norma: se resuelve en veinte días y el silencio cuenta como aprobación.

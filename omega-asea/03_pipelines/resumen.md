@@ -2,7 +2,7 @@
 
 **Respuesta**: ya están especificados los 3 procesos, con sus entradas, pasos, gates, salidas, trámite, causas de rechazo y mapeo a O.M.E.G.A. Lo que más falta en O.M.E.G.A. **no son los documentos, sino los controles**: checklist del expediente, consistencia entre documentos y calendario de plazos.
 
-- → **MIA**: 4 homoclaves (015-A/C particular, 024/015-B regional), **82 días naturales**, guía ASEA de **8 capítulos**, SHP/KML en **Lambert WGS84**, 1 impreso + 4 memorias + versión pública + resumen ≤ 20 cuartillas. Derechos 2026: **$48,339 / $96,680 / $145,022** (particular). → `pipeline_MIA.md`
+- → **MIA**: 4 homoclaves (015-A/C particular, 024/015-B regional), **82 días naturales**, guía ASEA de **8 capítulos**, SHP/KML en **Lambert WGS84**, 1 impreso + 4 memorias + versión pública + resumen ≤ 20 cuartillas. Derechos (texto LFD; cuota del año POR CONFIRMAR en Anexo 19 RMF vigente al pagar): **$48,339 / $96,680 / $145,022** (particular). → `pipeline_MIA.md`
 - → **ERA/ARSH**: una sola **Guía ARSH 2020** con **10 apartados**, que se mapean 1:1 a los caps. 1–10. **Tabla 31**: 5/1.4 kW/m², 1/0.5 psi, IDLH/TLV. Escenarios: peor caso + 20 % + alternos; **1.5 m/s A-B/F**; TNT al 10 %. ARSH **cada 5 años**. → `pipeline_ARSH.md`
 - → **SASISOPA**: régimen industrial (**00-021** registro, **00-022** autorización, 124 días naturales) vs. expendio (**01-005**, 82 días naturales). Los **18 elementos** vienen de la Ley ASEA art. 13. Desde el **02-11-2026** ya no se entregan los informes semestrales ni el de auditoría; sigue el **anual 00-027**. → `pipeline_SASISOPA.md`
 - → **26 causas de rechazo** con su prevención → `causas_rechazo.md`

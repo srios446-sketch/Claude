@@ -10,7 +10,7 @@
 - **Plazo de resolución**: la ley dice 60 días [F1 art. 35 Bis][F2 art. 46]. La ASEA lo fijó en **82 días naturales** para las 4 homoclaves (acuerdo DOF 26-nov-2020) [F8]. **Información adicional**: una sola vez, dentro de los 40 días siguientes a integrar el expediente. **Suspende** el plazo hasta 60 días. Si no se entrega, el trámite puede **caducar** [F2 art. 22][F3 art. 60].
 - **3 causales de negativa** [F1 art. 35 fr. III]: **contravenir normas** (incluye POET, PDU y ANP), **afectar especies en riesgo** y **falsedad de información**.
 - **La guía ASEA vigente tiene 8 capítulos**, igual que el REIA art. 12 [F4][F2]. Exige **shapefile + KML** en **Cónica Conforme de Lambert (WGS84)**, **1 impreso + 4 memorias**, **versión pública testada** y **resumen ≤ 20 cuartillas** [F4 cap. II y VIII].
-- **Derechos 2026** (LFD 194-H): particular **$48,338.98 / $96,680.23 / $145,021.50 (texto LFD; **cuota del año POR CONFIRMAR** en Anexo 19 RMF vigente al pagar)**; regional **$63,258.58 / $126,514.87 / $189,771.14**. El nivel sale de la Tabla A (ANP, cambio de uso de suelo forestal, sustancia de alto riesgo) [F9].
+- **Derechos** (LFD 194-H): particular **$48,338.98 / $96,680.23 / $145,021.50 (texto LFD; **cuota del año POR CONFIRMAR** en Anexo 19 RMF vigente al pagar)**; regional **$63,258.58 / $126,514.87 / $189,771.14**. El nivel sale de la Tabla A (ANP, cambio de uso de suelo forestal, sustancia de alto riesgo) [F9].
 - **Lo que le falta a O.M.E.G.A.**: árbol de modalidad y homoclave, vinculación jurídica (cap. III), SIG en Lambert/WGS84, versión pública, generador del expediente y motor de consistencia entre MIA, ERA, planos y solicitud.
 
 ---
@@ -176,7 +176,7 @@
 | F6 | Trámites en materia de impacto ambiental | ASEA | página de 07-09-2017, consultada 09-12-2026 | lista de homoclaves | https://www.gob.mx/asea/documentos/tramites-en-materia-de-impacto-ambiental |
 | F7 | Ficha ASEA-00-015-C (página del trámite) | ASEA | 29-03-2021 | Segundo Listado, ventanilla, horario, montos 2023 | https://www.gob.mx/asea/documentos/asea-00-015-c |
 | F8 | Acuerdo que simplifica los tiempos de respuesta de trámites ASEA | ASEA | DOF 26-11-2020 (firmado 11-11-2020) | 015-A/B/C y 024: de 60 días hábiles a **82 días naturales** | https://sidof.segob.gob.mx/notas/docFuente/5605872 |
-| F9 | Ley Federal de Derechos | Congreso | últ. ref. DOF 13-11-2026; cuotas 2026 según RMF Anexo 4 (DOF 28-12-2025) | art. 194-H, Tablas A y B | https://www.diputados.gob.mx/LeyesBiblio/pdf/LFD.pdf |
+| F9 | Ley Federal de Derechos | Congreso | últ. ref. DOF 13-11-2026; cuotas según Anexo 19 de la RMF vigente al pagar | art. 194-H, Tablas A y B | https://www.diputados.gob.mx/LeyesBiblio/pdf/LFD.pdf |
 | F10 | Acuerdo de simplificación ASEA (formatos de pozos; elimina los informes SASISOPA ASEA-00-026, -028 y -029; ver 01_fundamentos F10) | ASEA | DOF 02-11-2026 | no toca la MIA | https://www.gob.mx/asea/articulos/se-publica-el-acuerdo-por-el-que-se-establecen-acciones-de-simplificacion-para-tramites-que-se-realizan-ante-la-asea |
 | F11 | Acuerdo de simplificación ASEA (licencias de estaciones, LAU, 02-008/009-D) | ASEA | 2025 (fecha DOF **POR CONFIRMAR**; despachos dicen 05-11-2025) | no toca MIA | https://sidof.segob.gob.mx/notas/docFuente/5771951 |
 | F12 | Acuerdo de simplificación de impacto ambiental de **SEMARNAT** (no aplica a la ASEA) | SEMARNAT | DOF 01-04-2026 | contraste | https://dof.gob.mx/nota_detalle.php?codigo=5783845&fecha=01%2F04%2F2026 |

@@ -42,7 +42,7 @@
     - **ASEA-01-007** = autorización de distribución
   - **ERA de instalaciones en operación:** **ASEA-00-032** [F12] (ficha no leída directamente).
 - → **Reglas anti-rechazo verificadas** ✔ [F7][F17]:
-  - **Prevención:** la ASEA la emite **una sola vez**, dentro de el primer tercio del plazo de resolución (LFPA 17-A; 10 días hábiles solo sin plazo de resolución; ver 05_legal). Tienes **≥5 días hábiles** para subsanar. Si no la desahogas, o la desahogas "en tiempo pero no en forma", el trámite **se desecha** (art. 17-A LFPA).
+  - **Prevención:** la ASEA la emite **una sola vez**, dentro de el primer tercio del plazo de resolución (LFPA 17-A; 10 días hábiles solo de no requerirse resolución alguna; ver 05_legal). Tienes **≥5 días hábiles** para subsanar. Si no la desahogas, o la desahogas "en tiempo pero no en forma", el trámite **se desecha** (art. 17-A LFPA).
   - **Información adicional de la MIA:** la ASEA la pide dentro de 40 días hábiles. Tienes **máx. 60 días hábiles** para entregarla; si no, hay **caducidad**.
   - **MIA con actividad altamente riesgosa:** sin **pago de derechos del ERA** o sin el **ERA en físico y electrónico**, la ASEA aplica apercibimiento y luego **desechamiento por omisión de pago**.
 - → **Cambios 2025 verificados** ✔:
@@ -121,7 +121,7 @@
 ## 3. Materiales que enseñan explícitamente errores comunes o causas de prevención/rechazo
 
 - → **[F7] Manual de Evaluación de Impacto Ambiental (ASEA, 2020).** Es **la fuente oficial más útil para "cero rechazos"** ✔:
-  - **Prevención:** la ASEA la emite dentro de **el primer tercio del plazo de resolución (LFPA 17-A; 10 días hábiles solo sin plazo de resolución; ver 05_legal)** desde la recepción. El plazo para subsanar es **≥5 días hábiles**. Si no la desahogas, o la desahogas **"en tiempo pero no en forma"**, el trámite **se desecha** (art. 17-A LFPA).
+  - **Prevención:** la ASEA la emite dentro de **el primer tercio del plazo de resolución (LFPA 17-A; 10 días hábiles solo de no requerirse resolución alguna; ver 05_legal)** desde la recepción. El plazo para subsanar es **≥5 días hábiles**. Si no la desahogas, o la desahogas **"en tiempo pero no en forma"**, el trámite **se desecha** (art. 17-A LFPA).
   - **Información adicional:** la ASEA la pide dentro de **40 días hábiles** desde la integración del expediente. Tienes **máx. 60 días hábiles** para responder; si no, la ASEA declara la **caducidad** (art. 60 LFPA y 22 REIA).
   - **Regla UGI-MIA-RO-09:** si la actividad es altamente riesgosa, el evaluador verifica (a) el **pago de derechos del ERA** y (b) el **ERA en físico y electrónico**. Si falta algo, primero hay apercibimiento y luego **"Desechamiento por omisión de pago correcto"**.
 - → **[F17] Manual SASISOPA Comercial (v2.0, ago-2025):** define el "oficio de prevención" y el "desechar el trámite", y transcribe el art. 17-A LFPA:
