@@ -161,6 +161,14 @@ def a05(ctx: Contexto) -> Resultado:
     return falla(f"{ruta.name}: sin nombre y firma: {', '.join(sin)}") if sin else pasa("tres firmas presentes")
 
 
+@regla("A06", "ARSH: fuentes de las escalas de frecuencia y severidad confirmadas", ARSH, S.P1,
+       "Guía ARSH 2020 §5.4.1.4 (valores justificados con base de datos propia o bibliografía, indicando la fuente)")
+def a06(ctx: Contexto) -> Resultado:
+    from omega.arsh.hazop import escalas, pendiente
+    p = pendiente(escalas())
+    return falla(f"fuente sin confirmar en las escalas: {', '.join(p)}") if p else pasa("fuentes de las escalas confirmadas")
+
+
 # ------------------------------------------------------------------ PPA
 @regla("P01", "PPA: existe el documento (el ERA ingresa junto con el PPA)", {"PPA"}, S.P1,
        "ficha ASEA-00-032 (ERA ingresa con el PPA); auditoría H1 PLAN_22DIC")
@@ -169,5 +177,17 @@ def p01(ctx: Contexto) -> Resultado:
     return pasa(r[0].name) if r else falla("no hay PPA_*.docx en la carpeta")
 
 
-bloqueada("B08", "PPA referencia los escenarios del ARSH", {"PPA"}, S.P1, "sin fuente: Guía PPA 011 no está en el repo",
-          "la estructura de secciones del PPA (numerales 4.1-4.5) no está verificada; no se exige hasta tener la guía")
+@regla("B08", "PPA referencia los escenarios del ARSH (todos con resultados confirmados)", {"PPA"}, S.P1,
+       "Guía PPA 011 ASEA numeral 9.1 (catálogo de escenarios del ERA con sus radios) y 10.1")
+def b08(ctx: Contexto) -> Resultado:
+    from omega.arsh import SinResultadosConfirmados, radios
+    d, ruta = _docx(ctx, "PPA_*.docx")
+    if d is None:
+        return falla("no hay PPA_*.docx en la carpeta")
+    try:
+        ids = {r["escenario"] for r in radios(ctx.exp)}
+    except SinResultadosConfirmados as e:
+        return falla(str(e))
+    claves = {c.text for t in d.tables if t.rows[0].cells[0].text == "Clave del escenario" for f in t.rows[1:] for c in f.cells[:1]}
+    faltan = sorted(ids - claves)
+    return falla(f"{ruta.name}: escenarios del ERA que el PPA no referencia: {', '.join(faltan)}") if faltan else pasa(f"{len(ids)} escenario(s) referenciados")

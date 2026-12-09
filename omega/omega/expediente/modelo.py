@@ -182,6 +182,11 @@ class Proyecto(Base):
     tipo_instalacion: TipoInstalacion | None = None
     etapa: Literal["diseno", "construccion", "operacion", "cierre"] | None = None
     descripcion: str | None = None
+    curr: str | None = None                        # Clave Única de Registro del Regulado (PPA 5.1.III)
+    autorizacion_sasisopa: str | None = None       # PPA 5.1.IV
+    oficio_impacto_riesgo: str | None = None       # PPA 5.2.VI
+    oficio_observaciones_era: str | None = None    # PPA 5.2.VII
+    trabajadores_por_turno: int | None = Field(None, ge=0)  # PPA 5.2.V
 
     @field_validator("rfc")
     @classmethod
@@ -401,6 +406,7 @@ class FilaHazop(Base):
     frecuencia: int = Field(ge=1)
     severidad: int = Field(ge=1)
     recomendacion: str | None = None
+    receptor: str | None = None            # personal | poblacion | ambiente | instalacion_produccion
     parametro: str | None = None
     palabra_guia: str | None = None
     origen: str | None = None              # "BORRADOR IA" si lo propuso Claude; sigue siendo HITL 2

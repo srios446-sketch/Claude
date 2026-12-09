@@ -23,11 +23,12 @@ class ErrorBorrador(ValueError):
 def _tool(esc: dict) -> dict:
     fila = {"type": "object", "additionalProperties": False,
             "required": ["nodo", "parametro", "palabra_guia", "desviacion", "causa", "consecuencia", "salvaguardas",
-                         "frecuencia", "severidad", "recomendacion"],
+                         "frecuencia", "severidad", "recomendacion", "receptor"],
             "properties": {"nodo": _TXT, "parametro": _TXT, "palabra_guia": _TXT, "desviacion": _TXT, "causa": _TXT,
                            "consecuencia": _TXT, "salvaguardas": _TXT, "recomendacion": _TXT,
+                           "receptor": {"type": "string", "enum": list(esc["severidad"])},
                            "frecuencia": {"type": "integer", "enum": [int(i) for i in esc["frecuencia"]]},
-                           "severidad": {"type": "integer", "enum": [int(i) for i in esc["severidad"]]}}}
+                           "severidad": {"type": "integer", "enum": sorted({int(i) for d in esc["severidad"].values() for i in d["niveles"]})}}}
     return {"name": "registrar_hazop", "description": "Registra las filas del borrador HAZOP.",
             "input_schema": {"type": "object", "required": ["filas"], "properties": {"filas": {"type": "array", "items": fila}}}}
 
@@ -57,7 +58,7 @@ def borrador_hazop(exp: Expediente, cliente=None, esc: dict | None = None) -> li
     prompt = ("Eres facilitador HAZOP. Con los datos del expediente (JSON) propone filas HAZOP por nodo: parámetro, palabra guía, "
               "desviación, causa, consecuencia, salvaguardas (solo las que consten en los datos; si no constan, dilo), frecuencia "
               f"y severidad con estas escalas: frecuencia {json.dumps(esc['frecuencia'], ensure_ascii=False)}; severidad "
-              f"{json.dumps(esc['severidad'], ensure_ascii=False)}. Usa solo ids de nodo existentes. Riesgo alto o crítico exige "
+              f"por receptor (una fila por receptor afectado) {json.dumps(esc['severidad'], ensure_ascii=False)}. Usa solo ids de nodo existentes. Riesgo alto o crítico exige "
               "recomendación. No inventes datos del proyecto.\n\n" + _contexto(exp))
     r = cliente.messages.create(model=MODELO, max_tokens=8000, tools=[_tool(esc)],
                                 tool_choice={"type": "tool", "name": "registrar_hazop"},

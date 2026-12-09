@@ -42,8 +42,8 @@ def _xlsx(ruta, filas):
     return ruta
 
 
-ALTO = ["N1", "Más flujo", "Sobrellenado", "Derrame", "Sensor", 4, 4, None, "Instalar paro por alto nivel"]
-BAJO = ["N1", "Menos flujo", "Bomba", "Paro", "Alarma", 1, 2, None, None]
+ALTO = ["N1", "Más flujo", "Sobrellenado", "Derrame", "Sensor", 4, 4, None, "Instalar paro por alto nivel", "Flujo", "Más", None, "ambiente"]
+BAJO = ["N1", "Menos flujo", "Bomba", "Paro", "Alarma", 1, 2, None, None, "Flujo", "Menos", None, "personal"]
 
 
 def _confirmado(exp):
@@ -56,6 +56,7 @@ def _confirmado(exp):
 def test_plantilla_tiene_hojas(tmp_path):
     wb = load_workbook(plantilla(_exp(), tmp_path / "p.xlsx"))
     assert wb.sheetnames == ["HAZOP", "Nodos", "Escalas", "Matriz"]
+    assert [c.value for c in wb["HAZOP"][1]][-4:] == ["parametro", "palabra_guia", "origen", "receptor"]
 
 
 def test_importar_sin_confirmacion_falla(tmp_path):
@@ -67,11 +68,11 @@ def test_importar_sin_confirmacion_falla(tmp_path):
 
 
 def test_importar_rechaza_datos_invalidos(tmp_path):
-    malo = ["N9", "d", "c", "k", None, 7, 2, None, None]
+    malo = ["N9", "d", "c", "k", None, 7, 2, None, None, None, None, None, "marte"]
     with pytest.raises(ErrorHazop) as e:
         importar(_exp(), _xlsx(tmp_path / "h.xlsx", [malo]), "Ana", True)
-    assert "nodo 'N9'" in str(e.value) and "frecuencia=7" in str(e.value)
-    sin_rec = ALTO[:-1] + [None]
+    assert "nodo 'N9'" in str(e.value) and "frecuencia=7" in str(e.value) and "receptor 'marte'" in str(e.value)
+    sin_rec = ALTO[:8] + [None] + ALTO[9:]
     with pytest.raises(ErrorHazop, match="exige recomendación"):
         importar(_exp(), _xlsx(tmp_path / "h2.xlsx", [sin_rec]), "Ana", True)
 
@@ -123,6 +124,9 @@ def test_generar_todo_y_cli(tmp_path):
     p = generar_ppa(exp, tmp_path / "p")
     tp = _texto_docx(p["docx"])
     assert "Programa para la Prevención de Accidentes" in tp and "FALTA EN EXPEDIENTE: brigadas" in tp
+    assert "FALTA EN EXPEDIENTE: proyecto.curr" in tp and "Tabla 6. Plan de Acción" in tp and "HZ-N1-1" in tp
+    assert "escalas.json" not in tp and "escalas.json" not in t and "Tabla 29" in t and "Tabla 16" in t and "Tabla 28" in t
+    assert "Guía PPA ASEA 011" in p["reporte"].read_text(encoding="utf-8") and "4.1-4.5" not in p["reporte"].read_text(encoding="utf-8")
     assert "POR CONFIRMAR" in p["reporte"].read_text(encoding="utf-8")
     # CLI
     ruta = tmp_path / "expediente.json"
@@ -148,7 +152,7 @@ def _cliente(filas):
 
 FILA_IA = {"nodo": "N1", "parametro": "Flujo", "palabra_guia": "Más", "desviacion": "Más flujo", "causa": "Sobrellenado",
            "consecuencia": "Derrame", "salvaguardas": "Sensor", "frecuencia": 4, "severidad": 4,
-           "recomendacion": "Paro por alto nivel"}
+           "recomendacion": "Paro por alto nivel", "receptor": "ambiente"}
 
 
 def _exp_ia():
@@ -162,7 +166,7 @@ def test_borrador_valido_escribe_xlsx_con_origen(tmp_path):
     filas = borrador_hazop(exp, _cliente([FILA_IA]))
     assert filas[0].origen == "BORRADOR IA" and filas[0].confirmado_por is None
     ws = load_workbook(plantilla(exp, tmp_path / "b.xlsx", filas=filas))["HAZOP"]
-    assert ws["L1"].value == "origen" and ws["L2"].value == "BORRADOR IA" and ws["K2"].value == "Más"
+    assert ws["L1"].value == "origen" and ws["M2"].value == "ambiente" and ws["L2"].value == "BORRADOR IA" and ws["K2"].value == "Más"
     assert importar(exp, tmp_path / "b.xlsx", "Ana", True).hazop[0].origen == "BORRADOR IA"  # sigue pasando por HITL 2
     with pytest.raises(ErrorHazop, match="HITL 2"):
         importar(exp, tmp_path / "b.xlsx", "Ana", False)
@@ -181,3 +185,14 @@ def test_borrador_sin_llave_o_sin_descripcion(monkeypatch):
         borrador_hazop(_exp_ia())
     with pytest.raises(ErrorBorrador, match="descripcion"):
         borrador_hazop(_exp(), _cliente([FILA_IA]))
+
+
+def test_fuentes_pendientes_bloquean_y_escalas_son_datos(tmp_path):
+    from omega.arsh.hazop import escalas, pendiente
+    esc = escalas()
+    assert set(pendiente(esc)) == set(esc["fuentes"])
+    esc["fuentes"] = {k: "Base de datos propia del Regulado" for k in esc["fuentes"]}
+    assert pendiente(esc) == []
+    exp = _confirmado(importar(_exp(), _xlsx(tmp_path / "h.xlsx", [ALTO]), "Ana", True))
+    t = _texto_docx(generar_arsh(exp, tmp_path / "a", escalas=esc)["docx"])
+    assert "Base de datos propia del Regulado" in t and "FUENTE PENDIENTE" not in t

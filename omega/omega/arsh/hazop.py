@@ -11,7 +11,7 @@ from openpyxl.styles import Font, PatternFill
 from omega.expediente.modelo import EscenarioRiesgo, Expediente, FilaHazop
 
 COLUMNAS = ["nodo", "desviacion", "causa", "consecuencia", "salvaguardas", "frecuencia", "severidad", "riesgo", "recomendacion",
-            "parametro", "palabra_guia", "origen"]
+            "parametro", "palabra_guia", "origen", "receptor"]
 _OBLIG = ["nodo", "desviacion", "causa", "consecuencia"]
 _COLOR = {"bajo": "C6EFCE", "medio": "FFEB9C", "alto": "F4B183", "critico": "FF7C80"}
 
@@ -30,6 +30,11 @@ def nivel(f: int, s: int, esc: dict) -> str:
     return "bajo" if r <= n["bajo_max"] else "medio" if r <= n["medio_max"] else "alto" if r <= n["alto_max"] else "critico"
 
 
+def pendiente(esc: dict) -> list[str]:
+    """Fuentes de las escalas aún sin confirmar (la Guía ARSH 5.4.1.4 exige citarlas)."""
+    return [k for k, v in esc["fuentes"].items() if not str(v).strip() or "POR CONFIRMAR" in str(v).upper()]
+
+
 def plantilla(exp: Expediente, ruta: str | Path, esc: dict | None = None, filas: list[FilaHazop] | None = None) -> Path:
     esc = esc or escalas()
     wb = Workbook()
@@ -41,7 +46,7 @@ def plantilla(exp: Expediente, ruta: str | Path, esc: dict | None = None, filas:
     nodos = exp.nodos or []
     for f in filas or []:
         ws.append([f.nodo, f.desviacion, f.causa, f.consecuencia, f.salvaguardas, f.frecuencia, f.severidad, None,
-                   f.recomendacion, f.parametro, f.palabra_guia, f.origen])
+                   f.recomendacion, f.parametro, f.palabra_guia, f.origen, f.receptor])
     for r in range(2, 202):  # fórmula de riesgo; la importación la recalcula, no confía en ella
         ws.cell(r, 8, f'=IF(AND(ISNUMBER(F{r}),ISNUMBER(G{r})),F{r}*G{r},"")')
     ws2 = wb.create_sheet("Nodos")
@@ -50,19 +55,23 @@ def plantilla(exp: Expediente, ruta: str | Path, esc: dict | None = None, filas:
         ws2.append([n.id, n.descripcion, n.dti, ", ".join(n.equipos)])
     ws3 = wb.create_sheet("Escalas")
     ws3.append(["", "Estado", esc["estado"]])
-    for k in ("frecuencia", "severidad"):
-        for i, t in esc[k].items():
-            ws3.append([k, int(i), t])
-    n_ = len(esc["frecuencia"])
+    for i, t in esc["frecuencia"].items():
+        ws3.append(["frecuencia", int(i), t, esc["fuentes"]["frecuencia"]])
+    for rec, d in esc["severidad"].items():
+        for i, t in d["niveles"].items():
+            ws3.append([f"severidad {d['etiqueta']}", int(i), t, esc["fuentes"][rec]])
     ws4 = wb.create_sheet("Matriz")
-    ws4.append(["frecuencia \\ severidad"] + list(range(1, n_ + 1)))
-    for f in range(1, n_ + 1):
-        ws4.append([f] + [f * s for s in range(1, n_ + 1)])
-        for s in range(1, n_ + 1):
-            lv = nivel(f, s, esc)
-            ws4.cell(f + 1, s + 1).fill = PatternFill("solid", fgColor=_COLOR[lv])
-    ws4.append([])
-    ws4.append(["Regiones (POR CONFIRMAR): " + "; ".join(f"{k} = {v}" for k, v in esc["regiones"].items())])
+    n_ = len(esc["frecuencia"])
+    for rec, d in esc["severidad"].items():
+        ws4.append([f"Matriz de riesgo: {d['etiqueta']} (frecuencia \\ severidad)"] + list(range(1, len(d["niveles"]) + 1)))
+        for f in range(1, n_ + 1):
+            ws4.append([f] + [f * s for s in range(1, len(d["niveles"]) + 1)])
+            for s_ in range(1, len(d["niveles"]) + 1):
+                ws4.cell(ws4.max_row, s_ + 1).fill = PatternFill("solid", fgColor=_COLOR[nivel(f, s_, esc)])
+        ws4.append([])
+    ws4.append(["Regiones: " + "; ".join(f"{k} = {v}" for k, v in esc["regiones"].items())])
+    if pendiente(esc):
+        ws4.append(["Escalas con fuente pendiente de confirmar: " + ", ".join(pendiente(esc))])
     ruta = Path(ruta)
     wb.save(ruta)
     return ruta
@@ -93,13 +102,17 @@ def validar(ruta: str | Path, exp: Expediente, esc: dict | None = None) -> list[
         if txt["nodo"] and txt["nodo"] not in nodos:
             errs.append(f"fila {n}: nodo {txt['nodo']!r} no está en el expediente")
         ok = True
-        for c, k in (("frecuencia", "frecuencia"), ("severidad", "severidad")):
+        if txt["receptor"] not in esc["severidad"]:
+            errs.append(f"fila {n}: receptor {txt['receptor']!r} inválido (use {sorted(esc['severidad'])})")
+            ok = False
+        for c, escala in (("frecuencia", esc["frecuencia"]),
+                          ("severidad", esc["severidad"].get(txt["receptor"], {}).get("niveles", {}))):
             try:
                 v = float(d[c])
-                assert v == int(v) and str(int(v)) in esc[k]
+                assert v == int(v) and str(int(v)) in escala
                 txt[c] = int(v)
             except (TypeError, ValueError, AssertionError):
-                errs.append(f"fila {n}: {c}={d[c]!r} fuera de la escala {sorted(esc[k])}")
+                errs.append(f"fila {n}: {c}={d[c]!r} fuera de la escala {sorted(escala)}")
                 ok = False
         if not ok or not all(txt[c] for c in _OBLIG):
             continue

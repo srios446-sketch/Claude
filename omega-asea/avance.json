@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T10:00",
+  "actualizado": "2026-12-09T11:00",
   "meta": "2026-12-22",
   "hitos": [
     {
@@ -30,7 +30,7 @@
       "id": "H4",
       "nombre": "Pilar A: ARSH/ERA + PPA",
       "peso": 15,
-      "avance": 50,
+      "avance": 70,
       "meta": "2026-12-16",
       "estado": "en_curso"
     },
@@ -46,7 +46,7 @@
       "id": "H6",
       "nombre": "Pilar B: MIA (ensamblador + HITL)",
       "peso": 10,
-      "avance": 60,
+      "avance": 70,
       "meta": "2026-12-19",
       "estado": "en_curso"
     },
@@ -54,7 +54,7 @@
       "id": "H7",
       "nombre": "Validador cero rechazos",
       "peso": 10,
-      "avance": 60,
+      "avance": 75,
       "meta": "2026-12-19",
       "estado": "en_curso"
     },
@@ -82,7 +82,7 @@
     "Revisión técnica final",
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
-  "nota": "H1 cerrado (reauditoría PASA). H4 ARSH/ERA+PPA+borrador HAZOP IA construido con datos sintéticos; PPA sin Guía 011 (POR CONFIRMAR). Estructura MIA corregida contra Guía 014 (80 subapartados). 139 pruebas pasan.",
+  "nota": "MIA PASA contra Guía 014. ARSH y PPA corregidos contra Guías 002/011 (pendiente reauditoría). Validador cubre MIA/ARSH/PPA; ARSH bloqueado (A06) hasta tener matriz de riesgo con fuente. 145 pruebas pasan.",
   "plan": "v2",
   "pendientes_sebastian": [
     {

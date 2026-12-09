@@ -61,7 +61,7 @@ def _arsh_listo(tmp_path):
 def test_arsh_pasa_y_falla(tmp_path):
     exp, r = _arsh_listo(tmp_path)
     e, _ = estados(exp, tmp_path / "a", "ARSH", "A")
-    assert e == {"A01": "PASA", "A02": "PASA", "A03": "PASA", "A04": "PASA", "A05": "FALLA"}  # firmas vacías
+    assert e == {"A01": "PASA", "A02": "PASA", "A03": "PASA", "A04": "PASA", "A05": "FALLA", "A06": "FALLA"}  # firmas vacías; fuentes de escalas pendientes
     d = Document(str(r["docx"]))
     for t in d.tables:
         if [c.text for c in t.rows[0].cells] == ["Función", "Nombre", "Firma"]:
@@ -88,4 +88,7 @@ def test_ppa_pasa_y_falla(tmp_path):
     generar_ppa(exp, tmp_path / "p")
     e, _ = estados(exp, tmp_path / "p", "PPA", "P")
     assert e["P01"] == "PASA"
-    assert next(x for x in REGISTRO if x.id == "B08").bloqueada  # sin fundamento: bloqueada, nunca PASA
+    assert not next(x for x in REGISTRO if x.id == "B08").bloqueada
+    assert estados(exp, tmp_path / "p", "PPA", "B")[0]["B08"] == "PASA"
+    exp.resultados_consecuencias[0].escenario = "HZ-N1-9"  # el PPA no referencia este escenario
+    assert estados(exp, tmp_path / "p", "PPA", "B")[0]["B08"] == "FALLA"
