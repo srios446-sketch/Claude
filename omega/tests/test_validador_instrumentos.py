@@ -92,3 +92,11 @@ def test_ppa_pasa_y_falla(tmp_path):
     assert estados(exp, tmp_path / "p", "PPA", "B")[0]["B08"] == "PASA"
     exp.resultados_consecuencias[0].escenario = "HZ-N1-9"  # el PPA no referencia este escenario
     assert estados(exp, tmp_path / "p", "PPA", "B")[0]["B08"] == "FALLA"
+
+
+def test_marcador_pendiente_de_confirmar():
+    """H-A8: el ARSH traduce POR CONFIRMAR a 'PENDIENTE DE CONFIRMAR'; el validador también debe detectarlo."""
+    from types import SimpleNamespace
+    from omega.validador.marcadores import buscar_marcadores
+    doc = SimpleNamespace(relativa="arsh.docx", texto="Fuente: [FUENTE PENDIENTE DE CONFIRMAR]")
+    assert [h.marcador for h in buscar_marcadores([doc], [])] == ["PENDIENTE DE CONFIRMAR"]

@@ -9,6 +9,8 @@ from omega.expediente.modelo import normalizar_texto
 
 PATRONES = [
     ("POR CONFIRMAR", re.compile(r"POR\s+CONFIRMAR", re.I)),
+    # el .docx del ARSH escribe "PENDIENTE DE CONFIRMAR" donde el dato interno dice POR CONFIRMAR
+    ("PENDIENTE DE CONFIRMAR", re.compile(r"PENDIENTE\s+DE\s+CONFIRMAR", re.I)),
     ("{{", re.compile(r"\{\{|\}\}|\{%")),
     ("XXX", re.compile(r"(?<![A-Za-z])X{3,}(?![A-Za-z])")),
     ("[PENDIENTE]", re.compile(r"\[\s*PENDIENTE[^\]]*\]|\bPENDIENTE\s+DE\s+LLENAR\b", re.I)),

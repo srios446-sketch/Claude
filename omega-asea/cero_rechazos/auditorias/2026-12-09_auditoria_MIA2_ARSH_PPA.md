@@ -146,3 +146,34 @@ Ninguno de los cinco está cubierto hoy en los generadores.
 
 ### Recomendación
 **MIA: APROBAR** la estructura. **ARSH y PPA: PEDIR CAMBIOS.** Hay que cerrar H-A1 a H-A3 en `generador.py` y `escalas.json`, y H-P1 y H-P2 en `generar_ppa`, antes de generar cualquier documento para ingresar.
+
+---
+
+## Verificación final (re-auditoría de los 5 P1, 09-12-2026)
+
+**Alcance:** solo H-A1, H-A2, H-A3, H-P1 y H-P2, más el fundamento de B08 (y A06, que el constructor creó para H-A3 e). Fuentes: copias oficiales `002_GU_A_ARSH.txt` y `011_GU_A_PPA_SH.txt` (file/1059308 y file/1059317), que volví a abrir en esta sesión. Leí el código; **no lo ejecuté**.
+
+| P1 | Estado | Evidencia |
+|---|---|---|
+| H-A1 (5.1) | **CERRADO** | `generador.py:147-173`: fecha de inicio de operación, tabla de vértices WGS84, Tabla 1 (TAG, tipo, capacidad, sustancia, códigos/materiales/presión de prueba), Tabla 2 (P y T de diseño y operación) y `_hitl` 5.1 con fenómenos naturales, accesos, terceros y 5.1.2-5.1.4. Los campos existen en `expediente/modelo.py` |
+| H-A2 (5.2) | **CERRADO** | `generador.py:174-187`: Tabla 16 con las 9 columnas, tabla de HDS (NOM-018-STPS-2015) y `_hitl` 5.2 con proceso, filosofía de operación y diagramas |
+| H-A3 (5.4.1.4) a-d | **CERRADO** | `_tablas_27_28` (l.44-50) con fuente; `escalas.json` tiene severidad por los 4 receptores y `fuentes`; `_matrices_y_tabla_29` (l.53-72) da una matriz por receptor con región y la Tabla 29 ordenada con región A/B/C; la ruta interna ya solo va al Reporte_HITL (l.231). A06 cita bien 5.4.1.4 (guía l.1533-1538: "indicando las fuentes o referencias bibliográficas") |
+| H-A3 (e) bloqueo | **ABIERTO · P1** | Ver H-A8 |
+| H-P1 (estructura 5-17) | **CERRADO** | `generar_ppa` (l.265-363) tiene los numerales 5 a 17 con los títulos de la guía, PAEI 14.1 y PAEE 14.2, Tabla 6 en el 13 y Tablas 1, 2, 3 y 5. Ya no existe la sección "Firmas" |
+| H-P2 (datos generales) | **CERRADO** | Tablas 5.1 fr. I-VII y 5.2 fr. I-VII (l.267-286) coinciden una a una con la guía l.217-280. La fr. IV de 5.2 (motivo) va como falta porque `Expediente` no tiene el campo; así lo pedía la corrección |
+
+**Hallazgo nuevo**
+- → **[P1] H-A8 El generador ARSH disfraza el marcador POR CONFIRMAR.** — evidencia: `generador.py:29-30` `_t()` cambia "POR CONFIRMAR" por "PENDIENTE DE CONFIRMAR", así que la verificación `PROHIBIDOS` de `_cerrar` (l.115) ya no lo detecta. A06 (`hazop.pendiente`) solo revisa `esc["fuentes"]` y no los rangos (`frecuencia`) ni los criterios (`severidad.*.niveles`), que hoy dicen "POR CONFIRMAR rango /año" y "POR CONFIRMAR criterio". Si alguien llena las fuentes y deja los rangos, A06 pasa y el ARSH sale con "Muy improbable (PENDIENTE DE CONFIRMAR rango /año)" en las Tablas 27 y 28. Es un documento para ingresar con un pendiente (regla 4). — corrección: borrar `_t` y usar el texto tal cual, para que PROHIBIDOS lo bloquee; o que `pendiente()` revise también `frecuencia`, `severidad` y `estado`. Agregar una prueba con fuentes llenas y rangos pendientes que debe fallar.
+
+**B08: fundamento**
+- → **VERIFICADO.** La guía 011 numeral 9.1 (l.487-495) habla de "una tabla con el catálogo de escenarios de riesgo… clave de escenario, descripción… radios potenciales de afectación", y 10.1 (l.578-583) remite a "los escenarios a que se hace referencia en el numeral 9.1". La cita de B08 es fiel.
+- → **[P3]** 9.1 dice "**podrá** generar"; el P1 de B08 es una decisión interna, no una obligación textual. 9.1 pide además que los escenarios vayan "ordenados de mayor a menor riesgo", y la tabla del numeral 9 (l.318-319) sigue el orden de `exp.escenarios`: conviene ordenarla.
+- → **[P3]** A la Tabla 3 del PPA le faltan los parámetros de fuga (tamaño, tasa, inventario, tiempo, P y T; guía l.525-532). Está cubierto por HITL "Parámetros de la simulación" (l.322).
+
+### Veredicto final por instrumento
+| Instrumento | Estado | Confianza | Bloqueadores P0/P1 |
+|---|---|---|---|
+| **ARSH/ERA** | **FALLA** | alta | 1 (H-A8) |
+| **PPA** | **PASA** (estructura del generador) | media (no ejecutado) | 0 |
+
+**Recomendación:** ARSH: **PEDIR CAMBIOS** (cerrar H-A8). PPA: **APROBAR** el generador. Cualquier PPA concreto sigue sujeto a que no lleve marcadores `[FALTA EN EXPEDIENTE…]` al ingresar.
