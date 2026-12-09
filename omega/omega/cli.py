@@ -124,6 +124,18 @@ def cmd_resumen(args) -> int:
     return 0
 
 
+def cmd_sasisopa_generar(args) -> int:
+    from omega.sasisopa import DatosFaltantes, generar_paquete
+
+    try:
+        r = generar_paquete(cargar(_ruta(args)), args.salida, args.regimen, logo=args.logo)
+    except DatosFaltantes as e:
+        print(e, file=sys.stderr)
+        return 1
+    print(f"{len(r['documentos'])} documentos, matriz {r['matriz']}, zip {r['zip']}")
+    return 0
+
+
 def construir_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="omega", description="O.M.E.G.A. · expediente maestro e ingesta")
     p.add_argument("--expediente", default=NOMBRE_ARCHIVO, help="ruta de expediente.json (por defecto ./expediente.json)")
@@ -158,6 +170,14 @@ def construir_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("resumen", help="resumen legible del expediente")
     s.add_argument("--salida")
     s.set_defaults(func=cmd_resumen)
+
+    s = sub.add_parser("sasisopa", help="paquete documental SASISOPA (H5)")
+    ss = s.add_subparsers(dest="subcomando", required=True)
+    g = ss.add_parser("generar", help="genera .docx, matriz .xlsx y .zip")
+    g.add_argument("--regimen", required=True, choices=["comercial", "industrial"])
+    g.add_argument("--salida", default="sasisopa_salida")
+    g.add_argument("--logo")
+    g.set_defaults(func=cmd_sasisopa_generar)
     return p
 
 

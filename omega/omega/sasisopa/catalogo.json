@@ -1,0 +1,484 @@
+{
+ "version": "1.0",
+ "fuente": "omega-asea/03_pipelines/pipeline_SASISOPA.md §2.1",
+ "fundamento_regimen": {
+  "industrial": "DACG industrial (F18), Anexo I",
+  "comercial": "DACG expendio y distribución al público (F19), Anexo II columna A; apartado por elemento: a verificar por el responsable (HITL 4)"
+ },
+ "elementos": [
+  {
+   "numero": 1,
+   "fraccion_ley_art13": "I",
+   "nombre": "Política",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. I [F21]",
+    "industrial": "DACG industrial Anexo I, I Política [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Firmada por la alta dirección [F18 Anexo I, I.1.1]",
+   "documentos": [
+    {
+     "codigo": "E01-1",
+     "tipo": "politica",
+     "titulo": "Política de seguridad industrial, seguridad operativa y protección ambiental"
+    }
+   ],
+   "campos_expediente": [
+    "proyecto.promovente",
+    "proyecto.representante_legal",
+    "proyecto.nombre"
+   ],
+   "bloques": [
+    "responsables"
+   ]
+  },
+  {
+   "numero": 2,
+   "fraccion_ley_art13": "II",
+   "nombre": "Integridad física y operativa",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. II [F21]",
+    "industrial": "DACG industrial Anexo I, XI Integridad mecánica y aseguramiento de la calidad [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Programa de inspección y mantenimiento",
+   "documentos": [
+    {
+     "codigo": "E02-1",
+     "tipo": "procedimiento",
+     "titulo": "Procedimiento de integridad mecánica y mantenimiento"
+    },
+    {
+     "codigo": "E02-2",
+     "tipo": "formato",
+     "titulo": "Formato de programa de inspección y mantenimiento"
+    }
+   ],
+   "campos_expediente": [
+    "equipos"
+   ],
+   "bloques": [
+    "equipos"
+   ]
+  },
+  {
+   "numero": 3,
+   "fraccion_ley_art13": "III",
+   "nombre": "Identificación de riesgos, análisis, evaluación y consecuencias",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. III [F21]",
+    "industrial": "DACG industrial Anexo I, II Identificación de peligros y análisis de riesgos [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "ARSH vigente (< 5 años) + aspectos ambientales",
+   "documentos": [
+    {
+     "codigo": "E03-1",
+     "tipo": "procedimiento",
+     "titulo": "Procedimiento de identificación de peligros y análisis de riesgos"
+    }
+   ],
+   "campos_expediente": [
+    "sustancias",
+    "equipos",
+    "nodos",
+    "receptores"
+   ],
+   "bloques": [
+    "riesgos",
+    "receptores"
+   ]
+  },
+  {
+   "numero": 4,
+   "fraccion_ley_art13": "IV",
+   "nombre": "Mejores prácticas y estándares",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. IV [F21]",
+    "industrial": "DACG industrial Anexo I, IX Mejores prácticas y estándares internacionales [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Lista de estándares adoptados",
+   "documentos": [
+    {
+     "codigo": "E04-1",
+     "tipo": "formato",
+     "titulo": "Formato de lista de estándares y mejores prácticas adoptados"
+    }
+   ],
+   "campos_expediente": [
+    "equipos",
+    "sustancias"
+   ],
+   "bloques": [
+    "equipos"
+   ]
+  },
+  {
+   "numero": 5,
+   "fraccion_ley_art13": "V",
+   "nombre": "Objetivos, metas e indicadores",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. V [F21]",
+    "industrial": "DACG industrial Anexo I, IV Objetivos, metas e indicadores [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Tabla con línea base y meta",
+   "documentos": [
+    {
+     "codigo": "E05-1",
+     "tipo": "formato",
+     "titulo": "Formato de objetivos, metas e indicadores"
+    }
+   ],
+   "campos_expediente": [
+    "proyecto.nombre"
+   ],
+   "bloques": [
+    "responsables"
+   ]
+  },
+  {
+   "numero": 6,
+   "fraccion_ley_art13": "VI",
+   "nombre": "Funciones y responsabilidades",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. VI [F21]",
+    "industrial": "DACG industrial Anexo I, V Funciones, responsabilidades y autoridad [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Organigrama, descripciones de puesto",
+   "documentos": [
+    {
+     "codigo": "E06-1",
+     "tipo": "procedimiento",
+     "titulo": "Procedimiento de funciones y responsabilidades (organigrama)"
+    }
+   ],
+   "campos_expediente": [
+    "proyecto.representante_legal",
+    "proyecto.responsable_tecnico"
+   ],
+   "bloques": [
+    "responsables"
+   ]
+  },
+  {
+   "numero": 7,
+   "fraccion_ley_art13": "VII",
+   "nombre": "Plan de capacitación",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. VII [F21]",
+    "industrial": "DACG industrial Anexo I, VI Competencia, capacitación y entrenamiento [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Diagnóstico de necesidades, programa, constancias",
+   "documentos": [
+    {
+     "codigo": "E07-1",
+     "tipo": "procedimiento",
+     "titulo": "Procedimiento de competencia, capacitación y entrenamiento"
+    },
+    {
+     "codigo": "E07-2",
+     "tipo": "formato",
+     "titulo": "Formato de programa y constancias de capacitación"
+    }
+   ],
+   "campos_expediente": [
+    "proyecto.responsable_tecnico",
+    "sustancias"
+   ],
+   "bloques": [
+    "responsables",
+    "sustancias"
+   ]
+  },
+  {
+   "numero": 8,
+   "fraccion_ley_art13": "VIII",
+   "nombre": "Control de actividades y procesos",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. VIII [F21]",
+    "industrial": "DACG industrial Anexo I, X Control de actividades y procesos [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Procedimientos, permisos de trabajo, administración del cambio",
+   "documentos": [
+    {
+     "codigo": "E08-1",
+     "tipo": "procedimiento",
+     "titulo": "Procedimiento de control de actividades y procesos, permisos de trabajo y administración del cambio"
+    }
+   ],
+   "campos_expediente": [
+    "equipos",
+    "sustancias",
+    "nodos"
+   ],
+   "bloques": [
+    "equipos",
+    "sustancias"
+   ]
+  },
+  {
+   "numero": 9,
+   "fraccion_ley_art13": "IX",
+   "nombre": "Comunicación, difusión y consulta",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. IX [F21]",
+    "industrial": "DACG industrial Anexo I, VII Comunicación, participación y consulta [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Procedimiento + registros",
+   "documentos": [
+    {
+     "codigo": "E09-1",
+     "tipo": "procedimiento",
+     "titulo": "Procedimiento de comunicación, difusión y consulta"
+    }
+   ],
+   "campos_expediente": [
+    "proyecto.correo",
+    "proyecto.responsable_tecnico"
+   ],
+   "bloques": [
+    "responsables"
+   ]
+  },
+  {
+   "numero": 10,
+   "fraccion_ley_art13": "X",
+   "nombre": "Control de documentos",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. X [F21]",
+    "industrial": "DACG industrial Anexo I, VIII Control de documentos y registros [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Lista maestra",
+   "documentos": [
+    {
+     "codigo": "E10-1",
+     "tipo": "formato",
+     "titulo": "Lista maestra de documentos y registros"
+    }
+   ],
+   "campos_expediente": [
+    "proyecto.nombre"
+   ],
+   "bloques": [
+    "responsables"
+   ]
+  },
+  {
+   "numero": 11,
+   "fraccion_ley_art13": "XI",
+   "nombre": "Contratistas",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. XI [F21]",
+    "industrial": "DACG industrial Anexo I, XII Seguridad de contratistas [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Criterios de selección y supervisión",
+   "documentos": [
+    {
+     "codigo": "E11-1",
+     "tipo": "procedimiento",
+     "titulo": "Procedimiento de selección y supervisión de contratistas"
+    }
+   ],
+   "campos_expediente": [
+    "ubicacion",
+    "equipos"
+   ],
+   "bloques": [
+    "equipos"
+   ]
+  },
+  {
+   "numero": 12,
+   "fraccion_ley_art13": "XII",
+   "nombre": "Prevención de accidentes y atención de emergencias",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. XII [F21]",
+    "industrial": "DACG industrial Anexo I, XIII Preparación y respuesta a emergencias [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Protocolo y simulacros",
+   "documentos": [
+    {
+     "codigo": "E12-1",
+     "tipo": "procedimiento",
+     "titulo": "Protocolo de respuesta a emergencias"
+    },
+    {
+     "codigo": "E12-2",
+     "tipo": "formato",
+     "titulo": "Formato de registro de simulacros"
+    }
+   ],
+   "campos_expediente": [
+    "sustancias",
+    "equipos",
+    "receptores",
+    "ubicacion"
+   ],
+   "bloques": [
+    "riesgos",
+    "receptores"
+   ]
+  },
+  {
+   "numero": 13,
+   "fraccion_ley_art13": "XIII",
+   "nombre": "Registro e investigación de incidentes",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. XIII [F21]",
+    "industrial": "DACG industrial Anexo I, XVI Investigación de incidentes y accidentes [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Procedimiento de causa raíz",
+   "documentos": [
+    {
+     "codigo": "E13-1",
+     "tipo": "procedimiento",
+     "titulo": "Procedimiento de registro e investigación de incidentes"
+    },
+    {
+     "codigo": "E13-2",
+     "tipo": "formato",
+     "titulo": "Formato de reporte de incidente"
+    }
+   ],
+   "campos_expediente": [
+    "proyecto.responsable_tecnico"
+   ],
+   "bloques": [
+    "responsables"
+   ]
+  },
+  {
+   "numero": 14,
+   "fraccion_ley_art13": "XIV",
+   "nombre": "Monitoreo, verificación y evaluación",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. XIV [F21]",
+    "industrial": "DACG industrial Anexo I, XIV Monitoreo, verificación y evaluación [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Indicadores, inspecciones",
+   "documentos": [
+    {
+     "codigo": "E14-1",
+     "tipo": "formato",
+     "titulo": "Formato de monitoreo, verificación e inspecciones"
+    }
+   ],
+   "campos_expediente": [
+    "equipos",
+    "sustancias"
+   ],
+   "bloques": [
+    "equipos"
+   ]
+  },
+  {
+   "numero": 15,
+   "fraccion_ley_art13": "XV",
+   "nombre": "Auditorías internas y externas",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. XV [F21]",
+    "industrial": "DACG industrial Anexo I, XV Auditorías [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Programa de auditoría",
+   "documentos": [
+    {
+     "codigo": "E15-1",
+     "tipo": "procedimiento",
+     "titulo": "Procedimiento y programa de auditorías internas y externas"
+    }
+   ],
+   "campos_expediente": [
+    "proyecto.responsable_tecnico"
+   ],
+   "bloques": [
+    "responsables"
+   ]
+  },
+  {
+   "numero": 16,
+   "fraccion_ley_art13": "XVI",
+   "nombre": "Aspectos legales y normativos",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. XVI [F21]",
+    "industrial": "DACG industrial Anexo I, III Requisitos legales [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Matriz legal con evaluación de cumplimiento",
+   "documentos": [
+    {
+     "codigo": "E16-1",
+     "tipo": "formato",
+     "titulo": "Matriz de requisitos legales y evaluación de cumplimiento"
+    }
+   ],
+   "campos_expediente": [
+    "permisos",
+    "ubicacion"
+   ],
+   "bloques": [
+    "permisos"
+   ]
+  },
+  {
+   "numero": 17,
+   "fraccion_ley_art13": "XVII",
+   "nombre": "Revisión de resultados",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. XVII [F21]",
+    "industrial": "DACG industrial Anexo I, XVII Revisión de resultados [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II]"
+   },
+   "evidencia_minima": "Minuta de revisión por la dirección",
+   "documentos": [
+    {
+     "codigo": "E17-1",
+     "tipo": "formato",
+     "titulo": "Minuta de revisión por la dirección"
+    }
+   ],
+   "campos_expediente": [
+    "proyecto.representante_legal"
+   ],
+   "bloques": [
+    "responsables"
+   ]
+  },
+  {
+   "numero": 18,
+   "fraccion_ley_art13": "XVIII",
+   "nombre": "Informe periódico de desempeño",
+   "fundamento": {
+    "ley": "Ley ASEA art. 13 fr. XVIII [F21]",
+    "industrial": "DACG industrial art. 29 BIS y Anexo V (informe anual, primer trimestre) [F18]",
+    "comercial": "DACG expendio Anexo II columna A [F19, art. 8 fr. II] y art. 37"
+   },
+   "evidencia_minima": "Informe anual",
+   "documentos": [
+    {
+     "codigo": "E18-1",
+     "tipo": "formato",
+     "titulo": "Formato de informe anual de desempeño"
+    }
+   ],
+   "campos_expediente": [
+    "proyecto.nombre",
+    "permisos"
+   ],
+   "bloques": [
+    "permisos"
+   ]
+  }
+ ]
+}

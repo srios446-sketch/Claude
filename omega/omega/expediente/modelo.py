@@ -356,6 +356,41 @@ class Fechas(Base):
         return self
 
 
+# ---------------------------------------------------------------- consecuencias (H3)
+class EscenarioRiesgo(Base):
+    """Escenario de consecuencias por equipo/sustancia (se captura en PHAST/EFFECTS)."""
+    id: str
+    tipo: Literal["peor_caso", "mas_probable", "alterno"]
+    tag: str
+    sustancia: str
+    cas: str | None = None
+    estado_fisico: str | None = None
+    presion_kpa: float | None = None       # manométrica (POR CONFIRMAR convención)
+    temperatura_c: float | None = None
+    inventario_kg: float | None = None
+    diametro_equivalente_mm: float | None = None
+    orificio_pct: float | None = None      # 20, 100; None = ruptura total
+    diametro_orificio_mm: float | None = None
+    diametro_charco_m: float | None = None
+    tiempo_fuga_min: float | None = None
+
+
+class ResultadoConsecuencia(Base):
+    """Distancias (m) calculadas en PHAST/EFFECTS por una persona (HITL 3)."""
+    escenario: str
+    rad_5_kw_m2_m: float | None = None
+    rad_1_4_kw_m2_m: float | None = None
+    sob_1_psi_m: float | None = None
+    sob_0_5_psi_m: float | None = None
+    idlh_m: float | None = None
+    tlv_m: float | None = None
+    procedencia: str
+    archivo: str | None = None
+    confirmado_hitl3: bool = False
+    confirmado_por: str | None = None
+    fecha_confirmacion: datetime | None = None
+
+
 # ---------------------------------------------------------------- expediente
 class Problema(BaseModel):
     ruta: str
@@ -381,6 +416,8 @@ class Expediente(Base):
     fechas: Fechas = Field(default_factory=Fechas)
     procedencia: dict[str, Procedencia] = Field(default_factory=dict)
     conflictos: list[Conflicto] = Field(default_factory=list)
+    escenarios: list[EscenarioRiesgo] = Field(default_factory=list)
+    resultados_consecuencias: list[ResultadoConsecuencia] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _integridad(self):
