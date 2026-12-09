@@ -9,7 +9,7 @@ from pathlib import Path
 
 from omega.expediente.modelo import Expediente
 
-from . import reglas_bloqueadas, reglas_verificadas, transversales  # noqa: F401  (registran reglas)
+from . import reglas_bloqueadas, reglas_instrumentos, reglas_verificadas, transversales  # noqa: F401  (registran reglas)
 from .base import INSTRUMENTOS, REGISTRO, Contexto, ResultadoRegla
 from .calendario import Hito, calcular_calendario
 from .marcadores import buscar_marcadores

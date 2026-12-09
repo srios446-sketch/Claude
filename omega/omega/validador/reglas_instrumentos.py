@@ -1,0 +1,173 @@
+"""Reglas H7 para los entregables generados de MIA, ARSH/ERA y PPA (revisan los archivos de la carpeta)."""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from pathlib import Path
+
+from .base import Contexto, Resultado, Severidad as S, falla, pasa, regla, bloqueada
+from .documentos import es_destinado
+
+ARSH = {"ARSH", "ERA"}
+# Tabla 31 de la Guía ARSH 2020: nombres de criterio que usa omega.arsh.radios
+TABLA_31 = {"rad_5_kw_m2_m", "sob_1_psi_m", "idlh_m", "rad_1_4_kw_m2_m", "sob_0_5_psi_m", "tlv_m"}
+FIRMAS_PLANO = ("Elabora", "Revisa", "Autoriza")
+
+
+def _archivos(ctx: Contexto, patron: str) -> list[Path]:
+    return [p for p in sorted(ctx.carpeta.rglob(patron)) if p.is_file() and es_destinado(p, ctx.carpeta)]
+
+
+def _docx(ctx: Contexto, patron: str):
+    import docx
+    rutas = _archivos(ctx, patron)
+    return (docx.Document(str(rutas[0])), rutas[0]) if rutas else (None, None)
+
+
+def _sin_acentos(s: str) -> str:
+    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+
+
+def _cartografia(ctx: Contexto) -> str | None:
+    """None si hay SHP (con .prj EPSG:6372) y KML; si no, el problema."""
+    from pyproj import CRS
+    shp, kml = _archivos(ctx, "*.shp"), _archivos(ctx, "*.kml")
+    if not shp or not kml:
+        return f"falta {'SHP' if not shp else 'KML'}"
+    for s in shp:
+        prj = s.with_suffix(".prj")
+        if not prj.exists() or CRS.from_wkt(prj.read_text(encoding="utf-8")).to_epsg() != 6372:
+            return f"{s.name} sin .prj o no está en EPSG:6372"
+    return None
+
+
+# ------------------------------------------------------------------ MIA
+@regla("M01", "MIA: todos los subapartados de estructura.json presentes en el .docx y en orden", {"MIA"}, S.P1,
+       "Guía 014 MIA-P ASEA (índice, estructura.json); causas_rechazo #8")
+def m01(ctx: Contexto) -> Resultado:
+    from omega.mia import cargar_estructura
+    d, ruta = _docx(ctx, "MIA_*.docx")
+    if d is None:
+        return falla("no hay MIA_*.docx en la carpeta")
+    esperados = [s["id"] for c in cargar_estructura()["capitulos"] for s in c["subapartados"]]
+    hallados = [p.text.split(" ", 1)[0] for p in d.paragraphs if p.style.name == "Heading 2"]
+    faltan = [i for i in esperados if i not in hallados]
+    if faltan:
+        return falla(f"{ruta.name}: faltan {len(faltan)} subapartado(s): {', '.join(faltan[:8])}")
+    if [i for i in hallados if i in esperados] != esperados:
+        return falla(f"{ruta.name}: los subapartados no están en el orden de la guía")
+    return pasa(f"{len(esperados)} subapartados en orden")
+
+
+@regla("M02", "MIA: sin secciones HITL pendientes de redactar y firmar", {"MIA"}, S.P1,
+       "causas_rechazo #7 (firma de quien elabora y suscribe); Guía MIA-P cap. I")
+def m02(ctx: Contexto) -> Resultado:
+    d, ruta = _docx(ctx, "MIA_*.docx")
+    if d is None:
+        return falla("no hay MIA_*.docx en la carpeta")
+    n = sum(1 for t in d.tables for c in t._cells if c.text.startswith("SECCIÓN HITL"))
+    return falla(f"{ruta.name}: {n} sección(es) HITL sin redactar ni firmar") if n else pasa("sin HITL pendiente")
+
+
+@regla("M03", "MIA: resumen ejecutivo de 20 cuartillas o menos", {"MIA"}, S.P1,
+       "Guía MIA-P cap. II y VIII; causas_rechazo #8")
+def m03(ctx: Contexto) -> Resultado:
+    from omega.mia import validar_resumen
+    r = _archivos(ctx, "Resumen_ejecutivo*.docx")
+    if not r:
+        return falla("no hay Resumen_ejecutivo*.docx en la carpeta")
+    n, ok = validar_resumen(r[0])
+    return pasa(f"{n} cuartilla(s)") if ok else falla(f"{r[0].name}: {n} cuartillas (máx 20)")
+
+
+@regla("M04", "MIA: SHP y KML presentes y en EPSG:6372", {"MIA"}, S.P1,
+       "Guía MIA-P VIII.1.2; causas_rechazo #8 (SHP/KML en Lambert)")
+def m04(ctx: Contexto) -> Resultado:
+    p = _cartografia(ctx)
+    return falla(p) if p else pasa("SHP en EPSG:6372 y KML presentes")
+
+
+@regla("M05", "MIA: matriz de Leopold presente", {"MIA"}, S.P1,
+       "Guía MIA-P cap. V (identificación de impactos); mia/estructura.json")
+def m05(ctx: Contexto) -> Resultado:
+    r = _archivos(ctx, "Matriz_Leopold*.xlsx")
+    return pasa(r[0].name) if r else falla("no hay Matriz_Leopold*.xlsx en la carpeta")
+
+
+@regla("M06", "MIA: versión pública testada presente", {"MIA"}, S.P1,
+       "Guía MIA-P VIII.1.1 (versión pública); causas_rechazo #8")
+def m06(ctx: Contexto) -> Resultado:
+    r = [p for p in _archivos(ctx, "*") if "publica" in _sin_acentos(p.stem)]
+    return pasa(r[0].name) if r else falla("no hay archivo de versión pública (nombre con 'publica')")
+
+
+# ------------------------------------------------------------------ ARSH / ERA
+@regla("A01", "ARSH: HITL 2 cumplido (HAZOP confirmado en sesión por una persona)", ARSH, S.P1,
+       "Guía ARSH 2020 §5.4.1.3; causas_rechazo #17")
+def a01(ctx: Contexto) -> Resultado:
+    h = ctx.exp.hazop
+    if not h:
+        return falla("el expediente no tiene filas HAZOP")
+    sin = [f"{f.nodo}/{f.desviacion}" for f in h if not f.confirmado_por]
+    return falla(f"{len(sin)} fila(s) HAZOP sin confirmar: {', '.join(sin[:5])}") if sin else pasa(f"{len(h)} fila(s) confirmadas")
+
+
+@regla("A02", "ARSH: HITL 3 cumplido (resultados de consecuencias confirmados)", ARSH, S.P1,
+       "Guía ARSH 2020 §5.4.2.2; causas_rechazo #17")
+def a02(ctx: Contexto) -> Resultado:
+    rs = ctx.exp.resultados_consecuencias
+    if not rs:
+        return falla("el expediente no tiene resultados de consecuencias")
+    sin = [r.escenario for r in rs if not (r.confirmado_hitl3 and r.confirmado_por)]
+    return falla(f"sin confirmar HITL 3: {', '.join(sin)}") if sin else pasa(f"{len(rs)} resultado(s) confirmados")
+
+
+@regla("A03", "ARSH: radios del documento con criterios y valores de la Tabla 31", ARSH, S.P2,
+       "Guía ARSH 2020 Tabla 31; causas_rechazo #16")
+def a03(ctx: Contexto) -> Resultado:
+    from omega.arsh import SinResultadosConfirmados, radios
+    d, ruta = _docx(ctx, "ARSH_*.docx")
+    if d is None:
+        return falla("no hay ARSH_*.docx en la carpeta")
+    try:
+        esperado = {(r["escenario"], r["zona"].replace("_", " "), f"{r['radio_m']:.1f}", r["criterio"]) for r in radios(ctx.exp)}
+    except SinResultadosConfirmados as e:
+        return falla(str(e))
+    tablas = [t for t in d.tables if t.rows[0].cells[-1].text == "Criterio (Tabla 31)"]
+    filas = {tuple(c.text for c in f.cells) for t in tablas for f in t.rows[1:]}
+    if not filas:
+        return falla(f"{ruta.name}: no tiene tabla de radios (Criterio Tabla 31)")
+    malos = [f for f in filas if f[3] not in TABLA_31 or f not in esperado]
+    return falla(f"{ruta.name}: radios fuera de Tabla 31 o distintos a los confirmados: {malos[:3]}") if malos else pasa(f"{len(filas)} radio(s) conformes")
+
+
+@regla("A04", "ARSH: KML y SHP de radios presentes y en EPSG:6372", ARSH, S.P1,
+       "pipeline_ARSH R11 (planos de radios, salida KML); Guía ARSH 2020 §5.5")
+def a04(ctx: Contexto) -> Resultado:
+    p = _cartografia(ctx)
+    return falla(p) if p else pasa("SHP en EPSG:6372 y KML presentes")
+
+
+@regla("A05", "ARSH: firmas de quien elabora, revisa y autoriza en planos", ARSH, S.P2,
+       "Guía ARSH 2020 §5.5; causas_rechazo #18 (observaciones, no prevención)")
+def a05(ctx: Contexto) -> Resultado:
+    d, ruta = _docx(ctx, "ARSH_*.docx")
+    if d is None:
+        return falla("no hay ARSH_*.docx en la carpeta")
+    firmas = {f.cells[0].text: (f.cells[1].text.strip(), f.cells[2].text.strip())
+              for t in d.tables if [c.text for c in t.rows[0].cells] == ["Función", "Nombre", "Firma"] for f in t.rows[1:]}
+    sin = [x for x in FIRMAS_PLANO if not all(firmas.get(x, ("", ""))) ]
+    return falla(f"{ruta.name}: sin nombre y firma: {', '.join(sin)}") if sin else pasa("tres firmas presentes")
+
+
+# ------------------------------------------------------------------ PPA
+@regla("P01", "PPA: existe el documento (el ERA ingresa junto con el PPA)", {"PPA"}, S.P1,
+       "ficha ASEA-00-032 (ERA ingresa con el PPA); auditoría H1 PLAN_22DIC")
+def p01(ctx: Contexto) -> Resultado:
+    r = _archivos(ctx, "PPA_*.docx")
+    return pasa(r[0].name) if r else falla("no hay PPA_*.docx en la carpeta")
+
+
+bloqueada("B08", "PPA referencia los escenarios del ARSH", {"PPA"}, S.P1, "sin fuente: Guía PPA 011 no está en el repo",
+          "la estructura de secciones del PPA (numerales 4.1-4.5) no está verificada; no se exige hasta tener la guía")

@@ -244,7 +244,7 @@ def test_t09_t10_t11_expediente(tmp_path):
 def test_bloqueadas_son_advertencia_nunca_pasa(tmp_path):
     (tmp_path / "m.md").write_text(DOC, encoding="utf-8")
     bloq = [r for r in REGISTRO if r.bloqueada]
-    assert len(bloq) == 7 and len(REGISTRO) - len(bloq) == 28
+    assert len(bloq) == 8 and len(REGISTRO) - len(bloq) == 40
     for inst in ("MIA", "ARSH", "SASISOPA"):
         rep = compuerta(hacer_exp(), tmp_path, inst, hacer_tr())
         for r in rep.resultados:
@@ -261,8 +261,18 @@ def test_calendario():
     assert sumar_dias(date(2027, 2, 1), 82, "naturales") == date(2027, 4, 24)
 
 
+def mia_completa(carpeta):
+    """Entregables MIA generados, sin HITL pendiente y con versión pública (reglas M01-M06)."""
+    from omega.mia import generar_mia
+    from test_validador_instrumentos import _limpiar_hitl
+    r = generar_mia(hacer_exp(), carpeta)
+    _limpiar_hitl(r["docx"])
+    (carpeta / "MIA_version_publica.docx").write_bytes(r["docx"].read_bytes())
+
+
 def test_compuerta_exporta_cuando_todo_esta_bien(tmp_path):
     (tmp_path / "memoria.md").write_text(DOC, encoding="utf-8")
+    mia_completa(tmp_path)
     rep = compuerta(hacer_exp(), tmp_path, "MIA", hacer_tr(), date(2027, 2, 2))
     assert rep.resultado == "EXPORTAR", rep.motivos
     assert rep.calendario and "EXPORTAR" in rep.a_markdown() and '"resultado": "EXPORTAR"' in rep.a_json()
@@ -289,6 +299,7 @@ def test_cli_validar(tmp_path, capsys):
     carpeta = tmp_path / "salida"
     carpeta.mkdir()
     (carpeta / "memoria.md").write_text(DOC, encoding="utf-8")
+    mia_completa(carpeta)
     (carpeta / "tramite.json").write_text(hacer_tr().model_dump_json(), encoding="utf-8")
     guardar(hacer_exp(), carpeta / "expediente.json")
     rc = main(["validar", "--instrumento", "MIA", "--carpeta", str(carpeta), "--salida", str(tmp_path / "rep")])
