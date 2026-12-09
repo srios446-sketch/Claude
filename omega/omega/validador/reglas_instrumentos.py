@@ -117,14 +117,24 @@ def _tabla_lambert_mia(ctx: Contexto) -> str | None:
 
 
 # ------------------------------------------------------------------ MIA
-@regla("M01", "MIA: todos los subapartados de estructura.json presentes en el .docx y en orden", {"MIA"}, S.P1,
+def _modalidad_mia(d) -> str:
+    """Modalidad de la estructura con que se generó el .docx (propiedad `subject`)."""
+    return d.core_properties.subject.removeprefix("MIA modalidad ").strip() or "particular"
+
+
+def _modalidad_esperada(ctx: Contexto) -> str:
+    from .catalogo import modalidad_tramite
+    return modalidad_tramite(ctx.tramite) or "particular"
+
+
+@regla("M01", "MIA: todos los subapartados de la estructura de su modalidad (estructura*.json) presentes en el .docx y en orden", {"MIA"}, S.P1,
        "Guía 014 MIA-P ASEA (índice, estructura.json); causas_rechazo #8")
 def m01(ctx: Contexto) -> Resultado:
     from omega.mia import cargar_estructura
     d, ruta = _docx(ctx, "MIA_*.docx")
     if d is None:
         return falla("no hay MIA_*.docx en la carpeta")
-    esperados = [s["id"] for c in cargar_estructura()["capitulos"] for s in c["subapartados"]]
+    esperados = [s["id"] for c in cargar_estructura(_modalidad_esperada(ctx))["capitulos"] for s in c["subapartados"]]
     hallados = [p.text.split(" ", 1)[0] for p in d.paragraphs if p.style.name == "Heading 2"]
     faltan = [i for i in esperados if i not in hallados]
     if faltan:
@@ -224,14 +234,16 @@ def m07(ctx: Contexto) -> Resultado:
         if malas else pasa("todos los subapartados con contenido")
 
 
-@regla("M08", "MIA: modalidad regional no soportada (O.M.E.G.A. solo tiene la estructura particular, Guía 014)", {"MIA"}, S.P0,
-       "omega-asea/cero_rechazos/auditorias/2026-12-09_auditoria_MIA_regional.md; Guía 015 MIA-R")
+@regla("M08", "MIA: la estructura usada (particular o regional) coincide con la modalidad o la homoclave del trámite", {"MIA"}, S.P0,
+       "omega-asea/cero_rechazos/auditorias/2026-12-09_auditoria_MIA_regional.md; Guías 014 MIA-P y 015 MIA-R")
 def m08(ctx: Contexto) -> Resultado:
-    from .catalogo import MIA, normalizar_homoclave
-    t = ctx.tramite
-    if t.modalidad == "regional" or MIA.get(normalizar_homoclave(t.homoclave) or "", ("",))[0] == "regional":
-        return falla("MIA regional: estructura de la Guía 015 no implementada en O.M.E.G.A.; no exportar")
-    return pasa("modalidad particular o sin declarar como regional")
+    d, ruta = _docx(ctx, "MIA_*.docx")
+    if d is None:
+        return falla("no hay MIA_*.docx en la carpeta")
+    esperada, usada = _modalidad_esperada(ctx), _modalidad_mia(d)
+    if usada != esperada:
+        return falla(f"{ruta.name} usa la estructura {usada} pero el trámite es {esperada}; regenera con --modalidad {esperada}")
+    return pasa(f"estructura {usada} = modalidad del trámite")
 
 
 # ------------------------------------------------------------------ ARSH / ERA

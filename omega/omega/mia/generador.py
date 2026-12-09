@@ -22,8 +22,21 @@ from .exportar import exportar_poligono, vertices_geo, vertices_lambert
 ETAPAS = ("Preparación del sitio", "Construcción", "Operación", "Abandono del sitio")
 
 
-def cargar_estructura() -> dict:
-    return json.loads(Path(__file__).with_name("estructura.json").read_text(encoding="utf-8"))
+MODALIDADES = ("particular", "regional")
+
+
+def cargar_estructura(modalidad: str = "particular") -> dict:
+    if modalidad not in MODALIDADES:
+        raise ValueError(f"modalidad desconocida: {modalidad!r} (usa {' o '.join(MODALIDADES)})")
+    nombre = "estructura.json" if modalidad == "particular" else f"estructura_{modalidad}.json"
+    return json.loads(Path(__file__).with_name(nombre).read_text(encoding="utf-8"))
+
+
+def _modalidad(exp: Expediente, salida: Path, modalidad: str | None) -> str:
+    """Parámetro, o campo del expediente si existe, o tramite.json (modalidad u homoclave) de la salida; si no, particular."""
+    from omega.validador.catalogo import modalidad_tramite
+    from omega.validador.tramite import cargar_tramite
+    return modalidad or getattr(exp, "modalidad", None) or modalidad_tramite(cargar_tramite(salida)) or "particular"
 
 
 def _sf(texto: str) -> str:
@@ -168,11 +181,11 @@ def _resumen(exp: Expediente, d: _Datos, hitl: list[dict], ruta: Path) -> Path:
     return ruta
 
 
-def _portada(doc, exp, d, fecha):
+def _portada(doc, exp, d, fecha, modalidad):
     p = exp.proyecto
     doc.add_paragraph("\n\n")
     doc.add_heading("Manifestación de Impacto Ambiental", 0)
-    doc.add_paragraph("Sector hidrocarburos · Modalidad Particular").runs[0].bold = True
+    doc.add_paragraph(f"Sector hidrocarburos · Modalidad {modalidad.capitalize()}").runs[0].bold = True
     doc.add_heading(d.v(p.nombre, "proyecto.nombre"), 1)
     for k, v in (("Promovente", d.v(p.promovente, "proyecto.promovente")),
                  ("Responsable técnico", d.v(p.responsable_tecnico.nombre, "proyecto.responsable_tecnico.nombre")),
@@ -252,8 +265,8 @@ def _bloque(doc, nombre, exp, d, extra):
                           ". SHP en Cónica Conforme de Lambert (EPSG:6372); KML en WGS84.")
 
 
-def generar_mia(expediente: Expediente, salida, *, fecha: date | None = None) -> dict:
-    """Genera la MIA-P en `salida`. Falla si falta el nombre del proyecto o hay conflictos sin resolver.
+def generar_mia(expediente: Expediente, salida, *, fecha: date | None = None, modalidad: str | None = None) -> dict:
+    """Genera la MIA (particular o regional) en `salida`. Falla si falta el nombre del proyecto o hay conflictos sin resolver.
 
     Devuelve {'docx','leopold','resumen','shp','kml','reporte': Path, 'hitl': [...], 'faltantes': [...],
     'resumen_cuartillas': int, 'resumen_ok': bool}.
@@ -264,9 +277,10 @@ def generar_mia(expediente: Expediente, salida, *, fecha: date | None = None) ->
         err.append("proyecto.nombre")
     if err:
         raise DatosFaltantes(err)
-    est = cargar_estructura()
-    fecha = fecha or exp.fechas.elaboracion or date.today()
     salida = Path(salida)
+    modalidad = _modalidad(exp, salida, modalidad)
+    est = cargar_estructura(modalidad)
+    fecha = fecha or exp.fechas.elaboracion or date.today()
     salida.mkdir(parents=True, exist_ok=True)
     d = _Datos(exp)
     resp = {k: v.format(rt=d.v(exp.proyecto.responsable_tecnico.nombre, "proyecto.responsable_tecnico.nombre"),
@@ -289,7 +303,8 @@ def generar_mia(expediente: Expediente, salida, *, fecha: date | None = None) ->
 
     doc = Document()
     doc.styles["Normal"].font.size = Pt(11)
-    _portada(doc, exp, d, fecha)
+    doc.core_properties.subject = f"MIA modalidad {modalidad}"  # M08 lee la estructura usada
+    _portada(doc, exp, d, fecha, modalidad)
     doc.add_heading("Índice", 1)
     for c in est["capitulos"]:
         doc.add_paragraph(f"Capítulo {c['numero']}. {c['titulo']}").runs[0].bold = True
@@ -313,7 +328,7 @@ def generar_mia(expediente: Expediente, salida, *, fecha: date | None = None) ->
 
     faltantes = sorted(set(d.faltas) | {f.ruta for f in exp.faltantes(Instrumento.MIA)})
     n, ok = extra["resumen_cuartillas"]
-    L = [f"# Reporte HITL · MIA-P · {exp.proyecto.nombre}", "",
+    L = [f"# Reporte HITL · MIA {modalidad} · {exp.proyecto.nombre}", "",
          f"Fecha: {fecha:%d/%m/%Y}. Secciones HITL: {len(hitl)} de {sum(len(c['subapartados']) for c in est['capitulos'])}.", "",
          "| Subapartado | Título | Fuente | Responsable |", "|---|---|---|---|"]
     L += [f"| {h['id']} | {h['titulo']} | {h['fuente']} | {h['responsable']} |" for h in hitl]

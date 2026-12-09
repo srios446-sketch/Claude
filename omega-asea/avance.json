@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T21:00",
+  "actualizado": "2026-12-09T23:00",
   "meta": "2026-12-22",
   "hitos": [
     {
@@ -46,7 +46,7 @@
       "id": "H6",
       "nombre": "Pilar B: MIA (ensamblador + HITL)",
       "peso": 10,
-      "avance": 50,
+      "avance": 55,
       "meta": "2026-12-19",
       "estado": "en_curso"
     },
@@ -54,7 +54,7 @@
       "id": "H7",
       "nombre": "Validador cero rechazos",
       "peso": 10,
-      "avance": 70,
+      "avance": 75,
       "meta": "2026-12-19",
       "estado": "en_curso"
     },
@@ -82,7 +82,7 @@
     "Revisión técnica final",
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
-  "nota": "Validador revisa contenido (secciones vacías, relleno, [F#], borrador, Leopold, zip). Calendario inhábiles y nivel LFD. sasisopa reempaquetar. 176 pruebas pasan. Nada a 100 sin piloto.",
+  "nota": "MIA regional (Guía 015) agregada; validador con cartografía, RFC/promovente, PDF, página citada y firma del PI. 187 pruebas pasan. Nada a 100 sin piloto.",
   "plan": "v2",
   "pendientes_sebastian": [
     {

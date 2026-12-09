@@ -5,7 +5,7 @@
   omega faltantes --instrumento ARSH|MIA|SASISOPA
   omega conflictos                             lista conflictos pendientes
   omega resolver <ID> --opcion N --persona P   HITL 1: resuelve un conflicto
-  omega mia generar [--salida carpeta]         MIA-P (H6)
+  omega mia generar [--salida carpeta] [--modalidad particular|regional]  MIA (H6)
   omega resumen [--salida resumen.md]          resumen legible + coherencia
   omega app                                    abre la app local (H8)
 
@@ -183,7 +183,7 @@ def cmd_mia_generar(args) -> int:
     from omega.mia import DatosFaltantes, generar_mia
 
     try:
-        r = generar_mia(cargar(_ruta(args)), args.salida)
+        r = generar_mia(cargar(_ruta(args)), args.salida, modalidad=args.modalidad)
     except DatosFaltantes as e:
         print(e, file=sys.stderr)
         return 1
@@ -291,6 +291,7 @@ def construir_parser() -> argparse.ArgumentParser:
     ss = s.add_subparsers(dest="subcomando", required=True)
     g = ss.add_parser("generar", help="genera .docx, matriz de Leopold .xlsx, resumen, SHP/KML y reporte HITL")
     g.add_argument("--salida", default="mia_salida")
+    g.add_argument("--modalidad", choices=("particular", "regional"), help="si falta: tramite.json de la salida; si no, particular")
     g.set_defaults(func=cmd_mia_generar)
     from omega.consecuencias.comandos import registrar as _h3
     _h3(sub)  # H3 consecuencias

@@ -35,3 +35,8 @@ def normalizar_homoclave(h: str | None) -> str | None:
     h = re.sub(r"^ASEA-", "", h)
     h = re.sub(r"^00-(?=\d{3}-?[A-C]?$)", "", h) if re.fullmatch(r"00-(015|024)(-[A-C])?", h) else h
     return h
+
+
+def modalidad_tramite(t) -> str | None:
+    """Modalidad declarada por el trámite (campo `modalidad`) o la que fija su homoclave; None si no hay ninguna."""
+    return t.modalidad or MIA.get(normalizar_homoclave(t.homoclave) or "", (None,))[0]

@@ -220,14 +220,19 @@ def test_m06_version_publica_con_texto(tmp_path):
 
 
 def test_m08_mia_regional(tmp_path):
-    TM_ = TM._exp()
-    for tr, esp in ((hacer_tr(), "PASA"), (hacer_tr(modalidad="regional"), "FALLA"),
-                    (hacer_tr(homoclave="ASEA-00-024"), "FALLA")):
-        rep = compuerta(TM_, tmp_path, "MIA", tr, date(2027, 2, 2))
-        m08 = next(x for x in rep.resultados if x.id == "M08")
-        assert m08.estado == esp
-    assert m08.severidad == "P0" and "MIA regional: estructura de la Guía 015 no implementada en O.M.E.G.A.; no exportar" in m08.evidencia
-    assert rep.resultado == "NO_EXPORTAR"
+    reg = hacer_tr(modalidad="regional", homoclave="ASEA-00-024")
+    def m(carpeta, tr, id_):
+        rep = compuerta(TM._exp(), carpeta, "MIA", tr, date(2027, 2, 2))
+        return next(x for x in rep.resultados if x.id == id_)
+    generar_mia(TM._exp(), tmp_path / "p")
+    generar_mia(TM._exp(), tmp_path / "r", modalidad="regional")
+    assert m(tmp_path / "p", hacer_tr(), "M08").estado == "PASA"
+    assert m(tmp_path / "r", reg, "M08").estado == "PASA" and m(tmp_path / "r", reg, "M01").estado == "PASA"
+    for tr in (reg, hacer_tr(modalidad="regional"), hacer_tr(homoclave="ASEA-00-024", modalidad=None)):
+        x = m(tmp_path / "p", tr, "M08")  # MIA particular declarada como regional
+        assert x.estado == "FALLA" and x.severidad == "P0" and "usa la estructura particular" in x.evidencia
+    assert m(tmp_path / "r", hacer_tr(), "M08").estado == "FALLA"  # regional declarada como particular
+    assert compuerta(TM._exp(), tmp_path / "p", "MIA", reg, date(2027, 2, 2)).resultado == "NO_EXPORTAR"
 
 
 def test_a04_radios_centrados_en_el_expediente(tmp_path):

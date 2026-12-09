@@ -140,3 +140,16 @@ def test_cli_mia_generar(tmp_path):
     guardar(_exp(), ruta)
     assert main(["--expediente", str(ruta), "mia", "generar", "--salida", str(tmp_path / "out")]) == 0
     assert (tmp_path / "out" / "Reporte_HITL.md").exists()
+
+
+def test_mia_regional_ids_de_la_guia_015(tmp_path):
+    ids = [s["id"] for c in cargar_estructura("regional")["capitulos"] for s in c["subapartados"]]
+    assert ids == [h.split(" ", 1)[0] for h in (p.text for p in Document(str(generar_mia(_exp(), tmp_path, modalidad="regional")["docx"])).paragraphs
+                                                  if p.style.name == "Heading 2")]
+    assert {"II.1.2", "II.2.10", "IV.2", "V.5", "V.6"} <= set(ids) and not {"II.5.1", "II.9"} & set(ids)
+    assert ids.index("V.4") < ids.index("V.5") < ids.index("V.6") and ids.index("II.2.9") < ids.index("II.2.10")
+    with pytest.raises(ValueError):
+        cargar_estructura("otra")
+    (tmp_path / "t").mkdir()
+    (tmp_path / "t" / "tramite.json").write_text('{"homoclave": "ASEA-00-024"}', encoding="utf-8")
+    assert "regional" in Document(str(generar_mia(_exp(), tmp_path / "t")["docx"])).core_properties.subject  # sale del trámite
