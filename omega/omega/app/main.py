@@ -50,7 +50,8 @@ if not ruta.exists():
 exp = cargar(ruta)
 st.caption(f"Proyecto: **{exp.proyecto.nombre or 'SIN NOMBRE'}** · {ruta}")
 persona = st.sidebar.text_input("Tu nombre (quien confirma)", key="persona")
-t_datos, t_falt, t_riesgo, t_sas, t_val = st.tabs(["Datos", "Faltantes", "Riesgo", "SASISOPA", "Validar"])
+t_datos, t_falt, t_riesgo, t_haz, t_mia, t_arsh, t_sas, t_val = st.tabs(
+    ["Datos", "Faltantes", "Riesgo", "HAZOP", "MIA", "ARSH/PPA", "SASISOPA", "Validar"])
 
 # ---------------------------------------------------------------- 2. datos y conflictos (HITL 1)
 with t_datos:
@@ -147,6 +148,80 @@ with t_riesgo:
                      use_container_width=True)
         st.write(f"REVISAR: **{sum(f.estado == 'REVISAR' for f in vf)}** de {len(vf)} (el verificador no corrige nada)")
 
+# ---------------------------------------------------------------- 5a. HAZOP (HITL 2)
+with t_haz:
+    import os
+    from omega.arsh.hazop import ErrorHazop, importar as importar_hazop, plantilla as plantilla_hazop
+    hdir = carpeta / "hazop"
+    hdir.mkdir(exist_ok=True)
+    pl = plantilla_hazop(exp, hdir / "hazop_plantilla.xlsx")
+    st.download_button("Descargar plantilla HAZOP", pl.read_bytes(), pl.name, key="dl_hz_pl")
+    hay_llave = bool(os.environ.get("ANTHROPIC_API_KEY"))
+    if st.button("Borrador con Claude", disabled=not hay_llave, key="hz_borrador"):
+        from omega.arsh.borrador import ErrorBorrador, borrador_hazop
+        try:
+            filas = borrador_hazop(exp)
+            plantilla_hazop(exp, hdir / "hazop_borrador.xlsx", filas=filas)
+            st.success(f"Borrador de {len(filas)} filas (BORRADOR IA, nada confirmado).")
+        except ErrorBorrador as e:
+            st.error(f"NO SE GENERÓ: {e}")
+    if not hay_llave:
+        st.caption("Falta la variable de entorno ANTHROPIC_API_KEY: el borrador con Claude está deshabilitado.")
+    bor = hdir / "hazop_borrador.xlsx"
+    if bor.exists():
+        st.download_button("Descargar borrador HAZOP", bor.read_bytes(), bor.name, key="dl_hz_bor")
+    hz_arch = st.file_uploader("Sube el HAZOP llenado (.xlsx)", type=["xlsx"], key="hz_archivo")
+    hz_quien = st.text_input("Quién confirma (facilitó la sesión HAZOP)", key="hz_quien")
+    hz_ok = st.checkbox("Confirmo que esta tabla sale de la sesión HAZOP (HITL 2)", key="hz_ok")
+    if st.button("Importar HAZOP", disabled=not hz_arch, key="hz_importar"):
+        destino = hdir / Path(hz_arch.name).name
+        destino.write_bytes(hz_arch.getvalue())
+        try:
+            guardar(importar_hazop(exp, destino, hz_quien, confirmado=hz_ok), ruta)
+            st.success("HAZOP guardado")
+            exp = cargar(ruta)
+        except ErrorHazop as e:
+            st.error(f"RECHAZADO: {e}")
+    st.write(f"Desviaciones en el expediente: **{len(exp.hazop)}**")
+
+# ---------------------------------------------------------------- 5b. MIA
+with t_mia:
+    if st.button("Generar MIA", key="gen_mia"):
+        from omega.mia import DatosFaltantes, generar_mia
+        try:
+            r = generar_mia(exp, carpeta / "salida" / "mia")
+            st.session_state["mia"] = {k: v for k, v in r.items() if k in ("docx", "leopold", "shp", "kml", "reporte", "hitl", "faltantes")}
+        except DatosFaltantes as e:
+            st.session_state.pop("mia", None)
+            st.error(f"NO SE GENERÓ: {e}")
+    if "mia" in st.session_state:
+        r = st.session_state["mia"]
+        for k in ("docx", "leopold", "shp", "kml", "reporte"):
+            if r.get(k) and Path(r[k]).exists():
+                st.download_button(f"Descargar {Path(r[k]).name}", Path(r[k]).read_bytes(), Path(r[k]).name, key=f"dl_mia_{k}")
+        st.subheader(f"Secciones HITL pendientes: {len(r['hitl'])}")
+        st.dataframe(r["hitl"], use_container_width=True)
+        st.write(f"Datos faltantes: **{len(r['faltantes'])}**")
+
+# ---------------------------------------------------------------- 5c. ARSH / PPA
+with t_arsh:
+    for nom, fn_nom in (("ARSH", "generar_arsh"), ("PPA", "generar_ppa")):
+        if st.button(f"Generar {nom}", key=f"gen_{nom}"):
+            from omega.arsh import generador
+            from omega.arsh.radios import SinResultadosConfirmados
+            from omega.sasisopa import DatosFaltantes
+            try:
+                r = getattr(generador, fn_nom)(exp, carpeta / "salida" / nom.lower())
+                st.session_state[nom] = {"archivos": [r["docx"], r["reporte"]], "hitl": r["hitl"], "faltantes": r["faltantes"]}
+            except (DatosFaltantes, SinResultadosConfirmados) as e:
+                st.session_state.pop(nom, None)
+                st.error(f"NO SE GENERÓ {nom}: {e}")
+        if nom in st.session_state:
+            r = st.session_state[nom]
+            for a in r["archivos"]:
+                st.download_button(f"Descargar {Path(a).name}", Path(a).read_bytes(), Path(a).name, key=f"dl_{nom}_{Path(a).name}")
+            st.write(f"{nom}: secciones HITL **{len(r['hitl'])}** · datos faltantes **{len(r['faltantes'])}**")
+
 # ---------------------------------------------------------------- 5. SASISOPA
 with t_sas:
     reg = st.radio("Régimen", ["comercial", "industrial"], horizontal=True, key="regimen")
@@ -172,6 +247,11 @@ with t_val:
     if "reporte" in st.session_state:
         resultado, md, reglas = st.session_state["reporte"]
         (st.error if resultado == "NO_EXPORTAR" else st.success)(resultado)
+        fallan = [x for x in reglas if x.estado == "FALLA"]
+        if fallan:
+            st.subheader(f"Reglas que fallan ({len(fallan)})")
+            st.dataframe([{"Regla": f"{x.id} {x.titulo}", "Severidad": x.severidad, "Evidencia": x.evidencia} for x in fallan],
+                         use_container_width=True)
         st.dataframe([{"Regla": f"{x.id} {x.titulo}", "Estado": x.estado, "Evidencia": x.evidencia} for x in reglas],
                      use_container_width=True)
         st.markdown(md)
