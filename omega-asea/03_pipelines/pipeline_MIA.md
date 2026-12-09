@@ -2,128 +2,113 @@
 
 > Subagente C · Pipeline · corte 9-dic-2026 · independiente de herramienta
 > Regla: toda afirmación normativa lleva [F#]. Sin fuente = **POR CONFIRMAR**.
-> Limitación de esta corrida: dof.gob.mx, gob.mx, catalogonacional.gob.mx y diputados.gob.mx **no se pudieron abrir directamente** (red de la sesión); las citas se tomaron de resultados de búsqueda que apuntan a esas URLs. Antes de producción, **abrir cada PDF y confirmar el artículo exacto**.
+> Verificación: LGEEPA, REIA, LFPA, LFD, guías ASEA, páginas de trámite ASEA y el acuerdo de plazos de 2020 se **leyeron en el texto oficial** (diputados.gob.mx, gob.mx, sidof). catalogonacional.gob.mx **negó el acceso** (Access Denied), por eso las fichas CONAMER no se revisaron.
 
 ## TL;DR
 
-- **La MIA del sector hidrocarburos se tramita ante la ASEA, no ante SEMARNAT** → homoclaves **ASEA-00-015-A** (particular sin actividad altamente riesgosa), **ASEA-00-015-C** (particular con actividad altamente riesgosa, lleva Estudio de Riesgo) y **ASEA-00-015-B** (regional) [F7][F8].
-- **Plazo legal de resolución: 60 días**, ampliable hasta 60 más por complejidad; la solicitud de información adicional **suspende** el plazo [F1 art. 35 Bis][F2 art. 22].
-- **Tres causales de negativa en la ley**: contravenir normas/NOM, afectar o poner en riesgo especies amenazadas/en peligro, y **falsedad de información** [F1 art. 35].
-- **Ojo 2026**: la simplificación SEMARNAT del 1-abr-2026 (fusión 04-002-A/B, ventanilla electrónica) **es de SEMARNAT**; para ASEA no se confirmó un cambio equivalente en la MIA → **POR CONFIRMAR** [F14][F11].
-- **Guía vigente**: ASEA publica "Guía para la presentación de la MIA del Sector Hidrocarburos, modalidad Particular" (archivo 014) → hay que **re-mapear los capítulos de O.M.E.G.A. contra esa guía** [F4][F6].
-- **Lo que falta en O.M.E.G.A.**: módulo de vinculación jurídica (cap. III), línea base con fuentes oficiales, motor de checklist de admisibilidad, y control de firmas/pago/ingreso.
+- **La MIA de hidrocarburos se tramita ante la ASEA**, con **4 homoclaves**: **ASEA-00-015-A** (particular sin riesgo), **ASEA-00-015-C** (particular con actividad altamente riesgosa), **ASEA-00-024** (regional sin riesgo) y **ASEA-00-015-B** (regional con riesgo) [F6][F8].
+- **Plazo de resolución**: la ley dice 60 días [F1 art. 35 Bis][F2 art. 46]. La ASEA lo fijó en **82 días naturales** para las 4 homoclaves (acuerdo DOF 26-nov-2020) [F8]. **Información adicional**: una sola vez, dentro de los 40 días siguientes a integrar el expediente. **Suspende** el plazo hasta 60 días. Si no se entrega, el trámite puede **caducar** [F2 art. 22][F3 art. 60].
+- **3 causales de negativa** [F1 art. 35 fr. III]: **contravenir normas** (incluye POET, PDU y ANP), **afectar especies en riesgo** y **falsedad de información**.
+- **La guía ASEA vigente tiene 8 capítulos**, igual que el REIA art. 12 [F4][F2]. Exige **shapefile + KML** en **Cónica Conforme de Lambert (WGS84)**, **1 impreso + 4 memorias**, **versión pública testada** y **resumen ≤ 20 cuartillas** [F4 cap. II y VIII].
+- **Derechos 2026** (LFD 194-H): particular **$48,338.98 / $96,680.23 / $145,021.50**; regional **$63,258.58 / $126,514.87 / $189,771.14**. El nivel sale de la Tabla A (ANP, cambio de uso de suelo forestal, sustancia de alto riesgo) [F9].
+- **Lo que le falta a O.M.E.G.A.**: árbol de modalidad y homoclave, vinculación jurídica (cap. III), SIG en Lambert/WGS84, versión pública, generador del expediente y motor de consistencia entre MIA, ERA, planos y solicitud.
 
 ---
 
 ## 1. Entradas
 
-### 1.1 Datos del promovente y del responsable técnico
-| Campo | Tipo | Quién lo provee | Fundamento |
+### 1.1 Promovente y responsable técnico
+| Campo | Tipo | Provee | Fundamento |
 |---|---|---|---|
-| Razón social, RFC, domicilio fiscal y para oír notificaciones, correo | texto / RFC validado | Cliente | [F2 art. 12 fr. I] |
-| Acta constitutiva y poder del representante legal (notarial) | PDF | Cliente | [F3 art. 15, 19] |
-| Identificación oficial del representante | PDF | Cliente | [F3 art. 15] |
-| Responsable técnico del estudio: nombre, RFC, cédula profesional | texto + PDF | Sebastian / consultora | [F2 art. 12 fr. I][F2 art. 36] |
-| Declaración bajo protesta de decir verdad del responsable técnico | documento firmado | Responsable técnico | [F2 art. 36][F1 art. 35 Bis 1] |
-| Permiso/título habilitante del sector (CNE/SENER) si aplica | PDF | Cliente | **POR CONFIRMAR** (marco LSH 2025 [F26]) |
+| Nombre del proyecto (**idéntico** en solicitud, protesta, capítulos y resumen) | texto | Sebastian + cliente | [F4 I.1.1] |
+| Naturaleza del proyecto: actividad del art. 3 fr. XI de la Ley ASEA | catálogo | Sebastian | [F4 I.1.2][F21] |
+| Razón social, RFC, domicilio, correo | texto | Cliente | [F2 art. 12 fr. I] |
+| Acta constitutiva, poder notarial del representante legal, identificación oficial | PDF | Cliente | [F4 cap. I] |
+| Responsable técnico: nombre, RFC, cédula | texto + PDF | Consultora | [F2 art. 12 fr. I] |
+| **Carta responsiva bajo protesta de decir verdad**, firmada por **quien elabora y por quien suscribe el trámite** | PDF firmado | Responsable técnico + representante legal | [F1 art. 35 Bis 1][F2 art. 36][F4 cap. I] |
 
-### 1.2 Datos del proyecto
-| Campo | Tipo | Quién | Notas |
+### 1.2 Proyecto
+| Campo | Tipo | Provee | Nota |
 |---|---|---|---|
-| Nombre, tipo de actividad del sector (expendio, almacenamiento, distribución, transporte por ducto, etc.) | catálogo | Cliente + Sebastian | Define modalidad y homoclave |
-| Coordenadas del polígono (vértices) | UTM/geográficas, datum | Cliente / topógrafo | Formato y datum exigidos: **POR CONFIRMAR** en guía [F4] |
-| Archivo geoespacial (KML/SHP) del predio, obras y áreas de influencia | KML / SHP | Sebastian (GIS) | **POR CONFIRMAR** formato exigido |
-| Superficie total, de obras permanentes y temporales | m² (número) | Proyectista | [F2 art. 12 fr. II] |
-| Etapas: preparación, construcción, operación-mantenimiento, abandono; cronograma | tabla | Proyectista | [F2 art. 12 fr. II] |
-| Inventario de sustancias y cantidades máximas almacenadas | tabla (sustancia, CAS, kg/L) | Cliente | Compara contra **Listados de actividades altamente riesgosas** (DOF 1990 y 1992) → **POR CONFIRMAR** cita DOF exacta |
-| Planos de arquitectura, ingeniería, instalaciones, diagramas de flujo | PDF/DWG | Proyectista | [F4] |
-| Insumos, residuos (peligrosos, de manejo especial), emisiones, descargas | tabla | Proyectista | [F2 art. 12 fr. II] |
-| Uso de suelo municipal / constancia de compatibilidad | PDF | Cliente / municipio | Práctica para cap. III → **POR CONFIRMAR** si es requisito ASEA |
+| Ubicación: entidad, municipio, dirección | texto | Cliente | [F4 I.1.3] |
+| **Polígonos** del área del proyecto (AP), del área de influencia (AI) y del sistema ambiental (SA) | **SHP + KML**, Lambert WGS84 (falso este 2,500,000; paralelos 17°30' y 29°30'; meridiano central 102° W; latitud de origen 12° N). Si no, UTM con datum y zona | GIS | [F4 cap. II, Tabla 5] |
+| Superficies temporales y permanentes, con su % | m² | Proyectista | [F4 cap. II] |
+| Etapas (preparación, construcción, operación, abandono) y cronograma | tabla | Proyectista | [F2 art. 12 fr. II] |
+| **Inventario de sustancias** y cantidades máximas | tabla (sustancia, CAS, kg) | Cliente | Se compara con el **Segundo Listado de actividades altamente riesgosas (DOF 04-05-1992)**. Define si es 015-A o 015-C [F7][F25] |
+| Planos, diagramas, insumos, residuos, emisiones, descargas | PDF/DWG | Proyectista | [F2 art. 12 fr. II] |
+| Monto de inversión | número | Cliente | Se testa en la versión pública [F4 VIII.1.1] |
 
-### 1.3 Datos de línea base (sistema ambiental)
-| Campo | Tipo | Fuente típica |
+### 1.3 Línea base
+| Dato | Fuente | Regla |
 |---|---|---|
-| Delimitación del Sistema Ambiental (SA) y área de influencia | polígono + justificación | Cuencas/microcuencas, ordenamiento |
-| Clima, geología, edafología, hidrología superficial y subterránea | capas + texto | INEGI, CONAGUA, SMN (**citar fuente y fecha de capa**) |
-| Vegetación y uso de suelo; flora y fauna (muestreo de campo) | listados + esfuerzo de muestreo | Trabajo de campo + NOM-059-SEMARNAT (vigencia **POR CONFIRMAR**) |
-| Aspectos socioeconómicos, paisaje | tablas | INEGI censos |
-| Instrumentos: POET, PDU, ANP, AICAS, RAMSAR, regiones prioritarias | capas + vinculación | SEMARNAT/CONANP |
+| SA, AI y AP delimitados y justificados | GIS | [F4 cap. IV] |
+| Medio abiótico, biótico y socioeconómico | INEGI, CONAGUA, SMN, campo | **El trabajo de campo es imprescindible** [F4 cap. IV] |
+| Especies en NOM-059-SEMARNAT | muestreo | Vigencia de la NOM **POR CONFIRMAR** |
+| Instrumentos: POET, PDU, ANP | capas oficiales | [F1 art. 35 párr. 2] |
+| Análisis de laboratorio (si aplica) | laboratorio **acreditado ante la EMA** | [F4 VIII.1.5] |
 
-### 1.4 Para MIA con actividad altamente riesgosa (ASEA-00-015-C)
-- **Estudio de Riesgo Ambiental** (ver pipeline_ARSH.md, variante ERA) [F1 art. 30][F18].
-
-### 1.5 Administrativos
-- **Comprobante de pago de derechos** (e5cinco) conforme LFD art. 194-H; monto 2026 actualizado por RMF Anexo 4 → **monto POR CONFIRMAR** [F25].
-- Formato de solicitud oficial ASEA (FF-ASEA vigente) → **número de formato POR CONFIRMAR** [F11].
-- Resumen ejecutivo de la MIA (requisito clásico del REIA) [F2 art. 17] → confirmar si la guía ASEA vigente lo mantiene.
+### 1.4 Administrativas
+- Pago de derechos LFD 194-H: calcular con la Tabla A y la Tabla B [F9].
+- Estudio de Riesgo, si hay actividad altamente riesgosa [F1 art. 30][F2 art. 17]. Ver pipeline_ARSH.md.
+- Formato de solicitud: **POR CONFIRMAR**. La página del trámite no lo nombra, y los acuerdos de 2025 y 2026 no tocan la MIA [F7][F10][F11].
 
 ---
 
-## 2. Pasos en orden (con metodologías)
+## 2. Pasos en orden
 
-| # | Paso | Detalle / metodología |
+| # | Paso | Detalle y metodología |
 |---|---|---|
-| P0 | **Determinar si aplica MIA y qué modalidad** | Supuestos de LGEEPA art. 28 y REIA art. 5 [F1][F2]. Particular vs. regional: REIA art. 11 (regional para parques industriales, proyectos que alteren cuencas, conjuntos de proyectos en una región, planes/programas) [F2]. ¿Hay actividad altamente riesgosa? → comparar inventario contra cantidades de reporte de los Listados → define 015-A vs 015-C. Alternativa: Informe Preventivo o exención (**POR CONFIRMAR** homoclaves ASEA). |
-| P1 | **Recopilación de insumos** | Checklist de §1 con estado (recibido/validado/faltante). |
-| P2 | **Cap. I Datos generales** | Proyecto, promovente, responsable técnico [F2 art. 12 fr. I]. |
-| P3 | **Cap. II Descripción del proyecto** | Ubicación, superficies, etapas, obras asociadas, insumos, residuos, emisiones, programa de trabajo [F2 art. 12 fr. II]. Para ASEA, matriz etapa–actividad del sector (la guía trae una no limitativa) [F4]. |
-| P4 | **Cap. III Vinculación con instrumentos jurídicos** | Artículo por artículo: LGEEPA, REIA, Ley ASEA, LSH 2025, NOM-ASEA aplicables, NOM-059, POET/PDU, ANP, convenios. Cada criterio del POET/UGA → cómo cumple el proyecto [F2 art. 12 fr. III]. |
-| P5 | **Cap. IV Sistema ambiental y diagnóstico** | Delimitación del SA justificada, caracterización abiótica/biótica/socioeconómica, problemática ambiental detectada [F2 art. 12 fr. IV]. |
-| P6 | **Cap. V Identificación y evaluación de impactos** | **Matriz de Leopold** (acción × factor, magnitud/importancia) como cribado, y **Conesa** (importancia I = ±(3IN+2EX+MO+PE+RV+SI+AC+EF+PR+MC)) para jerarquizar; impactos acumulativos, sinérgicos y residuales [F2 art. 12 fr. V]. La metodología la elige el consultor; debe **justificarse y ser reproducible** (cap. VIII) → método exigido por guía: **POR CONFIRMAR** [F4]. |
-| P7 | **Cap. VI Medidas preventivas y de mitigación** | Una medida por cada impacto significativo; tipo (prevención, mitigación, compensación), etapa, indicador, meta, responsable, costo; **Programa de Vigilancia Ambiental** [F2 art. 12 fr. VI]. |
-| P8 | **Cap. VII Pronósticos ambientales y alternativas** | Escenarios sin proyecto / con proyecto / con proyecto + medidas [F2 art. 12 fr. VII]. |
-| P9 | **Cap. VIII Instrumentos metodológicos** | Planos, fotografías, memorias, bases de datos, bibliografía, anexos [F2 art. 12 fr. VIII]. |
-| P10 | **ERA (solo 015-C)** | Ver pipeline_ARSH.md §2 variante ERA [F18]. |
-| P11 | **Resumen ejecutivo** | [F2 art. 17] — confirmar vigencia en guía 2026. |
-| P12 | **Integración del expediente** | Solicitud oficial, pago, poderes, protesta, archivos digitales; orden y foliado según guía [F4]. |
-| P13 | **QA final "cero rechazo"** | Checklist de §3 + revisión cruzada contra causas_rechazo.md. |
-| P14 | **Ingreso** | Ventanilla ASEA u **OPE 2.0** (Reglas DOF 3-jul-2025; uso optativo) [F13]. Confirmar que ASEA-00-015-x esté habilitado en OPE → **POR CONFIRMAR**. |
-| P15 | **Seguimiento** | Integración del expediente, publicación en Gaceta ASEA [F31], posible consulta pública [F1 art. 34], atención de información adicional [F2 art. 22]. |
-| P16 | **Post-resolución** | Cumplimiento de términos y condicionantes, informes, modificaciones (ASEA-00-039) [F9]. |
+| P0 | **¿Aplica MIA y qué homoclave?** | Supuestos de LGEEPA art. 28 y REIA art. 5 incisos C y D [F1][F4]. Alternativas: **Informe Preventivo ASEA-00-041**, **Exención ASEA-00-038** y aviso de no requerimiento FF-SEMARNAT-085 [F6]. Va en **modalidad regional** si cae en REIA art. 11: parques industriales, proyectos que alteren cuencas, conjuntos de obras en un plan o región, o impactos acumulativos, sinérgicos o residuales que fragmenten ecosistemas [F2]. ¿Hay sustancia del Segundo Listado arriba de la cantidad de reporte? → 015-C (particular) o 015-B (regional) [F7]. |
+| P1 | Captura de insumos | Checklist §1 con fuente y fecha de cada dato. |
+| P2 | **Cap. I** Datos generales, regulado y responsable | Incluye la síntesis que se publica en la Gaceta de la ASEA [F4 cap. I][F2 art. 37]. |
+| P3 | **Cap. II** Descripción del proyecto | Superficies, SHP y KML, etapas, obras, insumos y residuos [F4 cap. II]. |
+| P4 | **Cap. III** Vinculación jurídica y uso de suelo | Cada instrumento con su artículo y cómo cumple el proyecto: LGEEPA, REIA, Ley ASEA, LSH 2025, NOM-ASEA, NOM-059, POET (UGA y criterios), PDU y ANP [F2 art. 12 fr. III][F4 cap. III]. |
+| P5 | **Cap. IV** Sistema ambiental y problemática | Delimitación del SA, caracterización con trabajo de campo y cartografía con escala, norte, fuente y fecha [F4 cap. IV]. |
+| P6 | **Cap. V** Identificación y evaluación de impactos | La guía deja **elegir la metodología justificándola**. Cita como la más usada la **matriz de Leopold (1971)** y menciona redes, superposición de cartas y K-sim. Aclara que esas técnicas **no filtran por sí solas** los impactos significativos, así que hay que caracterizarlos y valorarlos después [F4 V.1.1–V.2]. Recomendación: Leopold para cribar y **Conesa** (guía citada en la bibliografía de F4) para valorar la importancia. Incluye acumulativos y residuales. |
+| P7 | **Cap. VI** Medidas preventivas y de mitigación + **Programa de Vigilancia Ambiental** | El PVA es obligatorio en la guía (VI.4, Tabla 2) [F4]. |
+| P8 | **Cap. VII** Pronósticos y alternativas | Escenarios sin proyecto, con proyecto y con proyecto más medidas [F2 art. 12 fr. VII]. |
+| P9 | **Cap. VIII** Instrumentos metodológicos | Cartografía georreferenciada; planos con título, clave, fecha, escala, grillas y **nombre y firma de quien elabora, revisa y autoriza**; álbum fotográfico con plano de tomas; memorias de consultas; documentos legales [F4 VIII.1.2–VIII.1.5]. |
+| P10 | Estudio de Riesgo (015-C / 015-B) | Ver pipeline_ARSH.md, variante ERA [F2 arts. 17-18][F16]. |
+| P11 | **Resumen ejecutivo ≤ 20 cuartillas** (Word, PDF y físico) | [F4 VIII.1.1] |
+| P12 | **Versión pública** | Testar datos personales de terceros, patrimonio y monto de inversión, y **coordenadas** [F4 VIII.1.1]. Si se pide reserva de información industrial o comercial, hay que identificarla [F1 art. 34][F2 art. 38]. |
+| P13 | Expediente | **1 MIA impresa por ambos lados + 4 memorias** (Word y PDF) + versión pública + resumen + pago + legales. Todo en español o con traducción [F4 VIII.1.1]. Nota: el REIA art. 19 todavía dice "disquete y 4 tantos impresos". En la práctica manda la guía [F2][F4]. |
+| P14 | QA "cero rechazo" | Gates §3 + causas_rechazo.md. |
+| P15 | Ingreso | **Área de Atención al Regulado de la ASEA**, Blvd. Adolfo Ruiz Cortines 4209, Tlalpan. Recepción de lunes a viernes de 9:30 a 15:00 [F7]. Alternativa: **OPE 2.0** (Reglas DOF 03-07-2025, uso optativo; secundaria) [F14]. Que la MIA esté habilitada en OPE: **POR CONFIRMAR**. |
+| P16 | Seguimiento | Integración del expediente (10 días) → Gaceta semanal → posible consulta pública → posible información adicional → resolución [F2 arts. 21, 22, 37, 40, 41][F1 art. 34]. |
+| P17 | Post-resolución | Condicionantes, avisos de inicio y conclusión, cambio de titular (ASEA-00-017), modificaciones (FF-SEMARNAT-086) [F2 arts. 48-49][F6]. |
 
-### Diferencias MIA **regional** (ASEA-00-015-B)
-- **Cuándo**: supuestos de REIA art. 11 [F2]; guía propia ASEA [F5].
-- **Contenido (REIA art. 13)** [F2]: el SA es **regional**; se exige identificar **impactos acumulativos y residuales del sistema ambiental regional**, describir la **problemática regional** y **escenarios** del sistema con y sin proyecto; vinculación con planes y programas regionales.
-- **Proceso**: misma ley y plazos (art. 35 Bis), pero en la práctica mayor probabilidad de **ampliación de plazo** y de **consulta pública / reunión pública** → **POR CONFIRMAR** estadística.
+### Diferencias de la MIA **regional** (ASEA-00-024 / 00-015-B)
+- **Contenido** [F2 art. 13][F5]: **sistema ambiental regional** con tendencias de desarrollo y deterioro de la región; impactos **acumulativos y residuales** del SAR; **estrategias** (no solo medidas) de prevención y mitigación; **pronósticos regionales**; vinculación con **instrumentos de planeación**.
+- **La guía regional también tiene 8 capítulos** [F5].
+- **Derechos más altos** (LFD 194-H fr. III) [F9]. **Mismo plazo**: 82 días naturales [F8].
 
 ---
 
 ## 3. Validaciones por paso (gates)
 
-| Gate | Qué se revisa antes de avanzar | Bloquea si… |
+| Gate | Qué se revisa | Bloquea si… |
 |---|---|---|
-| G0 (P0) | Modalidad y homoclave justificadas por escrito; inventario vs. Listados | No hay inventario de sustancias o la modalidad no tiene fundamento |
-| G1 (P1) | 100 % de insumos con fuente y fecha; poderes vigentes; RFC válido | Falta poder notarial o identificación → prevención segura [F3 art. 17-A] |
-| G2 (P3) | Coordenadas cierran el polígono; superficies suman; KML abre y coincide con planos | Diferencia > tolerancia definida (**definir**) |
-| G3 (P4) | Cada instrumento aplicable listado con artículo y análisis; UGA identificada con capa oficial | Proyecto incompatible con POET/ANP → **riesgo de negativa** [F1 art. 35] |
-| G4 (P5) | Delimitación del SA justificada; muestreo con esfuerzo y fechas; especies NOM-059 identificadas | Sin trabajo de campo o especies en riesgo sin medida |
-| G5 (P6) | Matriz completa (sin celdas vacías), criterios explicados, trazabilidad acción→impacto | Impacto significativo sin medida |
-| G6 (P7) | Cada impacto relevante ↔ ≥1 medida ↔ indicador ↔ responsable | Medida genérica "se cumplirá la normatividad" |
-| G7 (P10) | ERA consistente con MIA (mismas sustancias, cantidades, coordenadas) | Inconsistencia entre documentos → posible "falsedad" o información adicional |
-| G8 (P12) | Firmas autógrafas/FIEL según medio; protesta del responsable; pago con monto vigente; nombres idénticos en todos los documentos | Cualquier faltante |
-| G9 (P13) | Consistencia transversal: mismo nombre de proyecto, superficie, coordenadas, sustancias en MIA, ERA, planos, KML, solicitud | Una sola discrepancia |
+| G0 | Homoclave justificada: ¿regional por art. 11? ¿Sustancia del Segundo Listado? | Inventario faltante o modalidad sin fundamento → riesgo de **expediente mal integrado** |
+| G1 | Poder vigente, identificación, RFC; nombre del proyecto **idéntico** en todo | Una diferencia en el nombre [F4 I.1.1] |
+| G2 | SHP y KML abren, están en Lambert WGS84, cierran el polígono y coinciden con planos y superficies | Polígonos que no casan |
+| G3 | Cap. III: cada UGA, PDU y ANP analizado con capa oficial y fecha | Incompatibilidad → **negativa** [F1 art. 35 fr. III a] |
+| G4 | Trabajo de campo documentado (fechas, esfuerzo, coordenadas); especies NOM-059 con medida | Línea base solo bibliográfica [F4 cap. IV] |
+| G5 | Metodología de impactos **justificada**; matriz sin celdas vacías; impactos significativos caracterizados | Matriz sin criterios [F4 V.1.1] |
+| G6 | Cada impacto significativo tiene medida, indicador, responsable y lugar en el PVA | Medida genérica |
+| G7 | Sustancias, cantidades y coordenadas iguales en MIA y ERA | Inconsistencia → **falsedad** [F1 art. 35 fr. III c] |
+| G8 | Planos con firmas (elabora, revisa, autoriza); responsiva firmada por elaborador **y** suscriptor; pago con la cuota del año en curso | Cualquier faltante → **prevención** [F3 art. 17-A] |
+| G9 | Versión pública testada; resumen ≤ 20 cuartillas; 1 impreso + 4 memorias | Formato incompleto |
 
 ---
 
 ## 4. Salidas
 
-### 4.1 Estructura de capítulos
-- **Base legal (REIA art. 12, particular)** [F2]: I Datos generales · II Descripción del proyecto · III Vinculación con ordenamientos jurídicos · IV Sistema ambiental y problemática · V Identificación, descripción y evaluación de impactos · VI Medidas preventivas y de mitigación · VII Pronósticos y alternativas · VIII Instrumentos metodológicos y elementos técnicos.
-- **Guía ASEA vigente (014_GU_A_MIA_SH_PARTICULAR)** [F4]: una consultora reporta **9 capítulos** en las guías ASEA [F29] → **lista exacta POR CONFIRMAR** abriendo el PDF.
-- **Regional (REIA art. 13)** [F2][F5]: mismos bloques con enfoque regional, impactos acumulativos/residuales y escenarios.
-
-### 4.2 Anexos y formatos
-- Solicitud (formato FF-ASEA vigente) → **POR CONFIRMAR** número.
-- Resumen ejecutivo [F2 art. 17].
-- Planos firmados, memoria fotográfica, KML/SHP, matrices (xlsx), bases de datos de muestreo.
-- ERA (solo 015-C) [F18].
-- Pago de derechos LFD 194-H [F25].
-- Poder notarial, identificación, protesta del responsable técnico [F2 art. 36].
-- Número de tantos impresos/digitales → **POR CONFIRMAR** (guía ASEA).
-
-### 4.3 Ingreso
-- **Ventanilla/Oficialía de partes ASEA** u **OPE 2.0** (optativa) [F13].
-- No confundir con la **Ventanilla Electrónica Ambiental de SEMARNAT** (obligatoria para trámites SEMARNAT desde acuerdo DOF 11-sep-2026) [F15].
+- **8 capítulos** (REIA art. 12 / guía ASEA) [F2][F4]: I Datos generales · II Descripción del proyecto · III Vinculación jurídica y uso de suelo · IV Sistema ambiental y problemática · V Identificación, descripción y evaluación de impactos · VI Medidas preventivas y de mitigación (con PVA) · VII Pronósticos y alternativas · VIII Instrumentos metodológicos.
+- **Anexos**: SHP y KML, planos firmados, álbum fotográfico con plano de tomas, memorias de consulta, laboratorios EMA, documentos legales, ERA (si aplica), matrices en xlsx.
+- **Entregables físicos y digitales**: 1 impreso a doble cara + 4 memorias (Word y PDF) + versión pública + resumen ≤ 20 cuartillas (Word, PDF y físico) [F4].
+- **Firmas**: representante legal; responsable técnico; responsiva firmada por ambos; planos con elabora, revisa y autoriza [F4][F2 art. 36].
+- **Pago**: derechos LFD 194-H [F9]. La página del trámite muestra montos de 2023; usar la LFD vigente [F7][F9].
+- **Ingreso**: ventanilla del Área de Atención al Regulado [F7] u OPE 2.0 (**POR CONFIRMAR** si está habilitada para la MIA) [F14].
 
 ---
 
@@ -131,59 +116,51 @@
 
 | Dato | Valor | Fuente |
 |---|---|---|
-| Autoridad | ASEA (Unidad de Gestión Industrial / Dirección General competente → **POR CONFIRMAR** tras reorganización 2025) | [F8] |
-| Homoclaves | ASEA-00-015-A (particular), ASEA-00-015-B (regional), ASEA-00-015-C (particular con riesgo) | [F7][F8][F28] |
-| Integración de expediente | 10 días | [F2 art. 21] |
-| Consulta pública | A solicitud de cualquier persona de la comunidad, dentro de 10 días tras la publicación en Gaceta; reunión pública si hay riesgo o desequilibrio grave | [F1 art. 34] (detalle **POR CONFIRMAR** texto) |
-| Información adicional | Por única vez, dentro de 40 días siguientes a la integración; **suspende** el plazo de 60 días | [F2 art. 22] |
-| Suspensión máxima | 60 días | [F1 art. 35 Bis] |
-| Resolución | 60 días desde recepción; ampliable hasta 60 más por complejidad | [F1 art. 35 Bis] |
-| Sentidos | Autorizar · autorizar condicionado · negar | [F1 art. 35] |
-| Prevención por requisitos (LFPA) | Dentro del primer tercio del plazo (o 10 días hábiles); plazo para subsanar **no menor a 5 días hábiles**; si no se subsana → **desechamiento** | [F3 art. 17-A] |
-| Vigencia | La fija la resolución (plazos por etapa) → **POR CONFIRMAR** regla general | — |
-| Modificaciones / prórrogas | ASEA-00-039 | [F9] |
-| Garantías/seguros | Pueden exigirse cuando haya daños graves | [F1 art. 35][F2 art. 51] (**POR CONFIRMAR** artículo) |
-| Obligaciones posteriores | Cumplir términos y condicionantes; informes de cumplimiento con la periodicidad que fije la resolución; avisos de inicio/conclusión de etapas | Resolución individual (**POR CONFIRMAR** formato genérico) |
+| Autoridad | ASEA ("Agencia de Seguridad, Energía y Ambiente") | [F6] |
+| Homoclaves | 015-A, 015-C, 024, 015-B; informe preventivo 041; exención 038; cambio de titular 017 | [F6][F8] |
+| Integración del expediente | ≤ 10 días | [F1 art. 35][F2 art. 21] |
+| Gaceta | Listado semanal de MIA recibidas | [F2 art. 37] |
+| Consulta pública | Cualquier persona de la comunidad la pide **dentro de 10 días** desde la publicación del listado. La ASEA decide en 5 días. Si la abre, el promovente publica un **extracto en un periódico** en ≤ 5 días; si no lo publica, el plazo se suspende y puede caducar. Hay 20 días para observaciones. Reunión pública si hay riesgo grave | [F2 arts. 40-41][F1 art. 34] |
+| Información adicional | Una sola vez, dentro de 40 días tras la integración; suspende el plazo **≤ 60 días**; si no se entrega → **caducidad** | [F2 art. 22][F1 art. 35 Bis][F3 art. 60] |
+| Resolución | **82 días naturales** (ley: 60 días; ampliable una sola vez hasta 60 más, avisando en los primeros 40 días) | [F8][F1 art. 35 Bis][F2 art. 46] |
+| Sentidos | Autoriza · autoriza condicionada (total o parcial) · niega | [F1 art. 35][F2 art. 45] |
+| Prevención por requisitos | En el primer tercio del plazo; ≥ 5 días hábiles para subsanar; si no se subsana → **desechamiento**; si la autoridad previene tarde, ya no puede desechar por incompleto | [F3 art. 17-A] |
+| Vigencia | **No excede el tiempo propuesto para ejecutar** la obra (definir bien las etapas en el cap. II) | [F2 art. 49] |
+| Seguros o garantías | Exigibles si hay riesgo de daño grave; **es el caso de las actividades altamente riesgosas** (fr. III) | [F1 art. 35][F2 art. 51] |
+| Obligaciones posteriores | Cumplir condicionantes por etapa, **avisos de inicio y conclusión**, aviso de cambio de titular; informes según la resolución | [F2 arts. 47-49][F6] |
 
 ---
 
-## 6. Causas de prevención, desechamiento y negativa
+## 6. Causas de prevención, desechamiento o negativa
 
-### 6.1 Prevención (formal, al ingresar)
-- Falta poder, identificación, pago o formato → [F3 art. 17-A].
-- Pago con cuota desactualizada (LFD 2026) → [F25].
-- Modalidad equivocada (presentar 015-A cuando hay actividad altamente riesgosa) → práctica; **POR CONFIRMAR** si ASEA desecha o previene.
-
-### 6.2 Información adicional (de fondo)
-- Insuficiencias "que impidan la evaluación" [F2 art. 22]: SA mal delimitado, línea base sin campo, vinculación incompleta, matriz sin criterios, medidas genéricas, inconsistencias MIA–ERA–planos.
-
-### 6.3 Desechamiento
-- No desahogar la prevención en plazo [F3 art. 17-A].
-- No presentar la información adicional dentro de la suspensión → consecuencia exacta **POR CONFIRMAR** (desechamiento vs. resolución con lo que obra).
-
-### 6.4 Negativa [F1 art. 35]
-1. Contravención a la LGEEPA, reglamentos, **NOM** y demás disposiciones (incluye POET/ANP).
-2. Que la obra propicie que especies sean declaradas amenazadas o en peligro de extinción, o afecte a alguna de ellas.
-3. **Falsedad** en la información sobre impactos ambientales.
+| Tipo | Causa | Fundamento |
+|---|---|---|
+| Prevención | Falta poder, identificación, pago, responsiva o resumen; formato digital incompleto | [F3 art. 17-A][F4][F2 art. 17] |
+| Desechamiento | No desahogar la prevención en el plazo | [F3 art. 17-A] |
+| Información adicional | Insuficiencias que impiden evaluar: SA mal delimitado, línea base sin campo, metodología no justificada, medidas genéricas, inconsistencias | [F2 art. 22][F4] |
+| Caducidad | No entregar la información adicional en 60 días; no publicar el extracto en la consulta pública | [F2 arts. 22, 41][F3 art. 60] |
+| Negativa a) | Contravenir LGEEPA, reglamentos, NOM, POET, PDU o ANP | [F1 art. 35 fr. III a; párr. 2] |
+| Negativa b) | Propiciar que especies se declaren amenazadas o en peligro, o afectarlas | [F1 art. 35 fr. III b] |
+| Negativa c) | **Falsedad** sobre los impactos; además, el responsable es sancionado | [F1 art. 35 fr. III c][F2 art. 36] |
 
 ---
 
 ## 7. Mapeo O.M.E.G.A.
 
-| Paso | Hoy (roadmap Pilar B) | Estado | Falta |
+| Paso | Hoy (Pilar B) | Estado | Falta |
 |---|---|---|---|
-| P0 modalidad/homoclave | — | FALTA | Árbol de decisión + tabla de Listados de sustancias |
-| P1 insumos | — | FALTA | Formulario de captura con tipos y validación |
-| P2–P3 caps. I–II | Word MIA | PARCIAL | Plantilla alineada a guía ASEA 2026 |
-| P4 vinculación | — | FALTA | Base de instrumentos (LGEEPA, NOM, POET) con artículos citables |
-| P5 sistema ambiental | — | FALTA | Ingesta de capas oficiales con fuente/fecha; mapas |
-| P6 matriz Leopold | Matriz de Leopold | TIENE | Añadir Conesa y trazabilidad acción→impacto→medida |
-| P7 mitigación | Programa de mitigación | TIENE | Indicadores, responsables, costo; PVA |
-| P8–P9 | Word | PARCIAL | Escenarios y anexo metodológico |
-| P10 ERA | Pilar A | PARCIAL | Variante ERA (no solo ARSH) |
-| P12–P14 expediente/ingreso | — | FALTA | Generador de solicitud, control de firmas, pago, foliado |
-| G0–G9 | — | FALTA | **Motor de validación** con reglas de consistencia transversal |
-| P15–P16 seguimiento | — | FALTA | Calendario de plazos y de condicionantes |
+| P0 homoclave | — | FALTA | Árbol de decisión con REIA art. 11 y Segundo Listado |
+| P1 insumos | — | FALTA | Formulario tipado con fuente y fecha |
+| P2–P3 caps. I–II | Word MIA | PARCIAL | Plantilla con los 8 capítulos de la guía ASEA; exportar SHP y KML en Lambert |
+| P4 cap. III | — | FALTA | Base de instrumentos citables (POET por UGA, NOM, LSH) |
+| P5 cap. IV | — | FALTA | Ingesta de capas oficiales y registro de campo |
+| P6 cap. V | Matriz de Leopold | TIENE | Valoración Conesa y justificación metodológica |
+| P7 cap. VI | Programa de mitigación | TIENE | PVA con la estructura de la Tabla 2 de la guía |
+| P8–P9 | — | FALTA | Escenarios; cajetín de planos con 3 firmas; álbum fotográfico |
+| P10 ERA | Pilar A | PARCIAL | Ver pipeline_ARSH |
+| P11–P13 resumen, versión pública, expediente | — | FALTA | Generador de resumen ≤ 20 cuartillas, testado automático, paquete de 4 memorias |
+| P15–P17 ingreso y seguimiento | — | FALTA | Calendario (82 días naturales, 40/60 días, consulta pública) y control de condicionantes |
+| Gates | — | FALTA | Motor de consistencia transversal |
 
 ---
 
@@ -191,34 +168,29 @@
 
 | F# | Documento | Emisor | Fecha | Artículo/uso | URL |
 |---|---|---|---|---|---|
-| F1 | Ley General del Equilibrio Ecológico y la Protección al Ambiente | Congreso / Cámara de Diputados | Texto vigente (última reforma **POR CONFIRMAR**) | arts. 28, 30, 34, 35, 35 Bis, 35 Bis 1 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LGEEPA.pdf ; apoyo https://mley.mx/LGEEPA/articulo/35-bis/ |
-| F2 | Reglamento de la LGEEPA en materia de Evaluación del Impacto Ambiental | Ejecutivo Federal | DOF 30-05-2000, últ. ref. 31-10-2014 | arts. 5, 11, 12, 13, 17, 21, 22, 36, 51 | https://paot.org.mx/centro/reglamentos/fed/pdf/2019/RGTO_LGEEPA_%20EVAL_IMPACTO_AMB_31_10_2014.pdf ; art. 22: https://mley.mx/Reg_LGEEPA_MEIA/articulo/22/ |
-| F3 | Ley Federal de Procedimiento Administrativo | Congreso | últ. ref. consultada DOF 18-05-2018 | arts. 15, 17-A, 19 | https://portalhcd.diputados.gob.mx/LeyesBiblio/pdf/112_180518.pdf ; https://mley.mx/LFPA/articulo/17-A/ |
-| F4 | Guía para la presentación de la MIA del Sector Hidrocarburos, modalidad Particular | ASEA | listada en página de guías (2026, fecha exacta **POR CONFIRMAR**) | estructura, matriz etapa-actividad | https://www.gob.mx/cms/uploads/attachment/file/1059319/014_GU_A_MIA_SH_PARTICULAR.pdf |
-| F5 | Guía MIA modalidad Regional | ASEA | **POR CONFIRMAR** | estructura regional | https://www.gob.mx/cms/uploads/attachment/file/789437/Gu_a_MIA-R.pdf |
-| F6 | Página "Guías" ASEA | ASEA | consulta 2026 | índice de guías | https://www.gob.mx/asea/acciones-y-programas/guias-420185 |
-| F7 | Ficha ASEA-00-015-C | CONAMER | consulta 2026 | homoclave MIA-P con riesgo | https://catalogonacional.gob.mx/FichaTramite/ASEA-00-015-C.html |
-| F8 | Manual de procedimientos de la Evaluación de Impacto Ambiental | ASEA | 15-12-2020 | 015-A/B/C | https://www.gob.mx/cms/uploads/attachment/file/621408/Manual_de_procedimientos_Impacto_Ambiental_20201215_VF.pdf |
-| F9 | Manual de modificación a proyectos autorizados (ASEA-00-039) | ASEA | 08-12-2023 | modificaciones | https://www.gob.mx/cms/uploads/attachment/file/881893/Manual_de_Modificacion_a_proyectos_a_autorizados_de_impacto_ambiental__08.12.2023.pdf |
-| F11 | Acuerdo de acciones de simplificación de trámites ASEA | ASEA | DOF 05-11-2025 (según despachos) | formatos FF-ASEA, plazos | https://sidof.segob.gob.mx/notas/docFuente/5771951 ; apoyo https://www.gtlaw.com/en/insights/2025/11/simplificacion-de-tramites-modificacion-y-expedicion-ante-la-agencia-nacional-de-seguridad-industrial |
-| F13 | Reglas Generales de la Oficialía de Partes Electrónica (OPE 2.0) | ASEA | DOF 03-07-2025 | ingreso electrónico optativo | apoyo https://www.gtlaw.com/ar/insights/2025/7/publicacion-reglas-generales-asea ; https://hlc.com/es/publications/asea-lanza-ope-20-nueva-era-para-tramites-electronicos-en-el-sector-hidrocarburos |
-| F14 | Acuerdo de simplificación en materia de impacto ambiental (SEMARNAT) | SEMARNAT | DOF 01-04-2026 | fusión 04-002-A/B (solo SEMARNAT) | https://dof.gob.mx/nota_detalle.php?codigo=5783845&fecha=01%2F04%2F2026 |
-| F15 | Acuerdo de trámites habilitados en Ventanilla Electrónica Ambiental | SEMARNAT | DOF 11-09-2026 | ingreso electrónico SEMARNAT | apoyo https://www.gtlaw.com/ar/insights/2026/10/tramites-en-materia-de-impacto-ambiental-habilitados-en-la-ventanilla-electronica |
-| F18 | Guía para la presentación del Estudio de Riesgo, modalidad Análisis de Riesgo | ASEA | **POR CONFIRMAR** | ERA anexo a MIA | https://www.gob.mx/cms/uploads/attachment/file/217544/ASEA-00-015-B_gu_a_estudio_de_riesgo.pdf |
-| F25 | Ley Federal de Derechos | Congreso | cuotas 2026 vía RMF Anexo 4 (DOF 28-12-2025) | art. 194-H | https://www.diputados.gob.mx/LeyesBiblio/pdf/LFD.pdf ; https://mley.mx/LFD/articulo/194-h/ |
-| F26 | Ley del Sector Hidrocarburos | Congreso | DOF 18-03-2025 | marco sectorial | https://www.diputados.gob.mx/LeyesBiblio/ref/lsh.htm |
-| F28 | Ficha ASEA-00-015-A (Ventanilla Única) | SE / ASEA | consulta 2026 | homoclave MIA-P | https://ventanillaunica.economia.gob.mx/procedure/632/step/706?l=es |
-| F29 | Consultoras (apoyo, no normativo) | APEN, HME | 2025-2026 | práctica, nº de capítulos | https://apen.mx/consultas/que-es-la-mia ; https://consultinghme.com/servicios/estudios/impacto-ambiental/manifestacion-impacto-ambiental/ |
-| F31 | Gaceta ASEA (ej. No. ASEA/33/2025) | ASEA | 2025 | publicación de ingresos | https://biblioteca.semarnat.gob.mx/janium/Documentos/Ciga/Libros2013/GACETA_33_2025.pdf |
+| F1 | LGEEPA (texto vigente) | Congreso / Cámara de Diputados | últ. reforma DOF 19-01-2026 | arts. 28, 30, 34, 35, 35 Bis, 35 Bis 1 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LGEEPA.pdf |
+| F2 | Reglamento LGEEPA en materia de EIA | Ejecutivo Federal | DOF 30-05-2000; últ. ref. 31-10-2014 | arts. 5, 11, 12, 13, 17, 19, 21, 22, 36, 37, 38, 40, 41, 45, 46, 47, 48, 49, 51 | https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LGEEPA_MEIA_311014.pdf |
+| F3 | Ley Federal de Procedimiento Administrativo | Congreso | últ. reforma DOF 14-11-2025 | arts. 17-A, 60 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPA.pdf |
+| F4 | Guía para la presentación de la MIA del Sector Hidrocarburos, modalidad Particular | ASEA | sin fecha en el documento (**POR CONFIRMAR**) | caps. I–VIII; Tabla 5 (Lambert); VIII.1 entregables | https://www.gob.mx/cms/uploads/attachment/file/1059319/014_GU_A_MIA_SH_PARTICULAR.pdf |
+| F5 | Guía MIA modalidad Regional | ASEA | **POR CONFIRMAR** | caps. I–VIII | https://www.gob.mx/cms/uploads/attachment/file/789437/Gu_a_MIA-R.pdf |
+| F6 | Trámites en materia de impacto ambiental | ASEA | página de 07-09-2017, consultada 09-12-2026 | lista de homoclaves | https://www.gob.mx/asea/documentos/tramites-en-materia-de-impacto-ambiental |
+| F7 | Ficha ASEA-00-015-C (página del trámite) | ASEA | 29-03-2021 | Segundo Listado, ventanilla, horario, montos 2023 | https://www.gob.mx/asea/documentos/asea-00-015-c |
+| F8 | Acuerdo que simplifica los tiempos de respuesta de trámites ASEA | ASEA | DOF 26-11-2020 (firmado 11-11-2020) | 015-A/B/C y 024: de 60 días hábiles a **82 días naturales** | https://sidof.segob.gob.mx/notas/docFuente/5605872 |
+| F9 | Ley Federal de Derechos | Congreso | últ. ref. DOF 13-11-2026; cuotas 2026 según RMF Anexo 4 (DOF 28-12-2025) | art. 194-H, Tablas A y B | https://www.diputados.gob.mx/LeyesBiblio/pdf/LFD.pdf |
+| F10 | Acuerdo de simplificación ASEA (solo formatos de pozos y datos del regulado) | ASEA | DOF 02-11-2026 | no toca MIA ni SASISOPA | https://www.gob.mx/asea/articulos/se-publica-el-acuerdo-por-el-que-se-establecen-acciones-de-simplificacion-para-tramites-que-se-realizan-ante-la-asea |
+| F11 | Acuerdo de simplificación ASEA (licencias de estaciones, LAU, 02-008/009-D) | ASEA | 2025 (fecha DOF **POR CONFIRMAR**; despachos dicen 05-11-2025) | no toca MIA | https://sidof.segob.gob.mx/notas/docFuente/5771951 |
+| F12 | Acuerdo de simplificación de impacto ambiental de **SEMARNAT** (no aplica a la ASEA) | SEMARNAT | DOF 01-04-2026 | contraste | https://dof.gob.mx/nota_detalle.php?codigo=5783845&fecha=01%2F04%2F2026 |
+| F14 | Reglas Generales OPE 2.0 (fuente secundaria) | ASEA | DOF 03-07-2025 | ingreso electrónico optativo | https://hlc.com/es/publications/asea-lanza-ope-20-nueva-era-para-tramites-electronicos-en-el-sector-hidrocarburos |
+| F16 | Guía del Estudio de Riesgo, modalidad Análisis de Riesgo | ASEA/SEMARNAT | **POR CONFIRMAR** | ERA | https://www.gob.mx/cms/uploads/attachment/file/217544/ASEA-00-015-B_gu_a_estudio_de_riesgo.pdf |
+| F21 | Ley de la ASEA | Congreso | últ. ref. DOF 11-05-2022 | art. 3 fr. XI | https://www.diputados.gob.mx/LeyesBiblio/ |
+| F22 | Ley del Sector Hidrocarburos (abroga la Ley de Hidrocarburos) | Congreso | DOF 18-03-2025 | marco sectorial; CNE | https://www.diputados.gob.mx/LeyesBiblio/ref/lsh.htm |
+| F25 | Segundo Listado de Actividades Altamente Riesgosas | SEDUE/SEGOB | DOF 04-05-1992 | cantidades de reporte | http://www.dof.gob.mx/nota_detalle.php?codigo=4664066&fecha=04/05/1992 |
 
 ## POR CONFIRMAR
-1. Lista exacta de capítulos de la guía ASEA MIA-P 2026 (¿9 capítulos? ¿se mantiene resumen ejecutivo?).
-2. Número de formato FF-ASEA de solicitud vigente tras el acuerdo de 5-nov-2025.
-3. Si ASEA-00-015-A/B/C están habilitados en OPE 2.0.
-4. Si ASEA adoptó en 2026 una fusión equivalente a SEMARNAT-04-002 (A+B).
-5. Cuota LFD 194-H 2026 por nivel/modalidad.
-6. Cómputo (hábiles/naturales) del plazo de 60 días y consecuencia de no responder la información adicional.
-7. Formato y datum de coordenadas y archivos SIG exigidos.
-8. Texto vigente de LGEEPA art. 34 (consulta pública) y art. 35 tras reformas recientes.
-9. Unidad administrativa ASEA competente tras la reorganización 2025.
-10. Citas DOF exactas del Primer (1990) y Segundo (1992) Listados de actividades altamente riesgosas.
+1. Formato oficial de solicitud de la MIA ASEA (FF) vigente y si se presenta escrito libre.
+2. Si las homoclaves 015-A/B/C y 024 están habilitadas en OPE 2.0.
+3. Fecha de emisión de las guías MIA-P y MIA-R (los PDFs no la traen).
+4. Si el acuerdo de 2020 (82 días naturales) sigue vigente frente a acuerdos posteriores; la ficha CONAMER no se pudo abrir.
+5. Cuotas LFD para 2027: la reforma DOF 13-11-2026 puede actualizarlas desde el 1-ene-2027.
+6. Vigencia de la NOM-059-SEMARNAT y su lista de especies.
+7. Fecha DOF exacta del acuerdo de simplificación ASEA de 2025.
