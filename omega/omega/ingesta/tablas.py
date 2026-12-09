@@ -14,6 +14,11 @@ from .base import (ESTADO_FISICO, Candidato, Extraccion, es_cas, mapear, norm, p
                    parse_numero, unidad_de_encabezado)
 
 CONF_TABLA = 0.9
+TIPO_RECEPTOR = {"escuela": "escuela", "primaria": "escuela", "secundaria": "escuela", "hospital": "hospital",
+                 "clinica": "hospital", "guarderia": "guarderia", "vivienda": "vivienda", "casa": "vivienda",
+                 "habitacional": "vivienda", "templo": "centro_reunion", "mercado": "centro_reunion",
+                 "industria": "industria", "rio": "cuerpo_agua", "arroyo": "cuerpo_agua", "presa": "cuerpo_agua",
+                 "area natural": "anp", "anp": "anp"}
 
 # campo -> (palabras que deben estar todas en el encabezado, tipo)
 COLUMNAS = {
@@ -56,7 +61,7 @@ COLUMNAS = {
     "receptores": [
         ("nombre", ["receptor"], "texto"),
         ("nombre", ["nombre"], "texto"),
-        ("tipo", ["tipo"], "texto"),
+        ("tipo", ["tipo"], "receptor_tipo"),
         ("distancia_m", ["distancia"], "cantidad_m"),
         ("poblacion", ["poblacion"], "numero"),
         ("lat", ["latitud"], "numero"),
@@ -176,6 +181,8 @@ def _convertir(crudo: Any, t: str, unidad_col: str | None):
         return parse_numero(crudo)
     if t == "estado":
         return mapear(s, ESTADO_FISICO)
+    if t == "receptor_tipo":
+        return mapear(s, TIPO_RECEPTOR) or "otro"
     if t == "lista":
         return [x.strip() for x in s.replace(";", ",").split(",") if x.strip()]
     return None

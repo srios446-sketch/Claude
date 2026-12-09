@@ -1,0 +1,173 @@
+"""Línea de comandos de O.M.E.G.A. (H2).
+
+  omega nuevo [--nombre N] [--tipo T]          crea expediente.json vacío
+  omega ingesta <carpeta>                      extrae y consolida (detecta conflictos)
+  omega faltantes --instrumento ARSH|MIA|SASISOPA
+  omega conflictos                             lista conflictos pendientes
+  omega resolver <ID> --opcion N --persona P   HITL 1: resuelve un conflicto
+  omega resumen [--salida resumen.md]          resumen legible + coherencia
+
+Códigos de salida: 0 ok · 1 hay faltantes/conflictos/errores · 2 uso incorrecto.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from omega.expediente.io import NOMBRE_ARCHIVO, cargar, guardar, resumen
+from omega.expediente.modelo import Expediente, Instrumento, TipoInstalacion
+
+
+def _ruta(args) -> Path:
+    return Path(args.expediente)
+
+
+def cmd_nuevo(args) -> int:
+    ruta = _ruta(args)
+    if ruta.exists() and not args.forzar:
+        print(f"Ya existe {ruta}. Usa --forzar para reemplazarlo.", file=sys.stderr)
+        return 1
+    exp = Expediente()
+    if args.nombre:
+        exp.proyecto.nombre = args.nombre
+        exp.procedencia["proyecto.nombre"] = _captura()
+    if args.tipo:
+        exp.proyecto.tipo_instalacion = TipoInstalacion(args.tipo)
+        exp.procedencia["proyecto.tipo_instalacion"] = _captura()
+    guardar(exp, ruta)
+    print(f"Expediente creado: {ruta}")
+    return 0
+
+
+def _captura():
+    from omega.expediente.modelo import Fuente, Procedencia
+    return Procedencia(fuentes=[Fuente(archivo="omega nuevo", extractor="captura")])
+
+
+def cmd_ingesta(args) -> int:
+    from omega.ingesta import consolidar, extraer_carpeta
+
+    carpeta = Path(args.carpeta)
+    if not carpeta.is_dir():
+        print(f"No es una carpeta: {carpeta}", file=sys.stderr)
+        return 2
+    ruta = _ruta(args)
+    exp = cargar(ruta) if ruta.exists() else Expediente()
+    ext = extraer_carpeta(carpeta)
+    res = consolidar(exp, ext.candidatos)
+    guardar(res.expediente, ruta)
+    print(f"Candidatos extraídos: {len(ext.candidatos)}")
+    print(f"→ aplicados: {len(res.aplicados)}")
+    print(f"→ ya presentes y coincidentes: {len(res.confirmados_por_coincidencia)}")
+    print(f"→ conflictos nuevos: {len(res.conflictos_nuevos)}")
+    for c in res.conflictos_nuevos:
+        print(f"   {c.id} {c.campo}")
+    print(f"→ rechazados por validación: {len(res.rechazados)}")
+    for campo, msg in res.rechazados:
+        print(f"   {campo}: {msg}")
+    for a in ext.avisos:
+        print(f"aviso: {a}")
+    print(f"Guardado en {ruta}. Revisa `omega conflictos` y confirma los datos (HITL 1).")
+    return 1 if res.conflictos_nuevos or res.rechazados else 0
+
+
+def cmd_faltantes(args) -> int:
+    exp = cargar(_ruta(args))
+    falt = exp.faltantes(Instrumento(args.instrumento))
+    if args.json:
+        print(json.dumps([f.model_dump() for f in falt], ensure_ascii=False, indent=2))
+    else:
+        print(f"Faltantes para {args.instrumento}: {len(falt)}")
+        for f in falt:
+            print(f"→ [{f.insumo}] {f.ruta}: {f.descripcion}")
+    return 1 if falt else 0
+
+
+def cmd_conflictos(args) -> int:
+    exp = cargar(_ruta(args))
+    pend = exp.conflictos_pendientes()
+    print(f"Conflictos pendientes: {len(pend)}")
+    for c in pend:
+        print(f"\n{c.id} · {c.campo} · {c.motivo}")
+        for i, o in enumerate(c.opciones):
+            fuentes = "; ".join(f"{f.archivo}" + (f" p.{f.pagina}" if f.pagina else "") +
+                                (f" ({f.ubicacion})" if f.ubicacion else "") for f in o.fuentes)
+            print(f"  [{i}] {json.dumps(o.valor, ensure_ascii=False)[:120]}  ← {fuentes}")
+    if pend:
+        print("\nResuelve con: omega resolver <ID> --opcion N --persona \"Nombre\"")
+    return 1 if pend else 0
+
+
+def cmd_resolver(args) -> int:
+    from omega.ingesta import resolver_conflicto
+
+    ruta = _ruta(args)
+    exp = cargar(ruta)
+    valor = json.loads(args.valor) if args.valor is not None else None
+    exp = resolver_conflicto(exp, args.id, persona=args.persona, opcion=args.opcion, valor=valor)
+    guardar(exp, ruta)
+    print(f"{args.id} resuelto por {args.persona}.")
+    return 0
+
+
+def cmd_resumen(args) -> int:
+    exp = cargar(_ruta(args))
+    texto = resumen(exp)
+    if args.salida:
+        Path(args.salida).write_text(texto, encoding="utf-8")
+        print(f"Resumen escrito en {args.salida}")
+    else:
+        print(texto)
+    return 0
+
+
+def construir_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="omega", description="O.M.E.G.A. · expediente maestro e ingesta")
+    p.add_argument("--expediente", default=NOMBRE_ARCHIVO, help="ruta de expediente.json (por defecto ./expediente.json)")
+    sub = p.add_subparsers(dest="comando", required=True)
+
+    s = sub.add_parser("nuevo", help="crea un expediente vacío")
+    s.add_argument("--nombre")
+    s.add_argument("--tipo", choices=[t.value for t in TipoInstalacion])
+    s.add_argument("--forzar", action="store_true")
+    s.set_defaults(func=cmd_nuevo)
+
+    s = sub.add_parser("ingesta", help="extrae datos de una carpeta y los consolida")
+    s.add_argument("carpeta")
+    s.set_defaults(func=cmd_ingesta)
+
+    s = sub.add_parser("faltantes", help="campos obligatorios faltantes por instrumento")
+    s.add_argument("--instrumento", required=True, choices=[i.value for i in Instrumento])
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(func=cmd_faltantes)
+
+    s = sub.add_parser("conflictos", help="conflictos pendientes de resolver")
+    s.set_defaults(func=cmd_conflictos)
+
+    s = sub.add_parser("resolver", help="HITL 1: resolver un conflicto")
+    s.add_argument("id")
+    g = s.add_mutually_exclusive_group(required=True)
+    g.add_argument("--opcion", type=int)
+    g.add_argument("--valor", help="valor JSON capturado por la persona")
+    s.add_argument("--persona", required=True)
+    s.set_defaults(func=cmd_resolver)
+
+    s = sub.add_parser("resumen", help="resumen legible del expediente")
+    s.add_argument("--salida")
+    s.set_defaults(func=cmd_resumen)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = construir_parser().parse_args(argv)
+    if args.comando != "nuevo" and args.comando != "ingesta" and not Path(args.expediente).exists():
+        print(f"No existe {args.expediente}. Crea uno con `omega nuevo`.", file=sys.stderr)
+        return 2
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

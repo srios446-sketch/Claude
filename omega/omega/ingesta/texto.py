@@ -14,7 +14,7 @@ CONF_TEXTO = 0.8
 
 
 def _texto(v: str):
-    v = re.sub(r"\s+", " ", v).strip().strip(".;")
+    v = re.sub(r"\s+", " ", v).strip().rstrip(";").strip()
     return v or None
 
 
