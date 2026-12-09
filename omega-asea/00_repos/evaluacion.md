@@ -149,7 +149,7 @@
 - **Licencia / madurez:** MIT → ~5.7k estrellas, 132 commits, último 2026-10-07.
 - **Patrón:** `discover-standards` (extraer convenciones) → `index-standards` (`standards/index.yml`) → **`inject-standards`** (inyectar solo los estándares relevantes) → **`shape-spec`** en modo plan, preguntando al usuario con opciones.
 - **Carpeta de spec:** `specs/AAAA-MM-DD-HHMM-slug/` con `plan.md`, `shape.md` (decisiones), `standards.md`, `references.md`, `visuals/`. **La Tarea 1 siempre es "guardar la spec"** antes de ejecutar.
-- **Aplicación:** convertir cada DACG, guía y NOM en un "estándar" indexado (`omega-asea/base_leyes/index.yml`) y **cargar solo los que aplican al proyecto** (tipo de instalación, etapa, sustancia).
+- **Aplicación:** convertir cada DACG, guía y NOM en un "estándar" indexado (`omega-asea/base_leyes/index.md`) y **cargar solo los que aplican al proyecto** (tipo de instalación, etapa, sustancia).
 
 ### 5c. opensesh/KARIMO
 - **Licencia / madurez:** Apache-2.0 → 292 estrellas, 1,206 commits, último 2026-10-13.
@@ -243,7 +243,7 @@
 **Respuesta: construir O.M.E.G.A. como una cadena con compuertas, donde el código controla el flujo y los agentes solo redactan e investigan.**
 
 1. ✅ **Ya hecho:** 6 subagentes en `.claude/agents/` (fundamentos, cursos, pipeline, insumos, legal, auditor) con citas [F#], POR CONFIRMAR, foco en prevención/rechazo y retorno ≤300 palabras.
-2. **Biblioteca legal propia primero** → descargar a mano los PDF del DOF (la red de esta sesión no llega a dof.gob.mx) a `omega-asea/base_leyes/` con un `index.yml` estilo Agent OS: norma, fecha DOF, última reforma, URL, qué trámite la usa.
+2. **Biblioteca legal propia primero** → descargar a mano los PDF del DOF (la red de esta sesión no llega a dof.gob.mx) a `omega-asea/base_leyes/` con un `index.md` estilo Agent OS: norma, fecha DOF, última reforma, URL, qué trámite la usa.
 3. **Spec por expediente** (Agent OS + KARIMO): `specs/AAAA-MM-DD-cliente-tramite/` con datos, estándares aplicables y tareas por capítulo con **criterios de aceptación copiados de la guía oficial**.
 4. **Flujo por documento** (gpt-researcher + OMC): Editor (índice oficial) → Redactores por capítulo → **Auditor independiente** (PASA/FALLA) → Corrección → máximo 3 rondas → si sigue en FALLA, escala a Sebastian.
 5. **Verificación programática, no en prosa** (due-diligence): script que comprueba que **cada cita textual existe en el PDF fuente** y que números, plazos y negaciones coinciden; si no, **no se emite**.
