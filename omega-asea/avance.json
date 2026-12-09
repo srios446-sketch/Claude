@@ -83,5 +83,23 @@
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
   "nota": "H1 cerrado (reauditoría PASA). H4 ARSH/ERA+PPA+borrador HAZOP IA construido con datos sintéticos; PPA sin Guía 011 (POR CONFIRMAR). Estructura MIA corregida contra Guía 014 (80 subapartados). 139 pruebas pasan.",
-  "plan": "v2"
+  "plan": "v2",
+  "pendientes_sebastian": [
+    {
+      "que": "Expediente piloto en entregas/ (y oficio/prevención ASEA sobre ALOHA si existe)",
+      "para": "2026-12-10"
+    },
+    {
+      "que": "Código actual de O.M.E.G.A. sin llaves de API",
+      "para": "2026-12-12"
+    },
+    {
+      "que": "Documento de matriz de riesgo aceptado por ASEA (no es 5x5; es más que una cuadrícula). Sustituye escalas.json POR CONFIRMAR de H4",
+      "para": "POR CONFIRMAR"
+    },
+    {
+      "que": "Llave ANTHROPIC_API_KEY en la laptop para el borrador HAZOP",
+      "para": "antes de probar piloto"
+    }
+  ]
 }
