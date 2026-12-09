@@ -115,6 +115,35 @@ def cmd_resolver(args) -> int:
     return 0
 
 
+def cmd_dato_poner(args) -> int:
+    from omega.expediente.dato import ErrorDato, poner
+
+    ruta = _ruta(args)
+    try:
+        exp, canon = poner(cargar(ruta), args.ruta, args.valor, args.persona, args.fuente, args.confirmo)
+    except ErrorDato as e:
+        print(f"RECHAZADO: {e}", file=sys.stderr)
+        return 1
+    guardar(exp, ruta)
+    print(f"{canon} guardado por {args.persona}" + (" y confirmado (HITL 1)." if args.confirmo else " (sin confirmar)."))
+    return 0
+
+
+def cmd_dato_ver(args) -> int:
+    from omega.expediente.dato import ErrorDato, ver
+
+    try:
+        valor, p = ver(cargar(_ruta(args)), args.ruta)
+    except ErrorDato as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    print(json.dumps(valor, ensure_ascii=False, indent=2))
+    if p:
+        print("fuente: " + "; ".join(f"{f.archivo} ({f.ubicacion or f.extractor})" for f in p.fuentes) +
+              (f" · confirmado por {p.confirmado_por}" if p.confirmado_hitl1 else " · sin confirmar"))
+    return 0
+
+
 def cmd_resumen(args) -> int:
     exp = cargar(_ruta(args))
     texto = resumen(exp)
@@ -209,6 +238,19 @@ def construir_parser() -> argparse.ArgumentParser:
     g.add_argument("--valor", help="valor JSON capturado por la persona")
     s.add_argument("--persona", required=True)
     s.set_defaults(func=cmd_resolver)
+
+    s = sub.add_parser("dato", help="captura o consulta un campo del expediente por ruta")
+    ss = s.add_subparsers(dest="subcomando", required=True)
+    g = ss.add_parser("poner", help="asigna ruta.campo (listas: índice numérico, p. ej. sustancias.0.hds)")
+    g.add_argument("ruta")
+    g.add_argument("valor", help="texto, o JSON para números/fechas/objetos/null")
+    g.add_argument("--persona", required=True)
+    g.add_argument("--fuente")
+    g.add_argument("--confirmo", action="store_true", help="confirma el dato (HITL 1) y permite pisar uno confirmado")
+    g.set_defaults(func=cmd_dato_poner)
+    g = ss.add_parser("ver", help="muestra el valor y su procedencia")
+    g.add_argument("ruta")
+    g.set_defaults(func=cmd_dato_ver)
 
     s = sub.add_parser("resumen", help="resumen legible del expediente")
     s.add_argument("--salida")

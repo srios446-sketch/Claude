@@ -21,8 +21,41 @@ class ErrorHazop(ValueError):
 
 
 def escalas(ruta: str | Path | None = None) -> dict:
-    """Escalas editables; `ruta` permite usar un JSON propio con la misma forma."""
-    return json.loads(Path(ruta or Path(__file__).with_name("escalas.json")).read_text(encoding="utf-8"))
+    """Escalas editables; `ruta` permite usar un JSON propio con la misma forma (se valida siempre)."""
+    try:
+        esc = json.loads(Path(ruta or Path(__file__).with_name("escalas.json")).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise ErrorHazop(f"escalas ilegibles: {e}") from e
+    validar_escalas(esc)
+    return esc
+
+
+def validar_escalas(esc: dict) -> None:
+    """Forma mínima que usan HAZOP, ARSH y PPA; falla con un mensaje claro y no con KeyError a medias."""
+    if not isinstance(esc, dict):
+        raise ErrorHazop("escalas: se esperaba un objeto JSON")
+    falta = [k for k in ("estado", "fuentes", "frecuencia", "severidad", "niveles", "regiones", "escenario_desde")
+             if k not in esc]
+    if falta:
+        raise ErrorHazop(f"escalas: faltan las claves {falta}")
+    sev = esc["severidad"]
+    if not esc["frecuencia"] or not sev:
+        raise ErrorHazop("escalas: frecuencia y severidad no pueden estar vacías")
+    for rec, d in sev.items():
+        if not isinstance(d, dict) or "etiqueta" not in d or not d.get("niveles"):
+            raise ErrorHazop(f"escalas: severidad.{rec} necesita 'etiqueta' y 'niveles'")
+    for k in ["frecuencia", *sev]:
+        if k not in esc["fuentes"]:
+            raise ErrorHazop(f"escalas: falta fuentes.{k}")
+    n = esc["niveles"]
+    try:
+        ok = n["bajo_max"] < n["medio_max"] < n["alto_max"]
+    except (KeyError, TypeError) as e:
+        raise ErrorHazop("escalas: niveles necesita bajo_max, medio_max y alto_max numéricos") from e
+    if not ok:
+        raise ErrorHazop("escalas: bajo_max < medio_max < alto_max")
+    if set(esc["regiones"]) != {"bajo", "medio", "alto", "critico"} or not set(esc["escenario_desde"]) <= set(esc["regiones"]):
+        raise ErrorHazop("escalas: regiones debe tener bajo/medio/alto/critico y escenario_desde usar esos nombres")
 
 
 def nivel(f: int, s: int, esc: dict) -> str:

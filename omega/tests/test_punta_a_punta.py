@@ -1,6 +1,5 @@
 """Punta a punta por la CLI con datos SINTÉTICOS (proyecto FICTICIO). No toca escalas.json real."""
 import json
-from datetime import date
 import shutil
 from pathlib import Path
 
@@ -12,10 +11,9 @@ from omega.arsh import hazop as H
 from omega.arsh.hazop import COLUMNAS as COL_HAZOP
 from omega.cli import main
 from omega.consecuencias.resultados import COLUMNAS as COL_RES
-from omega.expediente.io import cargar, guardar
+from omega.expediente.io import cargar
 from omega.sasisopa.generador import _texto_docx
 
-# atajo: el expediente no tiene comando CLI para dirección ni HDS; se capturan con cargar/guardar (HITL 1 humano en la vida real)
 HDS = "HDS_FICTICIA.pdf"
 
 
@@ -30,7 +28,7 @@ def _xlsx(ruta: Path, enc, filas, hoja="Sheet") -> Path:
     return ruta
 
 
-def test_punta_a_punta(carpeta_proyecto, tmp_path, capsys, monkeypatch):
+def test_punta_a_punta(carpeta_proyecto, tmp_path, capsys):
     t = tmp_path
     carpeta = t / "proyecto"
     shutil.copytree(carpeta_proyecto, carpeta)
@@ -43,14 +41,13 @@ def test_punta_a_punta(carpeta_proyecto, tmp_path, capsys, monkeypatch):
     assert cli("ingesta", carpeta) == 1
     assert cli("resolver", "C001", "--valor", '{"valor": 60000, "unidad": "L"}', "--persona", "Revisor Ficticio") == 0
     assert cli("conflictos") == 0
+    dato = lambda r, v: cli("dato", "poner", r, v, "--persona", "Capturista Ficticio") == 0  # noqa: E731
     e = cargar(exp)
-    e.ubicacion.direccion = "Calle Ficticia 123"
-    for s in e.sustancias:
-        s.hds = HDS
-    e.fechas.fecha_arsh = date(2026, 6, 1)
-    for p in e.permisos:
-        p.vigencia, p.actividad = date(2036, 1, 1), "Expendio al público"
-    guardar(e, exp)
+    assert dato("ubicacion.direccion", "Calle Ficticia 123") and dato("fechas.fecha_arsh", "2026-06-01")
+    for i, _ in enumerate(e.sustancias):
+        assert dato(f"sustancias.{i}.hds", HDS)
+    for i, _ in enumerate(e.permisos):
+        assert dato(f"permisos.{i}.vigencia", "2036-01-01") and dato(f"permisos.{i}.actividad", "Expendio al público")
 
     # 4 escenarios exportar
     assert cli("escenarios", "exportar", "--salida", t / "esc.xlsx") == 0
@@ -86,14 +83,12 @@ def test_punta_a_punta(carpeta_proyecto, tmp_path, capsys, monkeypatch):
     esc["fuentes"] = {k: "Fuente sintética de prueba" for k in esc["fuentes"]}
     copia = t / "escalas_copia.json"
     copia.write_text(json.dumps(esc, ensure_ascii=False), encoding="utf-8")
-    original = H.escalas
-    monkeypatch.setattr(H, "escalas", lambda ruta=None: original(ruta or copia))
 
     # 8 generar los cuatro instrumentos
     capsys.readouterr()
     assert cli("mia", "generar", "--salida", t / "mia") == 0
-    assert cli("arsh", "generar", "--salida", t / "arsh") == 0
-    assert cli("ppa", "generar", "--salida", t / "ppa") == 0
+    assert cli("arsh", "generar", "--salida", t / "arsh", "--escalas", copia) == 0
+    assert cli("ppa", "generar", "--salida", t / "ppa", "--escalas", copia) == 0
     assert cli("sasisopa", "generar", "--regimen", "industrial", "--salida", t / "sasisopa") == 0
     assert real.read_bytes() == antes
     for ruta in ("mia/Reporte_HITL.md", "arsh/Reporte_HITL_ARSH.md", "ppa/Reporte_HITL_PPA.md"):

@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T15:00",
+  "actualizado": "2026-12-09T16:30",
   "meta": "2026-12-22",
   "hitos": [
     {
@@ -14,7 +14,7 @@
       "id": "H2",
       "nombre": "Integración código actual + expediente + ingesta",
       "peso": 10,
-      "avance": 60,
+      "avance": 70,
       "meta": "2026-12-12",
       "estado": "en_curso"
     },
@@ -22,7 +22,7 @@
       "id": "H3",
       "nombre": "Puente PHAST/EFFECTS + verificador propio",
       "peso": 10,
-      "avance": 60,
+      "avance": 65,
       "meta": "2026-12-14",
       "estado": "en_curso"
     },
@@ -38,7 +38,7 @@
       "id": "H5",
       "nombre": "Pilar C: SASISOPA (paquete docxtpl)",
       "peso": 10,
-      "avance": 50,
+      "avance": 60,
       "meta": "2026-12-17",
       "estado": "en_curso"
     },
@@ -82,7 +82,7 @@
     "Revisión técnica final",
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
-  "nota": "Ajustado a la baja por auditor externo (2026-12-09_1430): el avance mide definición de terminado, no código escrito. Nada llega a 100 sin piloto real. 147 pruebas pasan.",
+  "nota": "Auditoría H2 PASA, H3/H5 corregidos (Anexo 2, documento puente, vigencia ARSH). SASISOPA comercial desbloqueado con fundamento DACG por elemento. Captura de datos (omega dato poner) y --escalas. Prueba de punta a punta. 159 pruebas pasan. Nada a 100 sin piloto.",
   "plan": "v2",
   "pendientes_sebastian": [
     {

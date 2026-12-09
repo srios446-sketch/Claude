@@ -32,3 +32,17 @@ def test_app_pestanas_nuevas_y_borrador_sin_llave(tmp_path, monkeypatch):
     assert not at.exception
     assert len(at.error) >= 1
     assert "MIA" in at.selectbox(key="ins_val").options and "PPA" in at.selectbox(key="ins_val").options
+
+
+def test_app_capturar_dato(tmp_path):
+    from omega.expediente.io import cargar
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    at.text_input(key="carpeta").set_value(str(tmp_path / "p"))
+    at.text_input(key="nombre_proyecto").set_value("Proyecto prueba")
+    at.button(key="crear").click().run()
+    at.text_input(key="persona").set_value("Ana").run()
+    at.text_input(key="d_ruta").set_value("ubicacion.direccion")
+    at.text_input(key="d_valor").set_value("Calle 1").run()
+    at.button(key="d_guardar").click().run()
+    assert not at.exception
+    assert cargar(tmp_path / "p").ubicacion.direccion == "Calle 1"

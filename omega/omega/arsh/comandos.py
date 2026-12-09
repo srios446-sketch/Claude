@@ -44,11 +44,13 @@ def cmd_importar(args) -> int:
 
 def _generar(fn):
     def cmd(args) -> int:
+        from .hazop import ErrorHazop, escalas
         from .radios import SinResultadosConfirmados
         from omega.sasisopa.generador import DatosFaltantes
         try:
-            r = fn(cargar(args.expediente), args.salida)
-        except (DatosFaltantes, SinResultadosConfirmados) as e:
+            esc = escalas(args.escalas) if args.escalas else None
+            r = fn(cargar(args.expediente), args.salida, escalas=esc)
+        except (DatosFaltantes, SinResultadosConfirmados, ErrorHazop) as e:
             print(f"NO SE GENERÓ: {e}", file=sys.stderr)
             return 1
         print(f"{r['docx']} · reporte {r['reporte']} · secciones HITL: {len(r['hitl'])} · datos faltantes: {len(r['faltantes'])}")
@@ -72,8 +74,10 @@ def registrar(sub) -> None:
     s.set_defaults(func=cmd_importar)
     s = a.add_parser("generar", help="genera ARSH/ERA .docx, KML/SHP de radios y reporte HITL")
     s.add_argument("--salida", default="arsh_salida")
+    s.add_argument("--escalas", help="JSON de escalas/matriz de riesgo propio (misma forma que escalas.json)")
     s.set_defaults(func=_generar(generar_arsh))
     p = sub.add_parser("ppa", help="Programa para la Prevención de Accidentes (H4)").add_subparsers(dest="accion", required=True)
     s = p.add_parser("generar", help="genera el PPA .docx y reporte HITL")
     s.add_argument("--salida", default="ppa_salida")
+    s.add_argument("--escalas", help="JSON de escalas/matriz de riesgo propio (misma forma que escalas.json)")
     s.set_defaults(func=_generar(generar_ppa))

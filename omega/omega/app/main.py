@@ -91,6 +91,21 @@ with t_datos:
     if pend and not persona.strip():
         st.caption("Escribe tu nombre en la barra lateral para confirmar.")
 
+    st.subheader("Capturar un dato")
+    c1, c2 = st.columns(2)
+    d_ruta = c1.text_input("Ruta (p. ej. ubicacion.direccion, sustancias.0.hds)", key="d_ruta")
+    d_valor = c2.text_input("Valor (texto, o JSON para fechas, números, objetos)", key="d_valor")
+    d_conf = st.checkbox("Confirmo el dato (HITL 1) / sobrescribir uno confirmado", key="d_conf")
+    if st.button("Guardar dato", disabled=not (d_ruta.strip() and persona.strip()), key="d_guardar"):
+        from omega.expediente.dato import ErrorDato, poner
+        try:
+            nuevo, canon = poner(exp, d_ruta, d_valor, persona, confirmo=d_conf)
+            guardar(nuevo, ruta)
+            st.success(f"{canon} guardado")
+            exp = nuevo
+        except ErrorDato as e:
+            st.error(str(e))
+
     st.subheader("Conflictos")
     confl = exp.conflictos_pendientes()
     st.write(f"Pendientes: **{len(confl)}**")
