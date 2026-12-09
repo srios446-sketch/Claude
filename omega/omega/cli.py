@@ -6,6 +6,7 @@
   omega conflictos                             lista conflictos pendientes
   omega resolver <ID> --opcion N --persona P   HITL 1: resuelve un conflicto
   omega resumen [--salida resumen.md]          resumen legible + coherencia
+  omega app                                    abre la app local (H8)
 
 Códigos de salida: 0 ok · 1 hay faltantes/conflictos/errores · 2 uso incorrecto.
 """
@@ -157,6 +158,12 @@ def cmd_validar(args) -> int:
     return 1 if rep.resultado == NO_EXPORTAR else 0
 
 
+def cmd_app(args) -> int:
+    from streamlit.web import cli as st_cli
+    sys.argv = ["streamlit", "run", str(Path(__file__).parent / "app" / "main.py"), "--browser.gatherUsageStats=false"]
+    return st_cli.main()
+
+
 def construir_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="omega", description="O.M.E.G.A. · expediente maestro e ingesta")
     p.add_argument("--expediente", default=NOMBRE_ARCHIVO, help="ruta de expediente.json (por defecto ./expediente.json)")
@@ -206,6 +213,8 @@ def construir_parser() -> argparse.ArgumentParser:
     g.add_argument("--salida", default="sasisopa_salida")
     g.add_argument("--logo")
     g.set_defaults(func=cmd_sasisopa_generar)
+    s = sub.add_parser("app", help="abre la app local (H8)")
+    s.set_defaults(func=cmd_app)
     from omega.consecuencias.comandos import registrar as _h3
     _h3(sub)  # H3 consecuencias
     return p
@@ -213,7 +222,7 @@ def construir_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = construir_parser().parse_args(argv)
-    if args.comando not in ("nuevo", "ingesta", "validar") and not Path(args.expediente).exists():
+    if args.comando not in ("nuevo", "ingesta", "validar", "app") and not Path(args.expediente).exists():
         print(f"No existe {args.expediente}. Crea uno con `omega nuevo`.", file=sys.stderr)
         return 2
     return args.func(args)
