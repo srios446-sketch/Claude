@@ -94,3 +94,72 @@ Citas revisadas: 3, fallidas: 1 (F5 desactualizada, P2, sin impacto en ingreso).
 
 ### Recomendación
 PEDIR CAMBIOS — crear `estructura_regional.json` aparte con los ids anteriores y auditarlo contra esta guía antes de generar cualquier MIA regional.
+
+---
+
+## Verificación de implementación (2026-12-10)
+
+Alcance: `omega/omega/mia/estructura_regional.json` (v2.0) contra la Guía 015 (PDF file/1059321, 72 pp., abierto y leído completo por mí hoy) y REIA art. 13 (PDF diputados.gob.mx, pp. 12-13, abierto hoy). Independencia: no escribí ese JSON.
+
+### Veredicto
+**Estado:** FALLA
+**Confianza:** alta
+**Bloqueadores (P0/P1 abiertos):** 2 (P1 x2). El P0 del estudio previo (no existe estructura regional) queda **cerrado**: el archivo existe, `cargar_estructura("regional")` lo lee (`generador.py:28-32`) y `test_mia.py:145` cubre ids y orden.
+
+### Requisitos de admisión (ids, títulos, orden)
+| # | Requisito | Estado | Evidencia |
+|---|-----------|--------|-----------|
+| 1 | Caps. I-VIII con título oficial; fundamento REIA art. 13 fr. I-VIII | VERIFICADO | Los 8 títulos coinciden palabra por palabra con REIA art. 13 (p. 13 del PDF) y con los encabezados de la guía (pp. 4, 9, 21, 27, 44, 54, 60, 63). Fracciones I-VIII en el orden correcto. |
+| 2 | Cap. I: I.1.1-I.1.5, I.2.1-I.2.5 (+I.2.1.1), I.3.1-I.3.5 | VERIFICADO | Guía pp. 4-7: mismos ids, títulos y orden. |
+| 3 | Cap. II: II.1, II.1.1-II.1.4, II.2, II.2.1-II.2.10 | VERIFICADO | Guía pp. 9-19: 18 ids, títulos y orden iguales; Tablas 3, 5-7, 8-9, 10-12 correctas. |
+| 4 | Cap. III: apartados a) a k) | PARCIAL | La guía (pp. 21-25) usa letras, no III.1-III.11. El mapeo a-k es correcto y en orden (a=III.1 ... k=III.11), pero los fundamentos citan "III.5", ubicación que no existe en la guía (ver P2-1). |
+| 5 | Cap. IV: IV.1, IV.1.1, IV.2, IV.2.1-IV.2.4, IV.3-IV.5 | VERIFICADO | Guía pp. 28-42: ids, títulos y orden iguales. |
+| 6 | Cap. V: V.1, V.1.1, V.2, V.2.1, V.3-V.6 | VERIFICADO | Guía pp. 44-52. V.5 se titula "Impactos acumulativos" (p. 51) y V.6 "Conclusiones" (p. 52). |
+| 7 | Cap. VI: VI.1-VI.5 | VERIFICADO | Guía pp. 54-58. |
+| 8 | Cap. VII: VII.1-VII.5 | VERIFICADO | Guía pp. 60-61. |
+| 9 | Cap. VIII: VIII.1.1-VIII.1.7, VIII.2 (VIII.3 omitido) | VERIFICADO | Guía pp. 63-66. VIII.3 es bibliografía recomendada; omitirla está declarado en `guia`. `VIII.1.1.VP` y `VIII.1.5.e` son ids propios del generador y cada uno cita su ubicación real (p. 63-65 y p. 66 inciso e). |
+| 10 | Clasificación de fuente (expediente / capa oficial / HITL) | PARCIAL | Ver P1-2, P2-2 y P2-3. El resto es coherente: datos duros en expediente, juicio técnico en HITL. |
+| 11 | Apartados de juicio técnico = HITL | PARCIAL | Todo el cap. VI-VII, IV.1-IV.5 salvo IV.2.4, II.1.2-II.2.8 y III.1-III.4, III.6, III.9-III.11 son HITL. Falla IV.2.4. |
+| 12 | Cada fundamento con [F#] presente en la tabla de fuentes | FALTANTE | Ver P1-1. |
+
+### Verificación de citas
+| F# | Ubicación declarada | ¿Existe? | ¿Números, plazos y negaciones coinciden? | Nota |
+|---|---|---|---|---|
+| F2 REIA art. 13 fr. I-VIII | pp. 12-13 PDF Diputados (últ. ref. DOF 31-10-2014) | Sí | Sí | Abierto hoy. Coincide con los 8 títulos. |
+| F2 REIA art. 36 (I.3.5) | guía p. 7, nota 8 | Sí | Sí | La guía lo remite al art. 36; no abrí el art. 36 en el REIA. |
+| F1 LGEEPA art. 35 Bis 1 (I.3.5) | guía p. 3 ("35 Bis I") | Sí | Sí (por la guía) | No abrí LGEEPA hoy. |
+| F1 LGEEPA art. 35 párr. 2 (III.5, III.6, III.8) | LGEEPA | No abierto | n/d | **No verificable desde la sesión**; PARCIAL. Se hereda de `estructura.json` particular. |
+| **[F11] Guía 015** (todos los subapartados) | pipeline_MIA.md tabla de fuentes | **No** | n/d | En esa tabla F11 = "Acuerdo de simplificación ASEA (licencias de estaciones, LAU...), no toca MIA" (línea 181). La Guía 015 es F5 (URL vieja, POR CONFIRMAR, línea 175). `fundamentos.md` sí tiene F11 = guías ASEA, pero es otra tabla. |
+Citas revisadas: 5 grupos (todas las fracciones del art. 13 y los 8 títulos); fallidas: 1 (F11), no verificable: 1 (LGEEPA 35 párr. 2).
+
+### Hallazgos
+- → **[P1-1]** `[F11]` en los 81 subapartados apunta, según la tabla de fuentes de `pipeline_MIA.md`, a un acuerdo de simplificación que no toca la MIA; la Guía 015 figura como F5 con URL vieja y POR CONFIRMAR — evidencia: `estructura_regional.json` (todos los `fundamento`) vs `pipeline_MIA.md:175,181` — corrección: (a) en `pipeline_MIA.md` fila F5, poner URL `.../file/1059321/015_GU_A_MIA_SH_REGIONAL.pdf`, fecha "18-11-2025 (metadatos del PDF)" y quitar POR CONFIRMAR; (b) reemplazar `[F11]` por `[F5]` en todos los fundamentos de `estructura_regional.json` y en el texto de `guia`. (Alternativa: aceptar F11 solo si el documento generado lleva la tabla de `fundamentos.md`; hoy no la lleva.)
+- → **[P1-2]** `IV.2.4 Aspectos sociales` está como `"capa oficial"` con `campos_expediente: []`; la guía (pp. 39-41) exige factores socioculturales, nivel de aceptación, valor de sitios, patrimonio histórico y comunidades indígenas, que son levantamiento de campo y juicio del especialista, no una capa — corrección: `"fuente": "HITL"` (se conserva `responsable: especialista_campo`). Si se quiere una capa INEGI/CONAPO para demografía, declararla como apoyo dentro del HITL, no como fuente.
+- → **[P2-1]** Fundamentos de cap. III citan "III.1 ... III.11", ubicaciones que no existen en la guía (usa a)-k)) — corrección: escribir "cap. III inciso e)" etc. en cada fundamento (III.1=a ... III.11=k); mantener los ids III.n para el orden (M01).
+- → **[P2-2]** `V.1` (identificación de impactos, Leopold) está como `expediente` con `pendiente` de valoración. La identificación causa-efecto es juicio técnico (guía pp. 44-46) — corrección: dejar `expediente` solo si el generador marca el bloque `leopold` como borrador HITL obligatorio; si no, pasar a `HITL`. Verificar en `generador.py` bloque "leopold".
+- → **[P2-3]** `II.2`, `II.2.9`, `I.1.4` y `VIII.1.1` son `expediente` con `pendiente`: aceptable porque el campo `pendiente` declara qué falta, pero ningún documento que ingrese puede conservar ese pendiente sin resolver — corrección: confirmar que `Reporte_HITL.md` bloquea el ingreso mientras exista algún `pendiente`.
+- → **[P3-1]** `I.1.2 Naturaleza` toma `proyecto.tipo_instalacion`, pero la guía (p. 4) pide el inciso a)-f) del art. 3 fr. XI de la Ley ASEA y la Tabla 1 (hidrocarburos / petrolíferos / petroquímicos) — corrección: verificar que el mapeo de `tipo_instalacion` produce el inciso.
+- → **[P3-2]** El estudio previo de este mismo reporte dijo "V.5 Impactos acumulativos y sinérgicos"; la guía (p. 51) dice solo "Impactos acumulativos". El JSON está bien; el error es del estudio previo.
+
+### Lo que está sólido
+- 8 capítulos, 80 subapartados y orden: iguales al texto oficial; sin ids faltantes ni sobrantes frente a la guía.
+- Capa oficial correcta en III.5, III.7, III.8; III.6 (PDU) y III.9 HITL, coherente con "documento municipal".
+- Todo cap. V (salvo V.1), VI y VII, y IV.1-IV.5, son HITL con responsable. Los cap. IV.1 y IV.1.1 incluyen la prohibición de radios de riesgo (guía p. 28).
+
+### Pre-mortem (5 escenarios de prevención)
+1. "Fundamentos sin fuente identificable": F11 apunta a un acuerdo ajeno a la MIA (P1-1).
+2. "Aspectos sociales sin trabajo de campo ni aceptación comunitaria" generado desde una capa (P1-2).
+3. SAR por radios de riesgo o límites municipales: cubierto (IV.1, p. 28).
+4. Leopold generado sin valoración humana: cubierto solo si P2-2 se confirma.
+5. Cap. III con citas a "III.5" que el evaluador no halla en la guía (P2-1).
+
+### POR CONFIRMAR pendientes
+- `pipeline_MIA.md` F5 sigue POR CONFIRMAR (P1-1).
+- LGEEPA art. 35 párr. 2: no verificado hoy.
+- No ejecuté `pytest` (sin acceso a shell); la cobertura de `test_mia.py:145` la leí, no la corrí.
+
+### Preguntas abiertas
+- ¿La ventanilla valida la numeración III.n o solo el contenido? Sin evidencia.
+
+### Recomendación
+PEDIR CAMBIOS — corregir P1-1 (F11 por F5 y completar la fila F5) y P1-2 (IV.2.4 a HITL); con eso y los P2, el índice, títulos y orden ya coinciden con la Guía 015.

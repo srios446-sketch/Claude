@@ -43,7 +43,7 @@
      "campos_expediente": [
       "proyecto.nombre"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.1.1"
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.1.1"
     },
     {
      "id": "I.1.2",
@@ -52,7 +52,7 @@
      "campos_expediente": [
       "proyecto.tipo_instalacion"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.1.2"
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.1.2"
     },
     {
      "id": "I.1.3",
@@ -63,7 +63,7 @@
       "ubicacion.municipio",
       "ubicacion.estado"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.1.3"
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.1.3"
     },
     {
      "id": "I.1.4",
@@ -75,7 +75,7 @@
       "fechas.inicio_operacion",
       "fechas.abandono_estimado"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.1.4",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.1.4",
      "responsable": "especialista_proyecto",
      "pendiente": "las duraciones por etapa que declare el proyectista",
      "bloque": "etapas"
@@ -85,7 +85,7 @@
      "titulo": "Síntesis del proyecto (Tabla 5 de síntesis)",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.1.5",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.1.5",
      "responsable": "especialista_proyecto"
     },
     {
@@ -95,14 +95,14 @@
      "campos_expediente": [
       "proyecto.promovente"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.2.1"
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.2.1"
     },
     {
      "id": "I.2.1.1",
      "titulo": "Objeto de la razón social",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.2.1.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.2.1.1",
      "responsable": "promovente"
     },
     {
@@ -112,14 +112,14 @@
      "campos_expediente": [
       "proyecto.rfc"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.2.2"
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.2.2"
     },
     {
      "id": "I.2.3",
      "titulo": "Cédula Única de Registro del Regulado (CURR)",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.2.3",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.2.3",
      "responsable": "promovente"
     },
     {
@@ -130,7 +130,7 @@
       "proyecto.representante_legal.nombre",
       "proyecto.representante_legal.poder_notarial"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.2.4"
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.2.4"
     },
     {
      "id": "I.2.5",
@@ -140,7 +140,7 @@
       "proyecto.domicilio",
       "proyecto.correo"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.2.5"
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.2.5"
     },
     {
      "id": "I.3.1",
@@ -149,7 +149,7 @@
      "campos_expediente": [
       "proyecto.responsable_tecnico.nombre"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.3.1"
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.3.1"
     },
     {
      "id": "I.3.2",
@@ -158,7 +158,7 @@
      "campos_expediente": [
       "proyecto.responsable_tecnico.rfc"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.3.2"
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.3.2"
     },
     {
      "id": "I.3.3",
@@ -168,14 +168,14 @@
       "proyecto.responsable_tecnico.nombre",
       "proyecto.responsable_tecnico.cedula"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.3.3"
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.3.3"
     },
     {
      "id": "I.3.4",
      "titulo": "Dirección del responsable técnico del estudio",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.3.4",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.3.4",
      "responsable": "responsable_tecnico"
     },
     {
@@ -183,11 +183,11 @@
      "titulo": "Escrito bajo protesta de decir verdad",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] I.3.5; LGEEPA art. 35 Bis 1 [F1]; REIA art. 36 [F2]",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] I.3.5; LGEEPA art. 35 Bis 1 [F1]; REIA art. 36 [F2]",
      "responsable": "responsable_y_representante"
     }
    ],
-   "fundamento": "REIA art. 13 fr. I [F2]; Guía 015 MIA-R ASEA [F11] cap. I"
+   "fundamento": "REIA art. 13 fr. I [F2]; Guía 015 MIA-R ASEA [F5] cap. I"
   },
   {
    "numero": "II",
@@ -198,7 +198,7 @@
      "titulo": "Información general del proyecto",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.1",
      "responsable": "especialista_proyecto"
     },
     {
@@ -211,7 +211,7 @@
       "ubicacion.superficie_predio",
       "ubicacion.superficie_obra"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.1.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.1.1",
      "bloque": "coordenadas_superficies"
     },
     {
@@ -219,7 +219,7 @@
      "titulo": "Criterios de selección del sitio del proyecto (técnicos, ambientales, sinérgicos, socioeconómicos y socioculturales) y análisis comparativo de alternativas",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.1.2",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.1.2",
      "responsable": "especialista_proyecto"
     },
     {
@@ -227,7 +227,7 @@
      "titulo": "Inversión requerida",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.1.3",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.1.3",
      "responsable": "especialista_proyecto"
     },
     {
@@ -235,7 +235,7 @@
      "titulo": "Urbanización del área y descripción de servicios requeridos",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.1.4",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.1.4",
      "responsable": "especialista_proyecto"
     },
     {
@@ -245,7 +245,7 @@
      "campos_expediente": [
       "equipos"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.2",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.2",
      "responsable": "especialista_proyecto",
      "pendiente": "tuberías, edificaciones, instalaciones especiales y descripción de actividades",
      "bloque": "equipos"
@@ -255,7 +255,7 @@
      "titulo": "Programa general de trabajo",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.2.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.2.1",
      "responsable": "especialista_proyecto"
     },
     {
@@ -263,7 +263,7 @@
      "titulo": "Preparación del sitio (incluye CUSTF, Tablas 8 y 9)",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.2.2",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.2.2",
      "responsable": "especialista_campo",
      "aplica_si": "el proyecto requiere cambio de uso de suelo en terrenos forestales"
     },
@@ -272,7 +272,7 @@
      "titulo": "Descripción de obras y actividades provisionales del proyecto",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.2.3",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.2.3",
      "responsable": "especialista_proyecto"
     },
     {
@@ -280,7 +280,7 @@
      "titulo": "Etapa de construcción",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.2.4",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.2.4",
      "responsable": "especialista_proyecto"
     },
     {
@@ -288,7 +288,7 @@
      "titulo": "Etapa de operación y mantenimiento",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.2.5",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.2.5",
      "responsable": "especialista_proyecto"
     },
     {
@@ -296,7 +296,7 @@
      "titulo": "Etapa de desmantelamiento y abandono del sitio",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.2.6",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.2.6",
      "responsable": "especialista_proyecto"
     },
     {
@@ -304,7 +304,7 @@
      "titulo": "Utilización de explosivos",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.2.7",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.2.7",
      "responsable": "especialista_proyecto"
     },
     {
@@ -312,7 +312,7 @@
      "titulo": "Generación y manejo integral de residuos peligrosos y de manejo especial, emisiones a la atmósfera (GEI, CO2eq) y aguas residuales (Tablas 10 a 12)",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.2.8",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.2.8",
      "responsable": "especialista_proyecto"
     },
     {
@@ -322,7 +322,7 @@
      "campos_expediente": [
       "sustancias"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.2.9",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.2.9",
      "responsable": "especialista_proyecto",
      "pendiente": "nombre comercial, tipo de envase, etapa de uso, cantidad de uso mensual y cantidad de reporte",
      "bloque": "sustancias"
@@ -332,11 +332,11 @@
      "titulo": "Otros proyectos (proyectos o instalaciones aledaños y su distancia al área del proyecto)",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] II.2.10",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] II.2.10",
      "responsable": "especialista_proyecto"
     }
    ],
-   "fundamento": "REIA art. 13 fr. II [F2]; Guía 015 MIA-R ASEA [F11] cap. II"
+   "fundamento": "REIA art. 13 fr. II [F2]; Guía 015 MIA-R ASEA [F5] cap. II"
   },
   {
    "numero": "III",
@@ -347,7 +347,7 @@
      "titulo": "Convenios o tratados internacionales",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] III.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] III.1",
      "responsable": "asesor_juridico"
     },
     {
@@ -355,7 +355,7 @@
      "titulo": "Constitución Política de los Estados Unidos Mexicanos",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] III.2",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] III.2",
      "responsable": "asesor_juridico"
     },
     {
@@ -363,7 +363,7 @@
      "titulo": "Leyes generales y federales, y sus reglamentos",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] III.3",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] III.3",
      "responsable": "asesor_juridico"
     },
     {
@@ -371,7 +371,7 @@
      "titulo": "Normas Oficiales Mexicanas",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] III.4",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] III.4",
      "responsable": "asesor_juridico"
     },
     {
@@ -381,7 +381,7 @@
      "campos_expediente": [
       "ubicacion.poligono_geo"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] III.5; LGEEPA art. 35 párr. 2 [F1]",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] III.5; LGEEPA art. 35 párr. 2 [F1]",
      "responsable": "asesor_juridico"
     },
     {
@@ -391,7 +391,7 @@
      "campos_expediente": [
       "ubicacion.poligono_geo"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] III.6; LGEEPA art. 35 párr. 2 [F1] (documento municipal, sin capa federal uniforme)",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] III.6; LGEEPA art. 35 párr. 2 [F1] (documento municipal, sin capa federal uniforme)",
      "responsable": "asesor_juridico"
     },
     {
@@ -401,7 +401,7 @@
      "campos_expediente": [
       "ubicacion.poligono_geo"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] III.7",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] III.7",
      "responsable": "asesor_juridico"
     },
     {
@@ -411,7 +411,7 @@
      "campos_expediente": [
       "ubicacion.poligono_geo"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] III.8; LGEEPA art. 35 párr. 2 [F1]",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] III.8; LGEEPA art. 35 párr. 2 [F1]",
      "responsable": "asesor_juridico"
     },
     {
@@ -419,7 +419,7 @@
      "titulo": "Bandos y reglamentos municipales",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] III.9",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] III.9",
      "responsable": "asesor_juridico"
     },
     {
@@ -427,7 +427,7 @@
      "titulo": "Estrategias y programas derivados del Plan Nacional de Desarrollo",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] III.10",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] III.10",
      "responsable": "asesor_juridico"
     },
     {
@@ -435,11 +435,11 @@
      "titulo": "Disposiciones Administrativas de Carácter General (DACG) aplicables",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] III.11",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] III.11",
      "responsable": "asesor_juridico"
     }
    ],
-   "fundamento": "REIA art. 13 fr. III [F2]; Guía 015 MIA-R ASEA [F11] cap. III"
+   "fundamento": "REIA art. 13 fr. III [F2]; Guía 015 MIA-R ASEA [F5] cap. III"
   },
   {
    "numero": "IV",
@@ -452,7 +452,7 @@
      "campos_expediente": [
       "ubicacion.poligono_geo"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] IV.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] IV.1",
      "responsable": "especialista_gis"
     },
     {
@@ -462,7 +462,7 @@
      "campos_expediente": [
       "ubicacion.poligono_geo"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] IV.1.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] IV.1.1",
      "responsable": "especialista_gis"
     },
     {
@@ -470,7 +470,7 @@
      "titulo": "Caracterización y análisis del Sistema Ambiental Regional (SAR)",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] IV.2",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] IV.2",
      "responsable": "especialista_campo"
     },
     {
@@ -478,7 +478,7 @@
      "titulo": "Aspectos abióticos",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] IV.2.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] IV.2.1",
      "responsable": "especialista_campo"
     },
     {
@@ -486,7 +486,7 @@
      "titulo": "Aspectos bióticos (incluye especies en NOM-059-SEMARNAT y servicios ecosistémicos)",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] IV.2.2",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] IV.2.2",
      "responsable": "especialista_campo"
     },
     {
@@ -494,15 +494,15 @@
      "titulo": "Paisaje",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] IV.2.3",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] IV.2.3",
      "responsable": "especialista_campo"
     },
     {
      "id": "IV.2.4",
      "titulo": "Aspectos sociales",
-     "fuente": "capa oficial",
+     "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] IV.2.4",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] IV.2.4",
      "responsable": "especialista_campo"
     },
     {
@@ -510,7 +510,7 @@
      "titulo": "Cambio climático",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] IV.3",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] IV.3",
      "responsable": "responsable_tecnico"
     },
     {
@@ -518,7 +518,7 @@
      "titulo": "Capacidad de carga del SAR",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] IV.4",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] IV.4",
      "responsable": "responsable_tecnico"
     },
     {
@@ -526,11 +526,11 @@
      "titulo": "Diagnóstico ambiental (incluye tendencias de deterioro, proyección a corto, mediano y largo plazo e índice de vulnerabilidad)",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] IV.5",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] IV.5",
      "responsable": "responsable_tecnico"
     }
    ],
-   "fundamento": "REIA art. 13 fr. IV [F2]; Guía 015 MIA-R ASEA [F11] cap. IV"
+   "fundamento": "REIA art. 13 fr. IV [F2]; Guía 015 MIA-R ASEA [F5] cap. IV"
   },
   {
    "numero": "V",
@@ -539,14 +539,14 @@
     {
      "id": "V.1",
      "titulo": "Identificación de impactos ambientales (matriz de Leopold: actividades × factores) (incluye proyectos federales ya autorizados en el SAR, consultados en SIGEIA)",
-     "fuente": "expediente",
+     "fuente": "HITL",
      "campos_expediente": [
       "fechas",
       "equipos",
       "sustancias",
       "ubicacion.superficie_obra"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] V.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] V.1",
      "responsable": "responsable_tecnico",
      "pendiente": "la valoración de las interacciones (magnitud e importancia)",
      "bloque": "leopold"
@@ -556,7 +556,7 @@
      "titulo": "Metodología para identificar y evaluar los impactos ambientales",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] V.1.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] V.1.1",
      "responsable": "responsable_tecnico"
     },
     {
@@ -564,7 +564,7 @@
      "titulo": "Caracterización de los impactos ambientales",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] V.2",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] V.2",
      "responsable": "responsable_tecnico"
     },
     {
@@ -572,7 +572,7 @@
      "titulo": "Indicadores de impacto ambiental y de cambio climático",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] V.2.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] V.2.1",
      "responsable": "responsable_tecnico"
     },
     {
@@ -580,7 +580,7 @@
      "titulo": "Valoración de los impactos ambientales",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] V.3",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] V.3",
      "responsable": "responsable_tecnico"
     },
     {
@@ -588,7 +588,7 @@
      "titulo": "Impactos ambientales residuales",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] V.4",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] V.4",
      "responsable": "responsable_tecnico"
     },
     {
@@ -596,7 +596,7 @@
      "titulo": "Impactos acumulativos",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "REIA art. 13 fr. V [F2]; Guía 015 MIA-R ASEA [F11] V.5",
+     "fundamento": "REIA art. 13 fr. V [F2]; Guía 015 MIA-R ASEA [F5] V.5",
      "responsable": "responsable_tecnico"
     },
     {
@@ -604,11 +604,11 @@
      "titulo": "Conclusiones",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] V.6",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] V.6",
      "responsable": "responsable_tecnico"
     }
    ],
-   "fundamento": "REIA art. 13 fr. V [F2]; Guía 015 MIA-R ASEA [F11] cap. V"
+   "fundamento": "REIA art. 13 fr. V [F2]; Guía 015 MIA-R ASEA [F5] cap. V"
   },
   {
    "numero": "VI",
@@ -619,7 +619,7 @@
      "titulo": "Jerarquía de mitigación",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VI.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VI.1",
      "responsable": "responsable_tecnico"
     },
     {
@@ -627,7 +627,7 @@
      "titulo": "Medida o programa de medidas de mitigación o correctivas por componente",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VI.2",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VI.2",
      "responsable": "responsable_tecnico"
     },
     {
@@ -635,7 +635,7 @@
      "titulo": "Medidas en materia de cambio climático",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VI.3",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VI.3",
      "responsable": "responsable_tecnico"
     },
     {
@@ -643,7 +643,7 @@
      "titulo": "Programa de Vigilancia Ambiental (Tabla 2)",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VI.4",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VI.4",
      "responsable": "responsable_tecnico"
     },
     {
@@ -651,11 +651,11 @@
      "titulo": "Información necesaria para la fijación de montos para fianzas",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VI.5",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VI.5",
      "responsable": "responsable_tecnico"
     }
    ],
-   "fundamento": "REIA art. 13 fr. VI [F2]; Guía 015 MIA-R ASEA [F11] cap. VI"
+   "fundamento": "REIA art. 13 fr. VI [F2]; Guía 015 MIA-R ASEA [F5] cap. VI"
   },
   {
    "numero": "VII",
@@ -666,7 +666,7 @@
      "titulo": "Escenario sin proyecto",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VII.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VII.1",
      "responsable": "responsable_tecnico"
     },
     {
@@ -674,7 +674,7 @@
      "titulo": "Escenario con proyecto",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VII.2",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VII.2",
      "responsable": "responsable_tecnico"
     },
     {
@@ -682,7 +682,7 @@
      "titulo": "Escenario con proyecto y medidas de prevención, mitigación y compensación",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VII.3",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VII.3",
      "responsable": "responsable_tecnico"
     },
     {
@@ -690,7 +690,7 @@
      "titulo": "Pronóstico ambiental",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VII.4",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VII.4",
      "responsable": "responsable_tecnico"
     },
     {
@@ -698,11 +698,11 @@
      "titulo": "Evaluación de alternativas",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VII.5",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VII.5",
      "responsable": "responsable_tecnico"
     }
    ],
-   "fundamento": "REIA art. 13 fr. VII [F2]; Guía 015 MIA-R ASEA [F11] cap. VII"
+   "fundamento": "REIA art. 13 fr. VII [F2]; Guía 015 MIA-R ASEA [F5] cap. VII"
   },
   {
    "numero": "VIII",
@@ -719,7 +719,7 @@
       "equipos",
       "fechas"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VIII.1.1",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VIII.1.1",
      "responsable": "responsable_tecnico",
      "pendiente": "la síntesis de impactos, medidas y pronóstico",
      "bloque": "resumen"
@@ -729,7 +729,7 @@
      "titulo": "Versión pública testada",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VIII.1.1 (versión pública)",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VIII.1.1 (versión pública)",
      "responsable": "responsable_tecnico"
     },
     {
@@ -740,7 +740,7 @@
       "ubicacion.poligono_geo",
       "ubicacion.poligono_utm"
      ],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VIII.1.2",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VIII.1.2",
      "responsable": "especialista_gis",
      "pendiente": "SA, AI, planos con cajetín y firmas",
      "bloque": "cartografia"
@@ -750,7 +750,7 @@
      "titulo": "Fotografías (álbum con plano de tomas)",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VIII.1.3",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VIII.1.3",
      "responsable": "especialista_campo"
     },
     {
@@ -758,7 +758,7 @@
      "titulo": "Videos",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VIII.1.4",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VIII.1.4",
      "responsable": "especialista_campo"
     },
     {
@@ -766,7 +766,7 @@
      "titulo": "Memorias de consulta",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VIII.1.5",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VIII.1.5",
      "responsable": "responsable_tecnico"
     },
     {
@@ -774,7 +774,7 @@
      "titulo": "Análisis de laboratorio acreditado ante la EMA (si aplica)",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VIII.1.5 inciso e)",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VIII.1.5 inciso e)",
      "responsable": "especialista_campo"
     },
     {
@@ -782,7 +782,7 @@
      "titulo": "Programas de manejo (rescate de flora, ahuyentamiento y rescate de fauna, reforestación, conservación de suelo)",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VIII.1.6",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VIII.1.6",
      "responsable": "especialista_campo"
     },
     {
@@ -790,7 +790,7 @@
      "titulo": "Bibliografía consultada",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VIII.1.7",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VIII.1.7",
      "responsable": "responsable_tecnico"
     },
     {
@@ -798,11 +798,11 @@
      "titulo": "Glosario de términos",
      "fuente": "HITL",
      "campos_expediente": [],
-     "fundamento": "Guía 015 MIA-R ASEA [F11] VIII.2",
+     "fundamento": "Guía 015 MIA-R ASEA [F5] VIII.2",
      "responsable": "responsable_tecnico"
     }
    ],
-   "fundamento": "REIA art. 13 fr. VIII [F2]; Guía 015 MIA-R ASEA [F11] cap. VIII"
+   "fundamento": "REIA art. 13 fr. VIII [F2]; Guía 015 MIA-R ASEA [F5] cap. VIII"
   }
  ]
 }

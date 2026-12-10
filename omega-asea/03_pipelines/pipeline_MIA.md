@@ -172,7 +172,7 @@
 | F2 | Reglamento LGEEPA en materia de EIA | Ejecutivo Federal | DOF 30-05-2000; últ. ref. 31-10-2014 | arts. 5, 11, 12, 13, 17, 19, 21, 22, 36, 37, 38, 40, 41, 45, 46, 47, 48, 49, 51 | https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LGEEPA_MEIA_311014.pdf |
 | F3 | Ley Federal de Procedimiento Administrativo | Congreso | últ. reforma DOF 14-11-2025 | arts. 17-A, 60 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPA.pdf |
 | F4 | Guía para la presentación de la MIA del Sector Hidrocarburos, modalidad Particular | ASEA | sin fecha en el documento (**POR CONFIRMAR**) | caps. I–VIII; Tabla 5 (Lambert); VIII.1 entregables | https://www.gob.mx/cms/uploads/attachment/file/1059319/014_GU_A_MIA_SH_PARTICULAR.pdf |
-| F5 | Guía MIA modalidad Regional | ASEA | **POR CONFIRMAR** | caps. I–VIII | https://www.gob.mx/cms/uploads/attachment/file/789437/Gu_a_MIA-R.pdf |
+| F5 | Guía MIA modalidad Regional sector hidrocarburos (Guía 015) | ASEA | metadatos PDF 18-11-2025 (fecha impresa POR CONFIRMAR) | caps. I–VIII | https://www.gob.mx/cms/uploads/attachment/file/1059321/015_GU_A_MIA_SH_REGIONAL.pdf |
 | F6 | Trámites en materia de impacto ambiental | ASEA | página de 07-09-2017, consultada 09-12-2026 | lista de homoclaves | https://www.gob.mx/asea/documentos/tramites-en-materia-de-impacto-ambiental |
 | F7 | Ficha ASEA-00-015-C (página del trámite) | ASEA | 29-03-2021 | Segundo Listado, ventanilla, horario, montos 2023 | https://www.gob.mx/asea/documentos/asea-00-015-c |
 | F8 | Acuerdo que simplifica los tiempos de respuesta de trámites ASEA | ASEA | DOF 26-11-2020 (firmado 11-11-2020) | 015-A/B/C y 024: de 60 días hábiles a **82 días naturales** | https://sidof.segob.gob.mx/notas/docFuente/5605872 |
