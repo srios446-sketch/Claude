@@ -101,5 +101,24 @@
       "que": "Llave ANTHROPIC_API_KEY en la laptop para el borrador HAZOP",
       "para": "antes de probar piloto"
     }
-  ]
+  ],
+  "decisiones_sebastian": {
+    "fecha": "2026-12-10",
+    "mia": [
+      "particular",
+      "regional"
+    ],
+    "sasisopa": [
+      "comercial",
+      "industrial"
+    ],
+    "giros": [
+      "gasoductos",
+      "gasolina",
+      "diésel",
+      "gas LP",
+      "gas natural"
+    ],
+    "efecto": "MIA regional vuelve al alcance del 22-dic; ARSH debe cubrir ductos (Guía ARSH 5.1.2-5.1.4); régimen SASISOPA por actividad para gas LP y gas natural"
+  }
 }
