@@ -5,7 +5,9 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 import shapefile
-from pyproj import CRS, Geod
+from pyproj import CRS, Geod, Transformer
+from shapely.geometry import LineString, Point
+from shapely.ops import transform
 
 from omega.expediente.modelo import Expediente
 from omega.ingesta.coordenadas import geo_a_lambert_mx
@@ -55,9 +57,30 @@ def circulo(lat: float, lon: float, radio_m: float, n: int = 72) -> list[tuple[f
     return pts + pts[:1]
 
 
+_A_LAMBERT = Transformer.from_crs(4326, 6372, always_xy=True).transform
+_A_GEO = Transformer.from_crs(6372, 4326, always_xy=True).transform
+
+
+def _linea(exp: Expediente, escenario: str):
+    """Eje del ducto en Lambert (EPSG:6372) si el escenario es del ducto; None si no (círculo)."""
+    d = exp.ducto
+    if d is None or len(d.trazo) < 2:
+        return None
+    sc = next((e for e in exp.escenarios if e.id == escenario), None)
+    if sc is None or sc.tag != d.nombre:
+        return None
+    return transform(_A_LAMBERT, LineString([(v.lon, v.lat) for v in d.trazo]))
+
+
+def buffer_linea(linea, radio_m: float) -> list[tuple[float, float]]:
+    """Anillo exterior (lat, lon) del buffer de la línea. atajo: el radio se mide en el plano Lambert (error < 0.1 % en México)."""
+    return [(a, o) for o, a in transform(_A_GEO, linea.buffer(radio_m, quad_segs=16)).exterior.coords]
+
+
 def exportar(exp: Expediente, carpeta, base: str = "radios") -> dict[str, Path]:
-    lat, lon = centro(exp)
     rs = radios(exp)
+    lineas = {r["escenario"]: _linea(exp, r["escenario"]) for r in rs}
+    lat, lon = centro(exp) if any(v is None for v in lineas.values()) else (0.0, 0.0)
     carpeta = Path(carpeta)
     carpeta.mkdir(parents=True, exist_ok=True)
     marcas = []
@@ -67,7 +90,8 @@ def exportar(exp: Expediente, carpeta, base: str = "radios") -> dict[str, Path]:
         w.field("ZONA", "C", 20)
         w.field("RADIO_M", "N", 12, 2)
         for r in rs:
-            anillo = circulo(lat, lon, r["radio_m"])
+            ln = lineas[r["escenario"]]
+            anillo = circulo(lat, lon, r["radio_m"]) if ln is None else buffer_linea(ln, r["radio_m"])
             lam = [geo_a_lambert_mx(a, o) for a, o in anillo][::-1]  # horario en plano
             w.poly([lam])
             w.record(r["escenario"][:40], r["zona"], r["radio_m"])
@@ -87,12 +111,16 @@ def interacciones(exp: Expediente) -> list[dict] | None:
     Receptor sin lat/lon usa su distancia_m al predio; sin ninguno de los dos queda 'SIN UBICACION' (HITL)."""
     if not exp.receptores:
         return None
-    lat, lon = centro(exp)
+    rs = radios(exp)
+    lineas = {r["escenario"]: _linea(exp, r["escenario"]) for r in rs}
+    lat, lon = centro(exp) if any(v is None for v in lineas.values()) else (0.0, 0.0)
     out = []
-    for r in radios(exp):
+    for r in rs:
+        ln = lineas[r["escenario"]]
         for rec in exp.receptores:
             if rec.lat is not None and rec.lon is not None:
-                d = GEOD.inv(lon, lat, rec.lon, rec.lat)[2]
+                d = (GEOD.inv(lon, lat, rec.lon, rec.lat)[2] if ln is None
+                     else ln.distance(Point(*_A_LAMBERT(rec.lon, rec.lat))))
             else:
                 d = rec.distancia_m
             dentro = "SIN UBICACION" if d is None else "si" if d <= r["radio_m"] else "no"

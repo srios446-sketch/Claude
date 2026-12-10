@@ -42,19 +42,28 @@ def cargar_anexos() -> dict:
     return json.loads((Path(__file__).with_name("anexos_dacg.json")).read_text(encoding="utf-8"))
 
 
+def _regla(exp: Expediente, cat: dict) -> tuple[dict | None, str]:
+    """Regla de régimen: por actividad (si está) o por tipo de instalación. Devuelve (regla, etiqueta)."""
+    tipo, act = exp.proyecto.tipo_instalacion, exp.proyecto.actividad
+    if act:
+        r = cat["regimen_por_actividad"][act.value]
+        if "por_tipo" in r:
+            r = r["por_tipo"].get(tipo.value if tipo else "", r["otro_tipo"])
+        return r, f"actividad {act.value}"
+    return (cat["regimen_por_tipo"].get(tipo.value) if tipo else None), f"tipo de instalación {tipo.value if tipo else ''}"
+
+
 def _validar_regimen(exp: Expediente, regimen: str, cat: dict) -> None:
-    """El régimen debe corresponder al tipo de instalación (DACG ind. art. 2; com. art. 3). Dato en catalogo.json."""
-    tipo = exp.proyecto.tipo_instalacion
-    r = cat["regimen_por_tipo"].get(tipo.value) if tipo else None
+    """El régimen debe corresponder a la actividad (o al tipo de instalación): DACG ind. art. 2; com. art. 3. Dato en catalogo.json."""
+    r, que = _regla(exp, cat)
     if r is None:
-        return  # sin tipo: lo reporta exp.faltantes
+        return  # sin tipo ni actividad: lo reporta exp.faltantes
     if r["regimen"] not in REGIMENES:
-        raise DatosFaltantes([f"tipo de instalación {tipo.value}: régimen {r['regimen']} ({r['fuente']}); "
+        raise DatosFaltantes([f"{que}: régimen {r['regimen']} ({r['fuente']}); "
                               "confirma con ASEA cuál DACG aplica antes de generar"])
     if r["regimen"] != regimen:
         eq = f"; {r['equivalencia']}" if r.get("equivalencia") else ""
-        raise DatosFaltantes([f"régimen {regimen!r} no corresponde al tipo de instalación {tipo.value}: "
-                              f"aplica {r['regimen']!r} ({r['fuente']}{eq})"])
+        raise DatosFaltantes([f"régimen {regimen!r} no corresponde a {que}: aplica {r['regimen']!r} ({r['fuente']}{eq})"])
 
 
 def _slug(s: str) -> str:

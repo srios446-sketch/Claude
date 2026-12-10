@@ -55,6 +55,16 @@ class TipoInstalacion(StrEnum):
     otro = "otro"
 
 
+class Actividad(StrEnum):
+    """Actividad regulada; define el régimen SASISOPA (DACG com. art. 3; ind. art. 2)."""
+    expendio_publico = "expendio_publico"
+    distribucion = "distribucion"
+    almacenamiento = "almacenamiento"
+    transporte_ducto = "transporte_ducto"
+    procesamiento = "procesamiento"
+    otro = "otro"
+
+
 class Instrumento(StrEnum):
     ARSH = "ARSH"
     MIA = "MIA"
@@ -180,6 +190,7 @@ class Proyecto(Base):
     representante_legal: RepresentanteLegal = Field(default_factory=RepresentanteLegal)
     responsable_tecnico: ResponsableTecnico = Field(default_factory=ResponsableTecnico)
     tipo_instalacion: TipoInstalacion | None = None
+    actividad: Actividad | None = None
     etapa: Literal["diseno", "construccion", "operacion", "cierre"] | None = None
     descripcion: str | None = None
     curr: str | None = None                        # Clave Única de Registro del Regulado (PPA 5.1.III)
@@ -263,6 +274,64 @@ class Ubicacion(Base):
         if p is not None and o is not None and o.canonica() > p.canonica() + 1e-6:
             raise ValueError(f"superficie de obra ({o}) mayor que la del predio ({p})")
         return self
+
+
+# ---------------------------------------------------------------- ducto (Guía ARSH 5.1.2)
+class ValvulaSeccionamiento(Base):
+    nombre: str
+    km: float = Field(ge=0)
+    control: str | None = None  # manual / automática (SCADA)
+
+
+class Cruce(Base):
+    nombre: str
+    tipo: str | None = None     # carretero, ferroviario, cuerpo de agua, ducto...
+    km_inicio: float = Field(ge=0)
+    km_fin: float = Field(ge=0)
+    profundidad_m: float | None = None
+    proteccion: str | None = None
+
+
+class Ducto(Base):
+    """Datos mínimos del ducto que pide la Guía ARSH 5.1.2 (Tablas 3, 8 y 12). atajo: un solo diámetro, espesor y presión
+    por ducto; la guía los pide por segmento (Tabla 3), dividir en varios ductos o ampliar el modelo cuando haga falta."""
+    nombre: str
+    sustancia: str | None = None      # CAS o nombre de una sustancia del expediente
+    origen: str | None = None
+    destino: str | None = None
+    longitud_km: float | None = Field(None, gt=0)
+    diametro_in: float | None = Field(None, gt=0)
+    espesor_in: float | None = Field(None, gt=0)
+    presion_diseno: Presion = None
+    presion_operacion: Presion = None
+    recubrimiento: str | None = None
+    derecho_via_ancho_m: float | None = Field(None, gt=0)
+    trazo: list[VerticeGeo] = Field(default_factory=list)  # eje del ducto, WGS84
+    valvulas: list[ValvulaSeccionamiento] = Field(default_factory=list)
+    cruces: list[Cruce] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _coherente(self):
+        d, o = self.presion_diseno, self.presion_operacion
+        if d is not None and o is not None and o.canonica() > d.canonica() + 1e-9:
+            raise ValueError(f"ducto {self.nombre}: presión de operación ({o}) mayor que la de diseño ({d})")
+        if 0 < len(self.trazo) < 2:
+            raise ValueError(f"ducto {self.nombre}: el trazo necesita al menos 2 vértices")
+        L = self.longitud_km
+        for x in [(v.nombre, v.km) for v in self.valvulas] + [(c.nombre, c.km_fin) for c in self.cruces]:
+            if L is not None and x[1] > L:
+                raise ValueError(f"ducto {self.nombre}: {x[0]} en el km {x[1]} fuera de la longitud ({L} km)")
+        for c in self.cruces:
+            if c.km_fin < c.km_inicio:
+                raise ValueError(f"ducto {self.nombre}: cruce {c.nombre} con km final menor que el inicial")
+        return self
+
+    def tramos(self) -> list[tuple[float, float]]:
+        """Tramos (km_ini, km_fin) entre válvulas de seccionamiento, incluidos los extremos."""
+        if self.longitud_km is None:
+            return []
+        k = sorted({0.0, self.longitud_km, *(v.km for v in self.valvulas)})
+        return list(zip(k, k[1:]))
 
 
 # ---------------------------------------------------------------- proceso
@@ -467,6 +536,7 @@ class Expediente(Base):
     escenarios: list[EscenarioRiesgo] = Field(default_factory=list)
     resultados_consecuencias: list[ResultadoConsecuencia] = Field(default_factory=list)
     hazop: list[FilaHazop] = Field(default_factory=list)
+    ducto: Ducto | None = None
 
     @model_validator(mode="after")
     def _integridad(self):
@@ -485,6 +555,8 @@ class Expediente(Base):
         for e in self.equipos:
             if e.sustancia and normalizar_texto(e.sustancia) not in claves:
                 raise ValueError(f"equipo {e.tag}: sustancia {e.sustancia!r} no está en el expediente")
+        if self.ducto and self.ducto.sustancia and normalizar_texto(self.ducto.sustancia) not in claves:
+            raise ValueError(f"ducto {self.ducto.nombre}: sustancia {self.ducto.sustancia!r} no está en el expediente")
         tags = {e.tag for e in self.equipos}
         for n in self.nodos:
             for t in n.equipos:
@@ -533,6 +605,7 @@ class Expediente(Base):
 
 # ---------------------------------------------------------------- coherencia
 TOL_AREA = 0.02        # 2 % entre área del polígono y superficie del predio
+TOL_TRAZO = 0.05     # 5 % entre la longitud del trazo (cuerdas) y la declarada
 TOL_VERTICE_M = 2.0    # metros entre UTM y geográficas convertidas
 FECHA_INICIO_CNE = date(2025, 5, 21)  # CNE sustituye a la CRE [F21, prensa] · POR CONFIRMAR fecha oficial
 
@@ -578,6 +651,14 @@ def verificar_coherencia(exp: Expediente) -> list[Problema]:
         if total is not None and inv > total * 1.0001:
             out.append(Problema(ruta=f"sustancias[{s.clave()}].inventario_maximo", severidad="error",
                                 mensaje=f"inventario máximo de {s.nombre} ({s.inventario_maximo}) excede la capacidad de sus equipos"))
+    d = exp.ducto
+    if d and d.longitud_km and len(d.trazo) >= 2:
+        from pyproj import Geod
+        lon, lat = [v.lon for v in d.trazo], [v.lat for v in d.trazo]
+        m = Geod(ellps="WGS84").line_length(lon, lat) / 1000
+        if abs(m - d.longitud_km) / d.longitud_km > TOL_TRAZO:
+            out.append(Problema(ruta="ducto.longitud_km",
+                                mensaje=f"longitud del trazo {m:,.2f} km ≠ longitud declarada {d.longitud_km:,.2f} km"))
     for p in exp.permisos:
         if p.autoridad == Autoridad.CRE and p.fecha_emision and p.fecha_emision >= FECHA_INICIO_CNE:
             out.append(Problema(ruta=f"permisos[{p.numero}].autoridad",
@@ -682,6 +763,18 @@ def faltantes(exp: Expediente, instrumento: Instrumento) -> list[Faltante]:
             if not n.dti:
                 out.append(Faltante(ruta=f"nodos[{n.id}].dti", descripcion=f"DTI de referencia del nodo {n.id}",
                                     insumo="I-3"))
+    if instrumento == A and (exp.proyecto.actividad == Actividad.transporte_ducto
+                             or exp.proyecto.tipo_instalacion == TipoInstalacion.ducto):
+        d = exp.ducto
+        if d is None:
+            out.append(Faltante(ruta="ducto", descripcion="Datos del ducto (Guía ARSH 5.1.2)", insumo="I-8"))
+        else:
+            for campo, ins in (("sustancia", "R-1"), ("origen", "I-8"), ("destino", "I-8"), ("longitud_km", "I-8"),
+                               ("diametro_in", "I-8"), ("espesor_in", "I-8"), ("presion_diseno", "I-8"),
+                               ("presion_operacion", "I-8"), ("derecho_via_ancho_m", "A-2"), ("trazo", "A-2"),
+                               ("valvulas", "I-8"), ("cruces", "I-8")):
+                if not getattr(d, campo):
+                    out.append(Faltante(ruta=f"ducto.{campo}", descripcion=f"{campo} del ducto {d.nombre}", insumo=ins))
     if instrumento == S:
         for p in exp.permisos:
             if p.autoridad is None:

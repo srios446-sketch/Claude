@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-10T01:00",
+  "actualizado": "2026-12-10T03:00",
   "meta": "2026-12-22",
   "hitos": [
     {
@@ -30,7 +30,7 @@
       "id": "H4",
       "nombre": "Pilar A: ARSH/ERA + PPA",
       "peso": 15,
-      "avance": 60,
+      "avance": 65,
       "meta": "2026-12-16",
       "estado": "en_curso"
     },
@@ -38,7 +38,7 @@
       "id": "H5",
       "nombre": "Pilar C: SASISOPA (paquete docxtpl)",
       "peso": 10,
-      "avance": 50,
+      "avance": 55,
       "meta": "2026-12-17",
       "estado": "en_curso"
     },
@@ -82,7 +82,7 @@
     "Revisión técnica final",
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
-  "nota": "Ajustado según auditor 2026-12-10_0050 (EN RIESGO). MIA regional congelada (fuera del alcance del 22-dic según el plan). 187 pruebas pasan. Siguiente: piloto H9.",
+  "nota": "ARSH de ductos (5.1.2, escenarios entre válvulas, radios a lo largo del trazo) y régimen SASISOPA por actividad (gas natural distribución = industrial). MIA regional reauditada y corregida. 206 pruebas pasan. Nada a 100 sin piloto.",
   "plan": "v2",
   "pendientes_sebastian": [
     {

@@ -9,7 +9,7 @@ from docx import Document
 from docx.shared import Pt
 
 from omega.consecuencias.escenarios import METEO
-from omega.expediente.modelo import Expediente
+from omega.expediente.modelo import Actividad, Expediente, TipoInstalacion
 from omega.mia.generador import _hitl as _hitl_mia, _tabla
 from omega.sasisopa.generador import PROHIBIDOS, DatosFaltantes, _texto_docx
 
@@ -85,6 +85,48 @@ def _hitl(doc, ap, responsable, hitl, nota=""):
     if nota:
         doc.add_paragraph(nota)
     hitl.append(ap)
+
+
+def _ducto(doc, exp, faltas, hitl):
+    """Guía ARSH 5.1.2 (Tablas 3, 8, 12). Lo que el expediente no trae va como faltante o HITL; nada se inventa."""
+    d = exp.ducto
+    doc.add_heading("5.1.2 Transporte por ductos", 2)
+    if d is None:
+        faltas.append("ducto (Guía ARSH 5.1.2): nombre, longitud, diámetro, espesor, presiones, trazo, válvulas, cruces y derecho de vía")
+        doc.add_paragraph("[FALTA EN EXPEDIENTE: ducto]")
+    else:
+        n = f"ducto.{d.nombre}"
+        doc.add_paragraph(f"Ducto {d.nombre}: sustancia {_v(d.sustancia, n + '.sustancia', faltas)}, de {_v(d.origen, n + '.origen', faltas)} "
+                          f"a {_v(d.destino, n + '.destino', faltas)}. Recubrimiento anticorrosivo: {_v(d.recubrimiento, n + '.recubrimiento', faltas)}. "
+                          f"Derecho de vía: {_v(d.derecho_via_ancho_m, n + '.derecho_via_ancho_m', faltas)} m.")
+        doc.add_heading("Tabla 3. Especificaciones de ducto", 3)
+        _tabla(doc, ["Nombre", "Origen (km)", "Destino (km)", "Espesor (in)", "Diámetro (in)", "P diseño", "P operación"],
+               [(d.nombre, "0+000", _v(d.longitud_km, n + ".longitud_km", faltas), _v(d.espesor_in, n + ".espesor_in", faltas),
+                 _v(d.diametro_in, n + ".diametro_in", faltas), _v(d.presion_diseno, n + ".presion_diseno", faltas),
+                 _v(d.presion_operacion, n + ".presion_operacion", faltas))])
+        doc.add_paragraph(f"Trazo: {len(d.trazo)} vértices (WGS84)." if d.trazo else "[FALTA EN EXPEDIENTE: ducto.trazo]")
+        if not d.trazo:
+            faltas.append(n + ".trazo")
+        doc.add_heading("Tabla 12. Válvulas de seccionamiento", 3)
+        if d.valvulas:
+            _tabla(doc, ["Nombre", "Ubicación (km)", "Sistema de control"],
+                   [(v.nombre, f"{v.km:.3f}", _v(v.control, f"{n}.valvulas[{v.nombre}].control", faltas)) for v in d.valvulas])
+        else:
+            faltas.append(n + ".valvulas")
+            doc.add_paragraph("[FALTA EN EXPEDIENTE: válvulas de seccionamiento]")
+        doc.add_heading("Tabla 8. Cruzamientos", 3)
+        if d.cruces:
+            _tabla(doc, ["Nombre", "Tipo", "Profundidad (m)", "Protección", "Km inicio", "Km fin"],
+                   [(c.nombre, _v(c.tipo, f"{n}.cruces[{c.nombre}].tipo", faltas), _v(c.profundidad_m, f"{n}.cruces[{c.nombre}].profundidad_m", faltas),
+                     _v(c.proteccion, f"{n}.cruces[{c.nombre}].proteccion", faltas), f"{c.km_inicio:.3f}", f"{c.km_fin:.3f}") for c in d.cruces])
+        else:
+            faltas.append(n + ".cruces")
+            doc.add_paragraph("[FALTA EN EXPEDIENTE: cruzamientos]")
+    _hitl(doc, "5.1.2", "el proyectista", hitl,
+          "Municipios y entidades que cruza, derivaciones e interconexiones (km y coordenadas), límites de tolerancia a la corrosión, "
+          "zonas susceptibles a sismos, deslizamientos e inundaciones, clase de localización (Tabla 4), protección catódica (Tablas 5-7), "
+          "señalamientos (Tabla 9), instalaciones superficiales (Tablas 10-12), antigüedad y vida útil remanente (ductos en operación), "
+          "planos de trazo y perfil 1:50,000 a 1:500, PND e hidrostáticas, detección de fugas, perfil hidráulico e inspección en línea.")
 
 
 def _preparar(exp: Expediente, salida) -> tuple[Path, list[dict]]:
@@ -169,8 +211,11 @@ def generar_arsh(expediente: Expediente, salida, *, fecha: date | None = None, e
                      _celda(e.presion_operacion, f"equipos[{e.tag}].presion_operacion", faltas),
                      _celda(e.temperatura_diseno, f"equipos[{e.tag}].temperatura_diseno", faltas),
                      _celda(e.temperatura_operacion, f"equipos[{e.tag}].temperatura_operacion", faltas)) for e in exp.equipos])
+            if p.actividad == Actividad.transporte_ducto or p.tipo_instalacion == TipoInstalacion.ducto or exp.ducto:
+                _ducto(doc, exp, faltas, hitl)
             _hitl(doc, ap, "el proyectista", hitl, "Criterios de diseño ante fenómenos naturales, accesos, actividades de terceros, "
-                  "autorizaciones vigentes, anexo fotográfico y sistemas de seguridad por equipo; 5.1.2-5.1.4 si es ducto, pozo o transporte.")
+                  "autorizaciones vigentes, anexo fotográfico y sistemas de seguridad por equipo; 5.1.3-5.1.4 si hay pozos o transporte "
+                  "distinto a ductos.")
         elif n == 2:
             doc.add_heading("Tabla 16. Sustancias peligrosas", 3)
             _tabla(doc, ["Nombre IUPAC", "CAS", "CRETI", "Flujo", "Concentración", "Capacidad de proceso y transporte",
@@ -202,7 +247,7 @@ def generar_arsh(expediente: Expediente, salida, *, fecha: date | None = None, e
         elif n == 5:
             _tabla_radios(doc, rs)
             doc.add_paragraph(f"Archivos: {mapas['kml'].name} (WGS84) y {mapas['shp'].name} (EPSG:6372). "
-                              "Los radios se centran en el centroide del polígono del proyecto.")
+                              "Los radios se centran en el centroide del polígono del proyecto; los de escenarios del ducto son un buffer a lo largo del trazo.")
             _hitl(doc, ap, "quien elabora, revisa y autoriza", hitl, "Plano a escala 1:50,000 a 1:500, doble carta, con las firmas:")
             _tabla(doc, ["Función", "Nombre", "Firma"], [("Elabora", "", ""), ("Revisa", "", ""), ("Autoriza", "", "")])
         elif n == 6:

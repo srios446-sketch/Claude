@@ -508,5 +508,49 @@
    "regimen": "POR CONFIRMAR",
    "fuente": "sin correspondencia en la DACG"
   }
+ },
+ "regimen_por_actividad": {
+  "_nota": "Régimen por ACTIVIDAD (proyecto.actividad); prevalece sobre regimen_por_tipo. Texto de los artículos leído en los PDF oficiales (10-dic-2026). 'por_tipo' se usa cuando la DACG parte la actividad según el producto.",
+  "expendio_publico": {
+   "regimen": "comercial",
+   "fuente": "DACG com. art. 3 fr. I-III (expendio al público de gas natural, GLP y petrolíferos)"
+  },
+  "distribucion": {
+   "fuente": "GLP y petrolíferos: DACG com. art. 3 fr. II-III (distribución y expendio); gas natural: DACG ind. art. 2 fr. III (la com. art. 3 fr. I solo cubre su expendio)",
+   "por_tipo": {
+    "gas_lp": {
+     "regimen": "comercial",
+     "fuente": "DACG com. art. 3 fr. II (distribución y expendio al público de GLP); si es actividad altamente riesgosa (LGEEPA art. 146) aplica ind. art. 2 fr. V: POR CONFIRMAR con el volumen"
+    },
+    "estacion_servicio": {
+     "regimen": "comercial",
+     "fuente": "DACG com. art. 3 fr. III (distribución y expendio de petrolíferos)"
+    },
+    "gas_natural": {
+     "regimen": "industrial",
+     "fuente": "DACG ind. art. 2 fr. III (distribución de gas natural)"
+    }
+   },
+   "otro_tipo": {
+    "regimen": "POR CONFIRMAR",
+    "fuente": "distribución sin producto definido: com. art. 3 fr. II-III o ind. art. 2 fr. III y V según el producto"
+   }
+  },
+  "almacenamiento": {
+   "regimen": "industrial",
+   "fuente": "DACG ind. art. 2 fr. II, III, IV y VI (almacenamiento)"
+  },
+  "transporte_ducto": {
+   "regimen": "industrial",
+   "fuente": "DACG ind. art. 2 fr. II, III y VI (transporte por ducto)"
+  },
+  "procesamiento": {
+   "regimen": "industrial",
+   "fuente": "DACG ind. art. 2 fr. III (procesamiento de gas natural)"
+  },
+  "otro": {
+   "regimen": "POR CONFIRMAR",
+   "fuente": "sin correspondencia en la DACG"
+  }
  }
 }

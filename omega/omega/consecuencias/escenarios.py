@@ -8,6 +8,7 @@ y la importación de EFFECTS (no hay manual público): por eso la hoja es de CAP
 """
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
@@ -49,6 +50,33 @@ def _inventario_kg(e, s) -> float | None:
     return c.canonica() * s.densidad_kg_m3 if s and s.densidad_kg_m3 else None
 
 
+def _escenarios_ducto(exp: Expediente) -> list[EscenarioRiesgo]:
+    """Ducto (Guía ARSH 5.4.2.2 a): peor caso = ruptura total del tramo de mayor longitud entre válvulas de seccionamiento,
+    con el inventario atrapado entre ellas; más probable = orificio 20 % del diámetro; alterno = orificio 100 %.
+    atajo: densidad del expediente (en gas, a condiciones de operación); sin ella el inventario queda vacío (faltante)."""
+    d = exp.ducto
+    if d is None or not d.tramos():
+        return []
+    s = exp.sustancia(d.sustancia) if d.sustancia else None
+    k0, k1 = max(d.tramos(), key=lambda t: t[1] - t[0])
+    di = d.diametro_in * 25.4 if d.diametro_in else None   # mm
+    inv = None
+    if di and s and s.densidad_kg_m3:
+        interior_m = (di - 2 * (d.espesor_in or 0) * 25.4) / 1000
+        inv = math.pi / 4 * interior_m ** 2 * (k1 - k0) * 1000 * s.densidad_kg_m3
+    P = d.presion_operacion or (s.presion_operacion if s else None)
+    T = s.temperatura_operacion if s else None
+
+    def mk(tipo, pct, n):
+        return EscenarioRiesgo(
+            id=f"{d.nombre}-{n}", tipo=tipo, tag=d.nombre, sustancia=(s.nombre or s.cas) if s else "", cas=s.cas if s else None,
+            estado_fisico=s.estado_fisico.value if s and s.estado_fisico else None,
+            presion_kpa=P.a("kPa") if P else None, temperatura_c=T.a("°C") if T else None, inventario_kg=inv,
+            diametro_equivalente_mm=di, orificio_pct=pct, diametro_orificio_mm=(di * pct / 100 if di and pct else None))
+
+    return [mk("peor_caso", None, "PC"), mk("mas_probable", 20.0, "MP20"), mk("alterno", 100.0, "AL100")]
+
+
 def generar_escenarios(exp: Expediente, diametros_mm: dict[str, float] | None = None,
                        diametros_charco_m: dict[str, float] | None = None) -> list[EscenarioRiesgo]:
     """Lista de escenarios por equipo/sustancia. `diametros_mm[tag]` = diámetro equivalente (no está en el expediente)."""
@@ -82,7 +110,7 @@ def generar_escenarios(exp: Expediente, diametros_mm: dict[str, float] | None = 
             out.append(mk(e, s, inv, "peor_caso", None, "PC"))
         out.append(mk(e, s, inv, "mas_probable", 20.0, "MP20"))
         out.append(mk(e, s, inv, "alterno", 100.0, "AL100"))
-    return out
+    return out + _escenarios_ducto(exp)
 
 
 def _salida(k, v):
