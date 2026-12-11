@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-10T07:00",
+  "actualizado": "2026-12-11T00:50",
   "meta": "2026-12-22",
   "hitos": [
     {
@@ -82,12 +82,13 @@
     "Revisión técnica final",
     "Firmas, pago de derechos e ingreso a ASEA"
   ],
-  "nota": "Ajuste por auditor externo 0650: H4 65→60 (alcance de ductos creció, matriz POR CONFIRMAR), H5 55→52 (sin paquete real validado). 206 pruebas pasan. H9 piloto = ruta crítica. Nada a 100 sin piloto.",
+  "nota": "Ajuste por auditor externo 0650: H4 65→60 (alcance de ductos creció, matriz POR CONFIRMAR), H5 55→52 (sin paquete real validado). 206 pruebas pasan. H9 piloto = ruta crítica. Nada a 100 sin piloto. 11-dic: retraso del expediente piloto declarado; nueva fecha límite 12-dic.",
   "plan": "v2",
   "pendientes_sebastian": [
     {
       "que": "Expediente piloto en entregas/ (y oficio/prevención ASEA sobre ALOHA si existe)",
-      "para": "2026-12-10"
+      "para": "2026-12-12",
+      "retraso": "No llegó el 10-dic (plazo original). Último día que deja 9 días a H9: 12-dic."
     },
     {
       "que": "Código actual de O.M.E.G.A. sin llaves de API",
